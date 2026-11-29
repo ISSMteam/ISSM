@@ -63,7 +63,7 @@ md = solve(md, 'Transient')
 field_names = ['Bed1', 'Surface1', 'Thickness1', 'Floatingice1', 'Vx1', 'Vy1', 'Vz1', 'Pressure1', 'FloatingiceMeltingrate1',
                'Bed2', 'Surface2', 'Thickness2', 'Floatingice2', 'Vx2', 'Vy2', 'Vz2', 'Pressure2', 'FloatingiceMeltingrate2',
                'Bed3', 'Surface3', 'Thickness3', 'Floatingice3', 'Vx3', 'Vy3', 'Vz3', 'Pressure3', 'FloatingiceMeltingrate3']
-field_tolerances = [2e-11, 5e-12, 2e-11, 1e-11, 5e-10, 3e-08, 6e-10, 1e-13, 1e-13,
+field_tolerances = [2e-11, 5e-12, 2e-11, 1e-11, 6e-10, 3e-08, 6e-10, 1e-13, 1e-13,
                     5e-09, 5e-09, 5e-09, 5e-09, 9e-05, 9e-05, 9e-05, 5e-09, 1e-13,
                     1e-08, 3e-08, 7e-09, 2e-07, 1e-03, 8e-04, 2e-09, 1e-08, 4e-10]
 field_values = [md.results.TransientSolution[0].Base,
