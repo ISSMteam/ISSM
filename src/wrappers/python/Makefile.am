@@ -89,6 +89,9 @@ endif
 #	will be linked to, whether we like it or not, if no static version is
 #	available.
 # - On macOS, static linking of binaries is not supported.
+# - On Windows, we used to have 'Wl,-lbacktrace' as well, but is seems it is no 
+#   longer available/necessary after upgrades to MSYS2 and/or switching to the 
+#   UCRT environment.
 #
 if STANDALONE_MODULES
 if MAC
@@ -96,9 +99,8 @@ AM_LDFLAGS += -Wl,-rpath,'@rpath'
 AM_LDFLAGS += -Wl,-rpath,/System/Volumes/Data/Applications/Xcode.app/Contents/Developer/Library/Frameworks
 AM_LDFLAGS += -Wl,-rpath,/System/Volumes/Data/Library/Developer/CommandLineTools/Library/Frameworks
 else
-AM_LDFLAGS += -Wl,-lbacktrace
 if !MSYS2
-AM_LDFLAGS += -Wl,-static -Wl,--disable-new-dtags -Wl,-rpath,'$$ORIGIN'
+AM_LDFLAGS += -Wl,-lbacktrace -Wl,-static -Wl,--disable-new-dtags -Wl,-rpath,'$$ORIGIN'
 endif
 endif
 endif

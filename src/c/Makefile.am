@@ -21,39 +21,39 @@ issm_sources =
 # BAMG sources {{{
 if BAMG
 issm_sources += \
-	./bamg/BamgGeom.cpp \
-	./bamg/BamgMesh.cpp \
-	./bamg/BamgOpts.cpp \
-	./bamg/CrackedEdge.cpp \
-	./bamg/Curve.cpp \
-	./bamg/Edge.cpp \
-	./bamg/GeomEdge.cpp \
-	./bamg/GeomSubDomain.cpp \
-	./bamg/GeomVertex.cpp \
-	./bamg/Geometry.cpp \
-	./bamg/ListofIntersectionTriangles.cpp \
-	./bamg/EigenMetric.cpp \
-	./bamg/Metric.cpp \
-	./bamg/BamgQuadtree.cpp \
-	./bamg/SetOfE4.cpp \
-	./bamg/SubDomain.cpp \
-	./bamg/AdjacentTriangle.cpp \
-	./bamg/Triangle.cpp \
-	./bamg/BamgVertex.cpp \
-	./bamg/VertexOnEdge.cpp \
-	./bamg/VertexOnGeom.cpp \
-	./bamg/VertexOnVertex.cpp \
-	./bamg/Mesh.cpp \
-	./shared/Bamg/BigPrimeNumber.cpp \
-	./modules/Bamgx/Bamgx.cpp \
-	./modules/BamgConvertMeshx/BamgConvertMeshx.cpp \
-	./modules/BamgTriangulatex/BamgTriangulatex.cpp
+    ./bamg/BamgGeom.cpp \
+    ./bamg/BamgMesh.cpp \
+    ./bamg/BamgOpts.cpp \
+    ./bamg/CrackedEdge.cpp \
+    ./bamg/Curve.cpp \
+    ./bamg/Edge.cpp \
+    ./bamg/GeomEdge.cpp \
+    ./bamg/GeomSubDomain.cpp \
+    ./bamg/GeomVertex.cpp \
+    ./bamg/Geometry.cpp \
+    ./bamg/ListofIntersectionTriangles.cpp \
+    ./bamg/EigenMetric.cpp \
+    ./bamg/Metric.cpp \
+    ./bamg/BamgQuadtree.cpp \
+    ./bamg/SetOfE4.cpp \
+    ./bamg/SubDomain.cpp \
+    ./bamg/AdjacentTriangle.cpp \
+    ./bamg/Triangle.cpp \
+    ./bamg/BamgVertex.cpp \
+    ./bamg/VertexOnEdge.cpp \
+    ./bamg/VertexOnGeom.cpp \
+    ./bamg/VertexOnVertex.cpp \
+    ./bamg/Mesh.cpp \
+    ./shared/Bamg/BigPrimeNumber.cpp \
+    ./modules/Bamgx/Bamgx.cpp \
+    ./modules/BamgConvertMeshx/BamgConvertMeshx.cpp \
+    ./modules/BamgTriangulatex/BamgTriangulatex.cpp
 
 # Do not include AmrBamg with AD
 if ADOLC
 issm_sources += \
-	./shared/Numerics/isnan.cpp \
-	./shared/MemOps/MemOps.cpp
+    ./shared/Numerics/isnan.cpp \
+    ./shared/MemOps/MemOps.cpp
 else
 if CODIPACK
 issm_sources += ./shared/Numerics/isnan.cpp
@@ -65,298 +65,298 @@ endif
 #}}}
 # Core sources {{{
 issm_sources += \
-	./datastructures/DataSet.cpp \
-	./classes/gauss/GaussSeg.cpp \
-	./classes/gauss/GaussTria.cpp \
-	./classes/gauss/GaussTetra.cpp \
-	./classes/gauss/GaussPenta.cpp \
-	./classes/IoModel.cpp \
-	./classes/FemModel.cpp \
-	./classes/Loads/Friction.cpp \
-	./classes/Constraints/SpcTransient.cpp \
-	./classes/DependentObject.cpp \
-	./classes/Contours.cpp \
-	./classes/Vertices.cpp \
-	./classes/Nodes.cpp \
-	./classes/Numberedcostfunction.cpp \
-	./classes/Misfit.cpp \
-	./classes/Cfsurfacesquare.cpp \
-	./classes/Cfsurfacesquaretransient.cpp \
-	./classes/Cfdragcoeffabsgrad.cpp \
-	./classes/Cfdragcoeffabsgradtransient.cpp \
-	./classes/Cfrheologybbarabsgrad.cpp \
-	./classes/Cfrheologybbarabsgradtransient.cpp \
-	./classes/Cfsurfacelogvel.cpp \
-	./classes/Cflevelsetmisfit.cpp \
-	./classes/Regionaloutput.cpp \
-	./classes/Nodalvalue.cpp \
-	./classes/Node.cpp \
-	./classes/Vertex.cpp \
-	./classes/Hook.cpp \
-	./classes/BarystaticContributions.cpp \
-	./classes/ExternalResults/Results.cpp \
-	./classes/Elements/Element.cpp \
-	./classes/Elements/Elements.cpp \
-	./classes/Elements/ElementHook.cpp \
-	./classes/Elements/Seg.cpp \
-	./classes/Elements/SegRef.cpp \
-	./classes/Elements/Tria.cpp \
-	./classes/Elements/TriaRef.cpp \
-	./classes/Elements/Tetra.cpp \
-	./classes/Elements/TetraRef.cpp \
-	./classes/Elements/Penta.cpp \
-	./classes/Elements/PentaRef.cpp \
-	./classes/Materials/Materials.cpp \
-	./classes/Materials/Matice.cpp \
-	./classes/Materials/Matlitho.cpp \
-	./classes/Materials/Matestar.cpp \
-	./classes/Constraints/Constraints.cpp \
-	./classes/Constraints/SpcStatic.cpp \
-	./classes/Constraints/SpcDynamic.cpp \
-	./classes/Loads/Channel.cpp \
-	./classes/Loads/Loads.cpp \
-	./classes/Loads/Penpair.cpp \
-	./classes/Loads/Pengrid.cpp \
-	./classes/Loads/Moulin.cpp \
-	./classes/Loads/Numericalflux.cpp \
-	./classes/Loads/Neumannflux.cpp \
-	./classes/matrix/ElementMatrix.cpp \
-	./classes/matrix/ElementVector.cpp \
-	./classes/Params/Parameters.cpp \
-	./classes/Params/BoolParam.cpp \
-	./classes/Params/ControlParam.cpp \
-	./classes/Params/IntParam.cpp \
-	./classes/Params/IntVecParam.cpp \
-	./classes/Params/IntMatParam.cpp \
-	./classes/Params/DoubleParam.cpp \
-	./classes/Params/FileParam.cpp \
-	./classes/Params/StringArrayParam.cpp \
-	./classes/Params/DoubleMatParam.cpp \
-	./classes/Params/DoubleTransientMatParam.cpp \
-	./classes/Params/DoubleMatArrayParam.cpp \
-	./classes/Params/DoubleVecParam.cpp \
-	./classes/Params/StringParam.cpp \
-	./classes/Params/MatrixParam.cpp \
-	./classes/Params/VectorParam.cpp \
-	./classes/Params/TransientParam.cpp \
-	./classes/Params/TransientArrayParam.cpp \
-	./classes/Params/TransientGriddedFieldParam.cpp \
-	./classes/Params/DataSetParam.cpp \
-	./classes/Profiler.cpp \
-	./shared/Matrix/MatrixUtils.cpp \
-	./shared/io/Disk/pfopen.cpp \
-	./shared/io/Disk/pfclose.cpp \
-	./shared/io/Disk/WriteLockFile.cpp \
-	./shared/io/Print/PrintfFunction.cpp \
-	./shared/io/Comm/IssmComm.cpp \
-	./shared/io/Marshalling/IoCodeConversions.cpp \
-	./shared/io/Marshalling/Marshalling.cpp \
-	./shared/LatLong/Ll2xyx.cpp \
-	./shared/LatLong/Xy2llx.cpp \
-	./shared/FSanalyticals/fsanalyticals.cpp \
-	./shared/Enum/EnumToStringx.cpp \
-	./shared/Enum/StringToEnumx.cpp \
-	./shared/Numerics/Verbosity.cpp \
-	./shared/Numerics/GaussPoints.cpp \
-	./shared/Numerics/cross.cpp \
-	./shared/Numerics/cubic.cpp \
-	./shared/Numerics/NewtonSolveDnorm.cpp \
-	./shared/Numerics/ODE1.cpp \
-	./shared/Numerics/extrema.cpp \
-	./shared/Numerics/legendre.cpp \
-	./shared/Numerics/XZvectorsToCoordinateSystem.cpp \
-	./shared/Numerics/Normals.cpp \
-	./shared/Numerics/Interpolation.cpp \
-	./shared/Exceptions/Exceptions.cpp \
-	./shared/Sorting/binary_search.cpp \
-	./shared/Semic/Semic.cpp \
-	./shared/Elements/Cuffey.cpp \
-	./shared/Elements/BuddJacka.cpp \
-	./shared/Elements/CuffeyTemperate.cpp \
-	./shared/Elements/StressIntensityIntegralWeight.cpp \
-	./shared/Elements/Paterson.cpp \
-	./shared/Elements/Arrhenius.cpp \
-	./shared/Elements/NyeCO2.cpp \
-	./shared/Elements/NyeH2O.cpp \
-	./shared/Elements/LliboutryDuval.cpp \
-	./shared/Elements/PrintArrays.cpp \
-	./shared/Elements/PddSurfaceMassBalance.cpp \
-	./shared/Elements/PddSurfaceMassBalanceSicopolis.cpp \
-	./shared/Elements/PddSurfaceMassBalanceFast.cpp \
-	./shared/Elements/ComputeDelta18oTemperaturePrecipitation.cpp \
-	./shared/Elements/ComputeMungsmTemperaturePrecipitation.cpp \
-	./shared/Elements/ComputeD18OTemperaturePrecipitationFromPD.cpp \
-	./shared/Elements/DrainageFunctionWaterfraction.cpp \
-	./shared/Elements/EstarComponents.cpp \
-	./shared/Random/random.cpp \
-	./shared/Random/randomgenerator.cpp \
-	./shared/String/DescriptorIndex.cpp \
-	./toolkits/issm/IssmToolkitUtils.cpp \
-	./toolkits/issm/IssmSolver.cpp \
-	./toolkits/mpi/issmmpi.cpp \
-	./toolkits/mpi/commops/DetermineLocalSize.cpp \
-	./toolkits/mpi/commops/DetermineGlobalSize.cpp \
-	./toolkits/mpi/commops/DetermineRowRankFromLocalSize.cpp \
-	./toolkits/mpi/commops/GetOwnershipBoundariesFromRange.cpp \
-	./toolkits/ToolkitOptions.cpp \
-	./modules/MmeToInputFromIdx/MmeToInputFromIdx.cpp\
-	./modules/MmeToInputx/MmeToInputx.cpp\
-	./modules/ModelProcessorx/ModelProcessorx.cpp \
-	./modules/ModelProcessorx/ElementsAndVerticesPartitioning.cpp \
-	./modules/ModelProcessorx/EdgesPartitioning.cpp \
-	./modules/ModelProcessorx/FacesPartitioning.cpp \
-	./modules/ModelProcessorx/CreateParameters.cpp \
-	./modules/ModelProcessorx/Autodiff/CreateParametersAutodiff.cpp \
-	./modules/ModelProcessorx/CreateFaces.cpp \
-	./modules/ModelProcessorx/CreateEdges.cpp \
-	./modules/ModelProcessorx/CreateSingleNodeToElementConnectivity.cpp \
-	./modules/ModelProcessorx/CreateNumberNodeToElementConnectivity.cpp \
-	./modules/ModelProcessorx/CreateElementsVerticesAndMaterials.cpp \
-	./modules/ModelProcessorx/CreateNodes.cpp \
-	./modules/ParseToolkitsOptionsx/ParseToolkitsOptionsx.cpp \
-	./modules/NodesDofx/NodesDofx.cpp \
-	./modules/NodalValuex/NodalValuex.cpp \
-	./modules/VertexCoordinatesx/VertexCoordinatesx.cpp \
-	./modules/ElementCoordinatesx/ElementCoordinatesx.cpp \
-	./modules/OutputResultsx/OutputResultsx.cpp \
-	./modules/InputDepthAverageAtBasex/InputDepthAverageAtBasex.cpp \
-	./modules/InputDuplicatex/InputDuplicatex.cpp \
-	./modules/InputExtrudex/InputExtrudex.cpp \
-	./modules/SurfaceAreax/SurfaceAreax.cpp \
-	./modules/AllocateSystemMatricesx/AllocateSystemMatricesx.cpp \
-	./modules/CreateJacobianMatrixx/CreateJacobianMatrixx.cpp \
-	./modules/SystemMatricesx/SystemMatricesx.cpp \
-	./modules/CreateNodalConstraintsx/CreateNodalConstraintsx.cpp \
-	./modules/UpdateDynamicConstraintsx/UpdateDynamicConstraintsx.cpp \
-	./modules/IoModelToConstraintsx/IoModelToConstraintsx.cpp \
-	./modules/SetActiveNodesLSMx/SetActiveNodesLSMx.cpp \
-	./modules/InputUpdateFromConstantx/InputUpdateFromConstantx.cpp \
-	./modules/InputUpdateFromSolutionx/InputUpdateFromSolutionx.cpp \
-	./modules/GeothermalFluxx/GeothermalFluxx.cpp \
-	./modules/GetSolutionFromInputsx/GetSolutionFromInputsx.cpp \
-	./modules/GetVectorFromInputsx/GetVectorFromInputsx.cpp \
-	./modules/InputUpdateFromVectorx/InputUpdateFromVectorx.cpp \
-	./modules/FloatingiceMeltingRatex/FloatingiceMeltingRatex.cpp \
-	./modules/FloatingiceMeltingRatePicox/FloatingiceMeltingRatePicox.cpp \
-	./modules/FrontalForcingsx/FrontalForcingsx.cpp \
-	./modules/ConfigureObjectsx/ConfigureObjectsx.cpp \
-	./modules/SpcNodesx/SpcNodesx.cpp \
-	./modules/SurfaceMassBalancex/SurfaceMassBalancex.cpp \
-	./modules/SurfaceMassBalancex/Gembx.cpp \
-	./modules/Reducevectorgtofx/Reducevectorgtofx.cpp \
-	./modules/Reduceloadx/Reduceloadx.cpp \
-	./modules/ConstraintsStatex/ConstraintsStatex.cpp \
-	./modules/ResetConstraintsx/ResetConstraintsx.cpp \
-	./modules/ResetFSBasalBoundaryConditionx/ResetFSBasalBoundaryConditionx.cpp \
-	./modules/Solverx/Solverx.cpp \
-	./modules/StochasticForcingx/StochasticForcingx.cpp \
-	./modules/Mergesolutionfromftogx/Mergesolutionfromftogx.cpp \
-	./modules/UpdateMmesx/UpdateMmesx.cpp \
-	./cores/ProcessArguments.cpp \
-	./cores/ResetBoundaryConditions.cpp \
-	./cores/WrapperCorePointerFromSolutionEnum.cpp \
-	./cores/WrapperPreCorePointerFromSolutionEnum.cpp \
-	./cores/CorePointerFromSolutionEnum.cpp \
-	./cores/ad_core.cpp \
-	./main/EnvironmentInit.cpp \
-	./main/EnvironmentFinalize.cpp \
-	./analyses/EnumToAnalysis.cpp \
-	./solutionsequences/solutionsequence_la.cpp \
-	./solutionsequences/solutionsequence_la_theta.cpp \
-	./solutionsequences/solutionsequence_linear.cpp \
-	./solutionsequences/solutionsequence_nonlinear.cpp \
-	./solutionsequences/solutionsequence_newton.cpp \
-	./solutionsequences/solutionsequence_fct.cpp \
-	./solutionsequences/solutionsequence_schurcg.cpp \
-	./solutionsequences/solutionsequence_sampling.cpp \
-	./solutionsequences/convergence.cpp \
-	./classes/Options/Options.cpp \
-	./classes/RiftStruct.cpp \
-	./modules/ModelProcessorx/Transient/UpdateElementsTransient.cpp \
-	./modules/ModelProcessorx/Transient/UpdateParametersTransient.cpp \
-	./cores/transient_core.cpp \
-	./cores/steadystate_core.cpp \
-	./cores/masstransport_core.cpp \
-	./cores/mmemasstransport_core.cpp \
-	./cores/oceantransport_core.cpp \
-	./cores/depthaverage_core.cpp \
-	./cores/extrudefrombase_core.cpp \
-	./cores/extrudefromtop_core.cpp \
-	./cores/thermal_core.cpp \
-	./cores/smb_core.cpp \
-	./cores/bmb_core.cpp \
-	./cores/debris_core.cpp \
-	./solutionsequences/solutionsequence_thermal_nonlinear.cpp \
-	./modules/GetVectorFromControlInputsx/GetVectorFromControlInputsx.cpp \
-	./modules/SetControlInputsFromVectorx/SetControlInputsFromVectorx.cpp \
-	./modules/ModelProcessorx/Control/CreateParametersControl.cpp \
-	./modules/ModelProcessorx/Control/UpdateElementsAndMaterialsControl.cpp \
-	./modules/SurfaceAbsVelMisfitx/SurfaceAbsVelMisfitx.cpp \
-	./modules/SurfaceRelVelMisfitx/SurfaceRelVelMisfitx.cpp \
-	./modules/SurfaceLogVelMisfitx/SurfaceLogVelMisfitx.cpp \
-	./modules/SurfaceLogVxVyMisfitx/SurfaceLogVxVyMisfitx.cpp \
-	./modules/SurfaceAverageVelMisfitx/SurfaceAverageVelMisfitx.cpp \
-	./modules/ThicknessAbsMisfitx/ThicknessAbsMisfitx.cpp \
-	./modules/Gradjx/Gradjx.cpp \
-	./modules/DragCoefficientAbsGradientx/DragCoefficientAbsGradientx.cpp \
-	./modules/ThicknessAlongGradientx/ThicknessAlongGradientx.cpp \
-	./modules/ThicknessAcrossGradientx/ThicknessAcrossGradientx.cpp \
-	./modules/RheologyBbarAbsGradientx/RheologyBbarAbsGradientx.cpp \
-	./modules/RheologyBAbsGradientx/RheologyBAbsGradientx.cpp \
-	./shared/Numerics/BrentSearch.cpp \
-	./shared/m1qn3/m1qn3.cpp \
-	./cores/control_core.cpp \
-	./cores/controltao_core.cpp \
-	./cores/controlm1qn3_core.cpp \
-	./cores/controladm1qn3_core.cpp \
-	./cores/controlnudging_core.cpp \
-	./cores/controlvalidation_core.cpp \
-	./cores/adjointstressbalance_core.cpp \
-	./cores/adjointbalancethickness_core.cpp \
-	./cores/adjointbalancethickness2_core.cpp \
-	./cores/AdjointCorePointerFromSolutionEnum.cpp \
-	./solutionsequences/solutionsequence_adjoint_linear.cpp \
-	./cores/hydrology_core.cpp \
-	./solutionsequences/solutionsequence_hydro_nonlinear.cpp \
-	./solutionsequences/solutionsequence_shakti_nonlinear.cpp \
-	./solutionsequences/solutionsequence_imlglads_nonlinear.cpp \
-	./solutionsequences/solutionsequence_glads_nonlinear.cpp \
-	./cores/stressbalance_core.cpp \
-	./solutionsequences/solutionsequence_stokescoupling_nonlinear.cpp \
-	./cores/balancethickness_core.cpp \
-	./cores/balancethickness2_core.cpp \
-	./cores/balancevelocity_core.cpp \
-	./cores/dummy_core.cpp \
-	./cores/surfaceslope_core.cpp \
-	./cores/bedslope_core.cpp \
-	./cores/damage_core.cpp \
-	./cores/levelsetfunctionslope_core.cpp \
-	./cores/movingfront_core.cpp \
-	./cores/groundingline_core.cpp \
-	./modules/GroundinglineMigrationx/GroundinglineMigrationx.cpp \
-	./classes/Loads/Riftfront.cpp \
-	./modules/ConstraintsStatex/RiftConstraintsState.cpp \
-	./modules/ModelProcessorx/CreateOutputDefinitions.cpp \
-	./modules/OutputDefinitionsResponsex/OutputDefinitionsResponsex.cpp \
-	./modules/InterpFromMeshToMesh2dx/InterpFromMeshToMesh2dx.cpp \
-	./shared/Threads/LaunchThread.cpp \
-	./shared/Threads/PartitionRange.cpp \
-	./modules/InterpFromGridToMeshx/InterpFromGridToMeshx.cpp \
-	./modules/InterpFromMeshToGridx/InterpFromMeshToGridx.cpp \
-	./classes/Inputs/Inputs.cpp \
-	./classes/Inputs/BoolInput.cpp \
-	./classes/Inputs/DoubleInput.cpp \
-	./classes/Inputs/IntInput.cpp \
-	./classes/Inputs/ElementInput.cpp \
-	./classes/Inputs/SegInput.cpp \
-	./classes/Inputs/TriaInput.cpp \
-	./classes/Inputs/PentaInput.cpp \
-	./classes/Inputs/DatasetInput.cpp \
-	./classes/Inputs/ControlInput.cpp \
-	./classes/Inputs/TransientInput.cpp \
-	./classes/Inputs/TransientFileInput.cpp \
-	./classes/Inputs/ArrayInput.cpp \
-	./classes/Inputs/IntArrayInput.cpp
+    ./datastructures/DataSet.cpp \
+    ./classes/gauss/GaussSeg.cpp \
+    ./classes/gauss/GaussTria.cpp \
+    ./classes/gauss/GaussTetra.cpp \
+    ./classes/gauss/GaussPenta.cpp \
+    ./classes/IoModel.cpp \
+    ./classes/FemModel.cpp \
+    ./classes/Loads/Friction.cpp \
+    ./classes/Constraints/SpcTransient.cpp \
+    ./classes/DependentObject.cpp \
+    ./classes/Contours.cpp \
+    ./classes/Vertices.cpp \
+    ./classes/Nodes.cpp \
+    ./classes/Numberedcostfunction.cpp \
+    ./classes/Misfit.cpp \
+    ./classes/Cfsurfacesquare.cpp \
+    ./classes/Cfsurfacesquaretransient.cpp \
+    ./classes/Cfdragcoeffabsgrad.cpp \
+    ./classes/Cfdragcoeffabsgradtransient.cpp \
+    ./classes/Cfrheologybbarabsgrad.cpp \
+    ./classes/Cfrheologybbarabsgradtransient.cpp \
+    ./classes/Cfsurfacelogvel.cpp \
+    ./classes/Cflevelsetmisfit.cpp \
+    ./classes/Regionaloutput.cpp \
+    ./classes/Nodalvalue.cpp \
+    ./classes/Node.cpp \
+    ./classes/Vertex.cpp \
+    ./classes/Hook.cpp \
+    ./classes/BarystaticContributions.cpp \
+    ./classes/ExternalResults/Results.cpp \
+    ./classes/Elements/Element.cpp \
+    ./classes/Elements/Elements.cpp \
+    ./classes/Elements/ElementHook.cpp \
+    ./classes/Elements/Seg.cpp \
+    ./classes/Elements/SegRef.cpp \
+    ./classes/Elements/Tria.cpp \
+    ./classes/Elements/TriaRef.cpp \
+    ./classes/Elements/Tetra.cpp \
+    ./classes/Elements/TetraRef.cpp \
+    ./classes/Elements/Penta.cpp \
+    ./classes/Elements/PentaRef.cpp \
+    ./classes/Materials/Materials.cpp \
+    ./classes/Materials/Matice.cpp \
+    ./classes/Materials/Matlitho.cpp \
+    ./classes/Materials/Matestar.cpp \
+    ./classes/Constraints/Constraints.cpp \
+    ./classes/Constraints/SpcStatic.cpp \
+    ./classes/Constraints/SpcDynamic.cpp \
+    ./classes/Loads/Channel.cpp \
+    ./classes/Loads/Loads.cpp \
+    ./classes/Loads/Penpair.cpp \
+    ./classes/Loads/Pengrid.cpp \
+    ./classes/Loads/Moulin.cpp \
+    ./classes/Loads/Numericalflux.cpp \
+    ./classes/Loads/Neumannflux.cpp \
+    ./classes/matrix/ElementMatrix.cpp \
+    ./classes/matrix/ElementVector.cpp \
+    ./classes/Params/Parameters.cpp \
+    ./classes/Params/BoolParam.cpp \
+    ./classes/Params/ControlParam.cpp \
+    ./classes/Params/IntParam.cpp \
+    ./classes/Params/IntVecParam.cpp \
+    ./classes/Params/IntMatParam.cpp \
+    ./classes/Params/DoubleParam.cpp \
+    ./classes/Params/FileParam.cpp \
+    ./classes/Params/StringArrayParam.cpp \
+    ./classes/Params/DoubleMatParam.cpp \
+    ./classes/Params/DoubleTransientMatParam.cpp \
+    ./classes/Params/DoubleMatArrayParam.cpp \
+    ./classes/Params/DoubleVecParam.cpp \
+    ./classes/Params/StringParam.cpp \
+    ./classes/Params/MatrixParam.cpp \
+    ./classes/Params/VectorParam.cpp \
+    ./classes/Params/TransientParam.cpp \
+    ./classes/Params/TransientArrayParam.cpp \
+    ./classes/Params/TransientGriddedFieldParam.cpp \
+    ./classes/Params/DataSetParam.cpp \
+    ./classes/Profiler.cpp \
+    ./shared/Matrix/MatrixUtils.cpp \
+    ./shared/io/Disk/pfopen.cpp \
+    ./shared/io/Disk/pfclose.cpp \
+    ./shared/io/Disk/WriteLockFile.cpp \
+    ./shared/io/Print/PrintfFunction.cpp \
+    ./shared/io/Comm/IssmComm.cpp \
+    ./shared/io/Marshalling/IoCodeConversions.cpp \
+    ./shared/io/Marshalling/Marshalling.cpp \
+    ./shared/LatLong/Ll2xyx.cpp \
+    ./shared/LatLong/Xy2llx.cpp \
+    ./shared/FSanalyticals/fsanalyticals.cpp \
+    ./shared/Enum/EnumToStringx.cpp \
+    ./shared/Enum/StringToEnumx.cpp \
+    ./shared/Numerics/Verbosity.cpp \
+    ./shared/Numerics/GaussPoints.cpp \
+    ./shared/Numerics/cross.cpp \
+    ./shared/Numerics/cubic.cpp \
+    ./shared/Numerics/NewtonSolveDnorm.cpp \
+    ./shared/Numerics/ODE1.cpp \
+    ./shared/Numerics/extrema.cpp \
+    ./shared/Numerics/legendre.cpp \
+    ./shared/Numerics/XZvectorsToCoordinateSystem.cpp \
+    ./shared/Numerics/Normals.cpp \
+    ./shared/Numerics/Interpolation.cpp \
+    ./shared/Exceptions/Exceptions.cpp \
+    ./shared/Sorting/binary_search.cpp \
+    ./shared/Semic/Semic.cpp \
+    ./shared/Elements/Cuffey.cpp \
+    ./shared/Elements/BuddJacka.cpp \
+    ./shared/Elements/CuffeyTemperate.cpp \
+    ./shared/Elements/StressIntensityIntegralWeight.cpp \
+    ./shared/Elements/Paterson.cpp \
+    ./shared/Elements/Arrhenius.cpp \
+    ./shared/Elements/NyeCO2.cpp \
+    ./shared/Elements/NyeH2O.cpp \
+    ./shared/Elements/LliboutryDuval.cpp \
+    ./shared/Elements/PrintArrays.cpp \
+    ./shared/Elements/PddSurfaceMassBalance.cpp \
+    ./shared/Elements/PddSurfaceMassBalanceSicopolis.cpp \
+    ./shared/Elements/PddSurfaceMassBalanceFast.cpp \
+    ./shared/Elements/ComputeDelta18oTemperaturePrecipitation.cpp \
+    ./shared/Elements/ComputeMungsmTemperaturePrecipitation.cpp \
+    ./shared/Elements/ComputeD18OTemperaturePrecipitationFromPD.cpp \
+    ./shared/Elements/DrainageFunctionWaterfraction.cpp \
+    ./shared/Elements/EstarComponents.cpp \
+    ./shared/Random/random.cpp \
+    ./shared/Random/randomgenerator.cpp \
+    ./shared/String/DescriptorIndex.cpp \
+    ./toolkits/issm/IssmToolkitUtils.cpp \
+    ./toolkits/issm/IssmSolver.cpp \
+    ./toolkits/mpi/issmmpi.cpp \
+    ./toolkits/mpi/commops/DetermineLocalSize.cpp \
+    ./toolkits/mpi/commops/DetermineGlobalSize.cpp \
+    ./toolkits/mpi/commops/DetermineRowRankFromLocalSize.cpp \
+    ./toolkits/mpi/commops/GetOwnershipBoundariesFromRange.cpp \
+    ./toolkits/ToolkitOptions.cpp \
+    ./modules/MmeToInputFromIdx/MmeToInputFromIdx.cpp\
+    ./modules/MmeToInputx/MmeToInputx.cpp\
+    ./modules/ModelProcessorx/ModelProcessorx.cpp \
+    ./modules/ModelProcessorx/ElementsAndVerticesPartitioning.cpp \
+    ./modules/ModelProcessorx/EdgesPartitioning.cpp \
+    ./modules/ModelProcessorx/FacesPartitioning.cpp \
+    ./modules/ModelProcessorx/CreateParameters.cpp \
+    ./modules/ModelProcessorx/Autodiff/CreateParametersAutodiff.cpp \
+    ./modules/ModelProcessorx/CreateFaces.cpp \
+    ./modules/ModelProcessorx/CreateEdges.cpp \
+    ./modules/ModelProcessorx/CreateSingleNodeToElementConnectivity.cpp \
+    ./modules/ModelProcessorx/CreateNumberNodeToElementConnectivity.cpp \
+    ./modules/ModelProcessorx/CreateElementsVerticesAndMaterials.cpp \
+    ./modules/ModelProcessorx/CreateNodes.cpp \
+    ./modules/ParseToolkitsOptionsx/ParseToolkitsOptionsx.cpp \
+    ./modules/NodesDofx/NodesDofx.cpp \
+    ./modules/NodalValuex/NodalValuex.cpp \
+    ./modules/VertexCoordinatesx/VertexCoordinatesx.cpp \
+    ./modules/ElementCoordinatesx/ElementCoordinatesx.cpp \
+    ./modules/OutputResultsx/OutputResultsx.cpp \
+    ./modules/InputDepthAverageAtBasex/InputDepthAverageAtBasex.cpp \
+    ./modules/InputDuplicatex/InputDuplicatex.cpp \
+    ./modules/InputExtrudex/InputExtrudex.cpp \
+    ./modules/SurfaceAreax/SurfaceAreax.cpp \
+    ./modules/AllocateSystemMatricesx/AllocateSystemMatricesx.cpp \
+    ./modules/CreateJacobianMatrixx/CreateJacobianMatrixx.cpp \
+    ./modules/SystemMatricesx/SystemMatricesx.cpp \
+    ./modules/CreateNodalConstraintsx/CreateNodalConstraintsx.cpp \
+    ./modules/UpdateDynamicConstraintsx/UpdateDynamicConstraintsx.cpp \
+    ./modules/IoModelToConstraintsx/IoModelToConstraintsx.cpp \
+    ./modules/SetActiveNodesLSMx/SetActiveNodesLSMx.cpp \
+    ./modules/InputUpdateFromConstantx/InputUpdateFromConstantx.cpp \
+    ./modules/InputUpdateFromSolutionx/InputUpdateFromSolutionx.cpp \
+    ./modules/GeothermalFluxx/GeothermalFluxx.cpp \
+    ./modules/GetSolutionFromInputsx/GetSolutionFromInputsx.cpp \
+    ./modules/GetVectorFromInputsx/GetVectorFromInputsx.cpp \
+    ./modules/InputUpdateFromVectorx/InputUpdateFromVectorx.cpp \
+    ./modules/FloatingiceMeltingRatex/FloatingiceMeltingRatex.cpp \
+    ./modules/FloatingiceMeltingRatePicox/FloatingiceMeltingRatePicox.cpp \
+    ./modules/FrontalForcingsx/FrontalForcingsx.cpp \
+    ./modules/ConfigureObjectsx/ConfigureObjectsx.cpp \
+    ./modules/SpcNodesx/SpcNodesx.cpp \
+    ./modules/SurfaceMassBalancex/SurfaceMassBalancex.cpp \
+    ./modules/SurfaceMassBalancex/Gembx.cpp \
+    ./modules/Reducevectorgtofx/Reducevectorgtofx.cpp \
+    ./modules/Reduceloadx/Reduceloadx.cpp \
+    ./modules/ConstraintsStatex/ConstraintsStatex.cpp \
+    ./modules/ResetConstraintsx/ResetConstraintsx.cpp \
+    ./modules/ResetFSBasalBoundaryConditionx/ResetFSBasalBoundaryConditionx.cpp \
+    ./modules/Solverx/Solverx.cpp \
+    ./modules/StochasticForcingx/StochasticForcingx.cpp \
+    ./modules/Mergesolutionfromftogx/Mergesolutionfromftogx.cpp \
+    ./modules/UpdateMmesx/UpdateMmesx.cpp \
+    ./cores/ProcessArguments.cpp \
+    ./cores/ResetBoundaryConditions.cpp \
+    ./cores/WrapperCorePointerFromSolutionEnum.cpp \
+    ./cores/WrapperPreCorePointerFromSolutionEnum.cpp \
+    ./cores/CorePointerFromSolutionEnum.cpp \
+    ./cores/ad_core.cpp \
+    ./main/EnvironmentInit.cpp \
+    ./main/EnvironmentFinalize.cpp \
+    ./analyses/EnumToAnalysis.cpp \
+    ./solutionsequences/solutionsequence_la.cpp \
+    ./solutionsequences/solutionsequence_la_theta.cpp \
+    ./solutionsequences/solutionsequence_linear.cpp \
+    ./solutionsequences/solutionsequence_nonlinear.cpp \
+    ./solutionsequences/solutionsequence_newton.cpp \
+    ./solutionsequences/solutionsequence_fct.cpp \
+    ./solutionsequences/solutionsequence_schurcg.cpp \
+    ./solutionsequences/solutionsequence_sampling.cpp \
+    ./solutionsequences/convergence.cpp \
+    ./classes/Options/Options.cpp \
+    ./classes/RiftStruct.cpp \
+    ./modules/ModelProcessorx/Transient/UpdateElementsTransient.cpp \
+    ./modules/ModelProcessorx/Transient/UpdateParametersTransient.cpp \
+    ./cores/transient_core.cpp \
+    ./cores/steadystate_core.cpp \
+    ./cores/masstransport_core.cpp \
+    ./cores/mmemasstransport_core.cpp \
+    ./cores/oceantransport_core.cpp \
+    ./cores/depthaverage_core.cpp \
+    ./cores/extrudefrombase_core.cpp \
+    ./cores/extrudefromtop_core.cpp \
+    ./cores/thermal_core.cpp \
+    ./cores/smb_core.cpp \
+    ./cores/bmb_core.cpp \
+    ./cores/debris_core.cpp \
+    ./solutionsequences/solutionsequence_thermal_nonlinear.cpp \
+    ./modules/GetVectorFromControlInputsx/GetVectorFromControlInputsx.cpp \
+    ./modules/SetControlInputsFromVectorx/SetControlInputsFromVectorx.cpp \
+    ./modules/ModelProcessorx/Control/CreateParametersControl.cpp \
+    ./modules/ModelProcessorx/Control/UpdateElementsAndMaterialsControl.cpp \
+    ./modules/SurfaceAbsVelMisfitx/SurfaceAbsVelMisfitx.cpp \
+    ./modules/SurfaceRelVelMisfitx/SurfaceRelVelMisfitx.cpp \
+    ./modules/SurfaceLogVelMisfitx/SurfaceLogVelMisfitx.cpp \
+    ./modules/SurfaceLogVxVyMisfitx/SurfaceLogVxVyMisfitx.cpp \
+    ./modules/SurfaceAverageVelMisfitx/SurfaceAverageVelMisfitx.cpp \
+    ./modules/ThicknessAbsMisfitx/ThicknessAbsMisfitx.cpp \
+    ./modules/Gradjx/Gradjx.cpp \
+    ./modules/DragCoefficientAbsGradientx/DragCoefficientAbsGradientx.cpp \
+    ./modules/ThicknessAlongGradientx/ThicknessAlongGradientx.cpp \
+    ./modules/ThicknessAcrossGradientx/ThicknessAcrossGradientx.cpp \
+    ./modules/RheologyBbarAbsGradientx/RheologyBbarAbsGradientx.cpp \
+    ./modules/RheologyBAbsGradientx/RheologyBAbsGradientx.cpp \
+    ./shared/Numerics/BrentSearch.cpp \
+    ./shared/m1qn3/m1qn3.cpp \
+    ./cores/control_core.cpp \
+    ./cores/controltao_core.cpp \
+    ./cores/controlm1qn3_core.cpp \
+    ./cores/controladm1qn3_core.cpp \
+    ./cores/controlnudging_core.cpp \
+    ./cores/controlvalidation_core.cpp \
+    ./cores/adjointstressbalance_core.cpp \
+    ./cores/adjointbalancethickness_core.cpp \
+    ./cores/adjointbalancethickness2_core.cpp \
+    ./cores/AdjointCorePointerFromSolutionEnum.cpp \
+    ./solutionsequences/solutionsequence_adjoint_linear.cpp \
+    ./cores/hydrology_core.cpp \
+    ./solutionsequences/solutionsequence_hydro_nonlinear.cpp \
+    ./solutionsequences/solutionsequence_shakti_nonlinear.cpp \
+    ./solutionsequences/solutionsequence_imlglads_nonlinear.cpp \
+    ./solutionsequences/solutionsequence_glads_nonlinear.cpp \
+    ./cores/stressbalance_core.cpp \
+    ./solutionsequences/solutionsequence_stokescoupling_nonlinear.cpp \
+    ./cores/balancethickness_core.cpp \
+    ./cores/balancethickness2_core.cpp \
+    ./cores/balancevelocity_core.cpp \
+    ./cores/dummy_core.cpp \
+    ./cores/surfaceslope_core.cpp \
+    ./cores/bedslope_core.cpp \
+    ./cores/damage_core.cpp \
+    ./cores/levelsetfunctionslope_core.cpp \
+    ./cores/movingfront_core.cpp \
+    ./cores/groundingline_core.cpp \
+    ./modules/GroundinglineMigrationx/GroundinglineMigrationx.cpp \
+    ./classes/Loads/Riftfront.cpp \
+    ./modules/ConstraintsStatex/RiftConstraintsState.cpp \
+    ./modules/ModelProcessorx/CreateOutputDefinitions.cpp \
+    ./modules/OutputDefinitionsResponsex/OutputDefinitionsResponsex.cpp \
+    ./modules/InterpFromMeshToMesh2dx/InterpFromMeshToMesh2dx.cpp \
+    ./shared/Threads/LaunchThread.cpp \
+    ./shared/Threads/PartitionRange.cpp \
+    ./modules/InterpFromGridToMeshx/InterpFromGridToMeshx.cpp \
+    ./modules/InterpFromMeshToGridx/InterpFromMeshToGridx.cpp \
+    ./classes/Inputs/Inputs.cpp \
+    ./classes/Inputs/BoolInput.cpp \
+    ./classes/Inputs/DoubleInput.cpp \
+    ./classes/Inputs/IntInput.cpp \
+    ./classes/Inputs/ElementInput.cpp \
+    ./classes/Inputs/SegInput.cpp \
+    ./classes/Inputs/TriaInput.cpp \
+    ./classes/Inputs/PentaInput.cpp \
+    ./classes/Inputs/DatasetInput.cpp \
+    ./classes/Inputs/ControlInput.cpp \
+    ./classes/Inputs/TransientInput.cpp \
+    ./classes/Inputs/TransientFileInput.cpp \
+    ./classes/Inputs/ArrayInput.cpp \
+    ./classes/Inputs/IntArrayInput.cpp
 #}}}
 # CoDiPack/MeDiPack sources {{{
 if MEDIPACK
@@ -364,22 +364,22 @@ issm_sources += ./toolkits/codipack/ampi_interface.cpp
 endif
 if CODIPACK
 issm_sources += \
-	./toolkits/codipack/CoDiPackGlobal.cpp \
-	./toolkits/codipack/CoDiPackDebug.cpp
+    ./toolkits/codipack/CoDiPackGlobal.cpp \
+    ./toolkits/codipack/CoDiPackDebug.cpp
 endif
 #}}}
 # DAKOTA sources {{{
 if DAKOTA
 issm_sources += \
-	./classes/Dakota/IssmDirectApplicInterface.h \
-	./classes/Dakota/IssmParallelDirectApplicInterface.cpp \
-	./modules/InputUpdateFromDakotax/InputUpdateFromDakotax.cpp \
-	./modules/InputUpdateFromVectorDakotax/InputUpdateFromVectorDakotax.cpp \
-	./modules/InputUpdateFromMatrixDakotax/InputUpdateFromMatrixDakotax.cpp \
-	./modules/AverageOntoPartitionx/AverageOntoPartitionx.cpp \
-	./modules/ModelProcessorx/Dakota/CreateParametersDakota.cpp \
-	./modules/ModelProcessorx/Dakota/UpdateElementsAndMaterialsDakota.cpp \
-	./cores/dakota_core.cpp
+    ./classes/Dakota/IssmDirectApplicInterface.h \
+    ./classes/Dakota/IssmParallelDirectApplicInterface.cpp \
+    ./modules/InputUpdateFromDakotax/InputUpdateFromDakotax.cpp \
+    ./modules/InputUpdateFromVectorDakotax/InputUpdateFromVectorDakotax.cpp \
+    ./modules/InputUpdateFromMatrixDakotax/InputUpdateFromMatrixDakotax.cpp \
+    ./modules/AverageOntoPartitionx/AverageOntoPartitionx.cpp \
+    ./modules/ModelProcessorx/Dakota/CreateParametersDakota.cpp \
+    ./modules/ModelProcessorx/Dakota/UpdateElementsAndMaterialsDakota.cpp \
+    ./cores/dakota_core.cpp
 if SYSTEM_HAS_FMEMOPEN
 issm_sources += ./modules/QmuStatisticsx/QmuStatisticsx.cpp
 endif
@@ -388,22 +388,22 @@ endif
 # PETSc sources {{{
 if PETSC
 issm_sources += \
-	./toolkits/petsc \
-	./toolkits/petsc/patches \
-	./toolkits/petsc/patches/VecToMPISerial.cpp \
-	./toolkits/petsc/patches/MatToMPISerial.cpp \
-	./toolkits/petsc/patches/NewVec.cpp \
-	./toolkits/petsc/patches/PetscOptionsDetermineSolverType.cpp \
-	./toolkits/petsc/patches/NewMat.cpp \
-	./toolkits/petsc/patches/VecFree.cpp \
-	./toolkits/petsc/patches/KSPFree.cpp \
-	./toolkits/petsc/patches/MatFree.cpp \
-	./toolkits/petsc/patches/ISSMToPetscMatrixType.cpp \
-	./toolkits/petsc/patches/ISSMToPetscInsertMode.cpp \
-	./toolkits/petsc/patches/ISSMToPetscNormMode.cpp \
-	./toolkits/petsc/objects/PetscMat.cpp \
-	./toolkits/petsc/objects/PetscVec.cpp \
-	./toolkits/petsc/objects/PetscSolver.cpp
+    ./toolkits/petsc \
+    ./toolkits/petsc/patches \
+    ./toolkits/petsc/patches/VecToMPISerial.cpp \
+    ./toolkits/petsc/patches/MatToMPISerial.cpp \
+    ./toolkits/petsc/patches/NewVec.cpp \
+    ./toolkits/petsc/patches/PetscOptionsDetermineSolverType.cpp \
+    ./toolkits/petsc/patches/NewMat.cpp \
+    ./toolkits/petsc/patches/VecFree.cpp \
+    ./toolkits/petsc/patches/KSPFree.cpp \
+    ./toolkits/petsc/patches/MatFree.cpp \
+    ./toolkits/petsc/patches/ISSMToPetscMatrixType.cpp \
+    ./toolkits/petsc/patches/ISSMToPetscInsertMode.cpp \
+    ./toolkits/petsc/patches/ISSMToPetscNormMode.cpp \
+    ./toolkits/petsc/objects/PetscMat.cpp \
+    ./toolkits/petsc/objects/PetscVec.cpp \
+    ./toolkits/petsc/objects/PetscSolver.cpp
 endif
 #}}}
 # MUMPS sources {{{
@@ -513,7 +513,7 @@ issm_sources += ./analyses/MeltingAnalysis.cpp
 endif
 if MASSTRANSPORT
 issm_sources += ./analyses/MasstransportAnalysis.cpp \
-				./analyses/MmemasstransportAnalysis.cpp
+                ./analyses/MmemasstransportAnalysis.cpp
 endif
 if OCEANTRANSPORT
 issm_sources += ./analyses/OceantransportAnalysis.cpp
@@ -557,37 +557,37 @@ endif
 if LOVE
 if FORTRAN
 issm_sources += \
-	./cores/love_core.cpp \
-	./analyses/LoveAnalysis.cpp \
-	./modules/Zgesvx/Zgesvx.cpp \
-	./modules/Zgesvx/Zgesvx.h \
-	./modules/Zgesvx/dcabs1.f \
-	./modules/Zgesvx/dlamch.f \
-	./modules/Zgesvx/ieeeck.f \
-	./modules/Zgesvx/ilaenv.f \
-	./modules/Zgesvx/iparmq.f \
-	./modules/Zgesvx/izamax.f \
-	./modules/Zgesvx/lsame.f \
-	./modules/Zgesvx/xerbla.f \
-	./modules/Zgesvx/zgemm.f \
-	./modules/Zgesvx/zgeru.f \
-	./modules/Zgesvx/zgesv.f \
-	./modules/Zgesvx/zgetf2.f \
-	./modules/Zgesvx/zgetrf2.f \
-	./modules/Zgesvx/zgetrf.f \
-	./modules/Zgesvx/zgetrs.f \
-	./modules/Zgesvx/zlaswp.f \
-	./modules/Zgesvx/zscal.f \
-	./modules/Zgesvx/zswap.f \
-	./modules/Zgesvx/ztrsm.f
+    ./cores/love_core.cpp \
+    ./analyses/LoveAnalysis.cpp \
+    ./modules/Zgesvx/Zgesvx.cpp \
+    ./modules/Zgesvx/Zgesvx.h \
+    ./modules/Zgesvx/dcabs1.f \
+    ./modules/Zgesvx/dlamch.f \
+    ./modules/Zgesvx/ieeeck.f \
+    ./modules/Zgesvx/ilaenv.f \
+    ./modules/Zgesvx/iparmq.f \
+    ./modules/Zgesvx/izamax.f \
+    ./modules/Zgesvx/lsame.f \
+    ./modules/Zgesvx/xerbla.f \
+    ./modules/Zgesvx/zgemm.f \
+    ./modules/Zgesvx/zgeru.f \
+    ./modules/Zgesvx/zgesv.f \
+    ./modules/Zgesvx/zgetf2.f \
+    ./modules/Zgesvx/zgetrf2.f \
+    ./modules/Zgesvx/zgetrf.f \
+    ./modules/Zgesvx/zgetrs.f \
+    ./modules/Zgesvx/zlaswp.f \
+    ./modules/Zgesvx/zscal.f \
+    ./modules/Zgesvx/zswap.f \
+    ./modules/Zgesvx/ztrsm.f
 endif
 endif
 #}}}
 # Esa sources {{{
 if ESA
 issm_sources += \
-	./cores/esa_core.cpp \
-	./analyses/EsaAnalysis.cpp
+    ./cores/esa_core.cpp \
+    ./analyses/EsaAnalysis.cpp
 endif
 #}}}
 # Ocean sources {{{
@@ -609,29 +609,29 @@ endif
 # Sampling sources {{{
 if SAMPLING
 issm_sources += \
-	./cores/sampling_core.cpp \
-	./analyses/SamplingAnalysis.cpp
+    ./cores/sampling_core.cpp \
+    ./analyses/SamplingAnalysis.cpp
 endif
 #}}}
 # SLC sources {{{
 if SEALEVELCHANGE
 issm_sources += \
-	./cores/sealevelchange_core.cpp \
-	./analyses/SealevelchangeAnalysis.cpp\
-	./classes/GrdLoads.cpp\
-	./classes/SealevelGeometry.cpp
+    ./cores/sealevelchange_core.cpp \
+    ./analyses/SealevelchangeAnalysis.cpp\
+    ./classes/GrdLoads.cpp\
+    ./classes/SealevelGeometry.cpp
 
 # GIA Ivins physics (only if have Fortran)
 if FORTRAN
 issm_sources += \
-	./modules/GiaDeflectionCorex/GiaDeflectionCorex.cpp \
-	./modules/GiaDeflectionCorex/distme.f \
-	./modules/GiaDeflectionCorex/freed.f \
-	./modules/GiaDeflectionCorex/ojrule.f \
-	./modules/GiaDeflectionCorex/pwise.f \
-	./modules/GiaDeflectionCorex/qwise.f \
-	./modules/GiaDeflectionCorex/stot.f \
-	./modules/GiaDeflectionCorex/what0.f
+    ./modules/GiaDeflectionCorex/GiaDeflectionCorex.cpp \
+    ./modules/GiaDeflectionCorex/distme.f \
+    ./modules/GiaDeflectionCorex/freed.f \
+    ./modules/GiaDeflectionCorex/ojrule.f \
+    ./modules/GiaDeflectionCorex/pwise.f \
+    ./modules/GiaDeflectionCorex/qwise.f \
+    ./modules/GiaDeflectionCorex/stot.f \
+    ./modules/GiaDeflectionCorex/what0.f
 endif
 
 endif
@@ -653,37 +653,37 @@ neopz_sources = ./classes/AmrNeopz.cpp
 #}}}
 # Modules sources {{{
 modules_sources = \
-	./shared/Exp/exp.cpp \
-	./shared/Triangle/AssociateSegmentToElement.cpp \
-	./shared/Triangle/GridInsideHole.cpp \
-	./shared/Triangle/OrderSegments.cpp \
-	./shared/Triangle/SplitMeshForRifts.cpp \
-	./shared/Triangle/TriangleUtils.cpp \
-	./modules/Trianglex/Trianglex.cpp \
-	./modules/ProcessRiftsx/ProcessRiftsx.cpp \
-	./modules/PointCloudFindNeighborsx/PointCloudFindNeighborsx.cpp \
-	./modules/PointCloudFindNeighborsx/PointCloudFindNeighborsxt.cpp \
-	./modules/InterpFromMesh2dx/InterpFromMesh2dx.cpp \
-	./modules/InterpFromMesh2dx/InterpFromMesh2dxt.cpp \
-	./modules/InterpFromMeshToMesh3dx/InterpFromMeshToMesh3dx.cpp \
-	./modules/MeshProfileIntersectionx/MeshProfileIntersectionx.cpp \
-	./modules/ContourToMeshx/ContourToMeshx.cpp \
-	./modules/ContourToMeshx/ContourToMeshxt.cpp \
-	./modules/ExpToLevelSetx/ExpToLevelSetx.cpp \
-	./modules/ExpToLevelSetx/ExpToLevelSetxt.cpp \
-	./modules/ContourToNodesx/ContourToNodesx.cpp \
-	./modules/DistanceToMaskBoundaryx/DistanceToMaskBoundaryx.cpp \
-	./modules/DistanceToMaskBoundaryx/DistanceToMaskBoundaryxt.cpp \
-	./modules/NodeConnectivityx/NodeConnectivityx.cpp \
-	./modules/ElementConnectivityx/ElementConnectivityx.cpp \
-	./modules/PropagateFlagsFromConnectivityx/PropagateFlagsFromConnectivityx.cpp
+    ./shared/Exp/exp.cpp \
+    ./shared/Triangle/AssociateSegmentToElement.cpp \
+    ./shared/Triangle/GridInsideHole.cpp \
+    ./shared/Triangle/OrderSegments.cpp \
+    ./shared/Triangle/SplitMeshForRifts.cpp \
+    ./shared/Triangle/TriangleUtils.cpp \
+    ./modules/Trianglex/Trianglex.cpp \
+    ./modules/ProcessRiftsx/ProcessRiftsx.cpp \
+    ./modules/PointCloudFindNeighborsx/PointCloudFindNeighborsx.cpp \
+    ./modules/PointCloudFindNeighborsx/PointCloudFindNeighborsxt.cpp \
+    ./modules/InterpFromMesh2dx/InterpFromMesh2dx.cpp \
+    ./modules/InterpFromMesh2dx/InterpFromMesh2dxt.cpp \
+    ./modules/InterpFromMeshToMesh3dx/InterpFromMeshToMesh3dx.cpp \
+    ./modules/MeshProfileIntersectionx/MeshProfileIntersectionx.cpp \
+    ./modules/ContourToMeshx/ContourToMeshx.cpp \
+    ./modules/ContourToMeshx/ContourToMeshxt.cpp \
+    ./modules/ExpToLevelSetx/ExpToLevelSetx.cpp \
+    ./modules/ExpToLevelSetx/ExpToLevelSetxt.cpp \
+    ./modules/ContourToNodesx/ContourToNodesx.cpp \
+    ./modules/DistanceToMaskBoundaryx/DistanceToMaskBoundaryx.cpp \
+    ./modules/DistanceToMaskBoundaryx/DistanceToMaskBoundaryxt.cpp \
+    ./modules/NodeConnectivityx/NodeConnectivityx.cpp \
+    ./modules/ElementConnectivityx/ElementConnectivityx.cpp \
+    ./modules/PropagateFlagsFromConnectivityx/PropagateFlagsFromConnectivityx.cpp
 
 if CHACO
 modules_sources += \
-	./modules/Chacox/Chacox.cpp \
-	./modules/Chacox/input_parse.cpp \
-	./modules/Chacox/chaco_seconds.cpp \
-	./modules/Chacox/user_params.cpp
+    ./modules/Chacox/Chacox.cpp \
+    ./modules/Chacox/input_parse.cpp \
+    ./modules/Chacox/chaco_seconds.cpp \
+    ./modules/Chacox/user_params.cpp
 endif
 #}}}
 
@@ -691,19 +691,19 @@ endif
 # Kriging sources {{{
 if KRIGING
 issm_sources += \
-	./classes/kriging/Observations.cpp \
-	./classes/kriging/GaussianVariogram.cpp \
-	./classes/kriging/ExponentialVariogram.cpp \
-	./classes/kriging/SphericalVariogram.cpp \
-	./classes/kriging/PowerVariogram.cpp \
-	./classes/kriging/Quadtree.cpp \
-	./classes/kriging/Covertree.cpp \
-	./classes/kriging/Observation.cpp \
-	./modules/Krigingx/pKrigingx.cpp
+    ./classes/kriging/Observations.cpp \
+    ./classes/kriging/GaussianVariogram.cpp \
+    ./classes/kriging/ExponentialVariogram.cpp \
+    ./classes/kriging/SphericalVariogram.cpp \
+    ./classes/kriging/PowerVariogram.cpp \
+    ./classes/kriging/Quadtree.cpp \
+    ./classes/kriging/Covertree.cpp \
+    ./classes/kriging/Observation.cpp \
+    ./modules/Krigingx/pKrigingx.cpp
 
 modules_sources += \
-	./modules/Krigingx/Krigingx.cpp \
-	./modules/Krigingx/pKrigingx.cpp
+    ./modules/Krigingx/Krigingx.cpp \
+    ./modules/Krigingx/pKrigingx.cpp
 endif
 #}}}
 # Library flags and sources {{{
@@ -768,17 +768,19 @@ endif
 
 # NOTE:
 # - On Linux, We probably do not need the -static flag as long as we only
-#	generate static libraries for external packages. Dynamic system libraries
-#	will be linked to, whether we like it or not, if no static version is
-#	available.
+#   generate static libraries for external packages. Dynamic system libraries
+#   will be linked to, whether we like it or not, if no static version is
+#   available.
 # - On macOS, static linking of binaries is not supported.
+# - On Windows, we used to have '-Wl,-static', but we are no longer creating a 
+#   static copy of libmsmpi and are instead distributing ISSM with DLLs.
 #
 if STANDALONE_EXECUTABLES
 if MAC
 AM_LDFLAGS += -Wl,-rpath,'@loader_path/../lib'
 else
 if MSYS2
-AM_LDFLAGS += -Wl,-static
+AM_LDFLAGS += 
 else
 AM_LDFLAGS += -Wl,--disable-new-dtags -Wl,-rpath,'$$ORIGIN/../lib'
 endif
