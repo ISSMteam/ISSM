@@ -818,6 +818,7 @@ void       Tria::CalvingCrevasseDepth(){/*{{{*/
 		s_xy_input->GetInputValue(&s_xy,&gauss);
 		s_yy_input->GetInputValue(&s_yy,&gauss);
 
+#if !defined(_HAVE_ADOLC_)
 		if(surface_hydrology_type ==0){
 			waterheight_input->GetInputValue(&water_height,&gauss);}
 		else if(surface_hydrology_type ==1){
@@ -913,6 +914,9 @@ void       Tria::CalvingCrevasseDepth(){/*{{{*/
 				basal_crevasse[iv] = (rho_ice/(rho_seawater-rho_ice))* (2*s1/ (rho_ice*constant_g)-Hab);
 			}
 		}
+		#else
+		_error_("ADOLC does not support this code");
+		#endif
 
 		/*crevasse depths (total = surface + basal)*/
 		if(surface_crevasse[iv]<0.) surface_crevasse[iv]=0.;
