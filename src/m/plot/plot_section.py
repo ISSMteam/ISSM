@@ -199,44 +199,22 @@ def plot_section(md,data,options,fig,axgrid,gridindex):
                     #A=elements[:,0]; B=elements[:,1]; C=elements[:,2];  D=elements[:,3]
                     #patch( 'Faces', [A B C D], 'Vertices', [s z zeros(length(s),1)],'FaceVertexCData',data_s,'FaceColor','interp','EdgeColor','none');
                     ax = axgrid[gridindex]
-                    if 0:
-                        #vertices = np.vstack([s, z])
-                        polygons = np.stack([s[elements-1], z[elements-1]],axis=2)
-                        print(polygons.shape)
+                    triangles = np.vstack([
+                        elements[:,[0,1,2]]-1,
+                        elements[:,[0,2,3]]-1
+                        ])
+                    tri = mpl.tri.Triangulation(s, z, triangles)
 
-                        if not options.exist('caxis'):
-                            options.addfielddefault('caxis',[min(data_s), max(data_s)])
-                        caxis=options.getfieldvalue('caxis')
-                        norm=mpl.colors.Normalize(vmin=caxis[0],vmax=caxis[1])
-                        #options.addfielddefault('colornorm',norm)
+                    if not options.exist('colormap'):
+                        options.addfielddefault('colormap',mpl.cm.viridis)
 
-                        collection = mpl.collections.PolyCollection(polygons,
-                                                                    array=np.mean(data_s[elements-1],axis=1),
-                                                                    cmap=options.getfieldvalue('colormap'),
-                                                                    norm=norm,
-                                                                    rasterized=True,
-                                                                    edgecolors='none')
-                        ax.add_collection(collection)
-                    else:
-                        triangles = np.vstack([
-                            elements[:,[0,1,2]]-1,
-                            elements[:,[0,2,3]]-1
-                            ])
-                        tri = mpl.tri.Triangulation(s, z, triangles)
+                    #NOTE: tricontourf does not support nan value in dataset.
+                    data_s[np.isnan(data_s)]=0.0
 
-                        if not options.exist('colormap'):
-                            options.addfielddefault('colormap',mpl.cm.viridis)
-
-                        #NOTE: tricontourf does not support nan value in dataset.
-                        data_s[np.isnan(data_s)]=0.0
-
-                        ax.tricontourf(tri, data_s, edgecolor='none',
-                                    levels=256,
-                                    cmap=options.getfieldvalue('colormap'),
-                                    vmin=caxis_opt[0],vmax=caxis_opt[1])
-                        #ax.tripcolor(tri, data_s, edgecolor='none',
-                        #             cmap=options.getfieldvalue('colormap'))
-                                    #shading='interp',
+                    ax.tricontourf(tri, data_s, edgecolor='none',
+                                levels=256,extend='both',
+                                cmap=options.getfieldvalue('colormap'),
+                                vmin=caxis_opt[0],vmax=caxis_opt[1])
                 else:
                     raise Exception('Error: ''view''==3 is yet not supported in Python.')
 
