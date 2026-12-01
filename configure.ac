@@ -25,8 +25,8 @@ AC_CANONICAL_TARGET
 AC_PROG_CC( [mpicc icc cl icl gcc])             # C compiler
 AC_PROG_CPP                                     # C preprocessor (after CC)
 AC_PROG_CXX([mpicxx mpic++ icpc cl icl g++])    # C++ compiler
-AC_PROG_F77([mpifort ifort g77 gfortran])       # Fortran 77 compiler
-AC_PROG_FC( [mpifort ifort gfortran])           # Fortran compiler
+AC_PROG_F77([mpifc mpifort ifort g77 gfortran]) # Fortran 77 compiler
+AC_PROG_FC( [mpifc mpifort ifort gfortran])     # Fortran compiler
 
 #AUTOMAKE
 AM_INIT_AUTOMAKE([foreign])     # Initialize automake and declare foreign (don't need a ChangeLog, INSTALL, etc)
