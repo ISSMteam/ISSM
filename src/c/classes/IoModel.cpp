@@ -2333,7 +2333,7 @@ void  IoModel::FetchDataToInput(Inputs* inputs,Elements* elements,const char* ve
 	IssmDouble  scalar;
 	IssmDouble *doublearray = NULL;
 	int         M,N;
-	bool testnewapproach = false;
+	bool testnewapproach = true;
 
 	/*First of, find the record for the name, and get code  of data type: */
 	this->SetFilePointerToData(&code, &vector_layout,vector_name);
