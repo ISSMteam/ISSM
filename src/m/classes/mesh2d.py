@@ -3,7 +3,7 @@ from checkfield import checkfield
 from fielddisplay import fielddisplay
 import MatlabFuncs as m
 from WriteData import WriteData
-
+from structtoobj import structtoobj
 
 class mesh2d(object):
     """mesh2d class definition
@@ -12,7 +12,7 @@ class mesh2d(object):
         mesh2d = mesh2d()
     """
 
-    def __init__(self):  # {{{
+    def __init__(self, *args):  # {{{
         self.x = np.nan
         self.y = np.nan
         self.elements = np.nan
@@ -36,9 +36,18 @@ class mesh2d(object):
         self.extractedvertices = np.nan
         self.extractedelements = np.nan
 
-        # Set defaults
-        self.setdefaultparameters()
+        if len(args) == 0:
+            # Set defaults
+            self.setdefaultparameters()
+        elif len(args) == 1:
+            inputstruct = args[0]
+        
+            # Set default parameters
+            self.setdefaultparameters()
 
+            self = structtoobj(self, inputstruct)
+        else:
+            raise RuntimeError('constructor not supported.')
     # }}}
 
     def __repr__(self):  # {{{
