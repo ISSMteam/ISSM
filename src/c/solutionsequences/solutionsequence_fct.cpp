@@ -395,6 +395,7 @@ void solutionsequence_fct(FemModel* femmodel){/*{{{*/
 	Vector<IssmDouble>*  p  = NULL;
 	Vector<IssmDouble>*  ug = NULL;
 	Vector<IssmDouble>*  uf = NULL;
+	Vector<IssmDouble>*  ys = NULL;
 	MasstransportAnalysis* manalysis = NULL;
 	DamageEvolutionAnalysis* danalysis = NULL;
 
@@ -515,8 +516,12 @@ void solutionsequence_fct(FemModel* femmodel){/*{{{*/
 	VecFree(&udot);
 	VecFree(&Ml_petsc);
 
-	/*Update Element inputs*/
-	InputUpdateFromSolutionx(femmodel,uf);
+	/*Merge the solved free dofs with constrained dofs before updating inputs*/
+	CreateNodalConstraintsx(&ys,femmodel->nodes);
+	Mergesolutionfromftogx(&ug,uf,ys,femmodel->nodes,femmodel->parameters);
+	InputUpdateFromSolutionx(femmodel,ug);
+	delete ug;
+	delete ys;
 	delete uf;
 
 	#endif
