@@ -2210,14 +2210,13 @@ void       Element::InputCreateLocal(IssmDouble* vector,Inputs* inputs,IoModel* 
 			else _error_("could not recognize nature of vector from code " << code);
 		}
 		else if(M==iomodel->numberofelements+1){
-			_error_("TO BE ADDED");
 			/*create transient input: */
 			IssmDouble* times = xNew<IssmDouble>(N);
-			for(int t=0;t<N;t++) times[t] = vector[(M-1)*N+t];
+			for(int t=0;t<N;t++) times[t] = vector[iomodel->numberofelements_local*N+t];
 			inputs->SetTransientInput(vector_enum,times,N);
 			TransientInput* transientinput = inputs->GetTransientInput(vector_enum);
 			for(int t=0;t<N;t++){
-				IssmDouble value=vector[N*this->Sid()+t];
+				IssmDouble value=vector[N*this->lid+t];
 				switch(this->ObjectEnum()){
 					case TriaEnum:  transientinput->AddTriaTimeInput( t,1,&(this->lid),&value,P0Enum); break;
 					case PentaEnum: transientinput->AddPentaTimeInput(t,1,&(this->lid),&value,P0Enum); break;

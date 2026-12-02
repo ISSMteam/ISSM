@@ -1486,8 +1486,12 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 			if(M==this->numberofelements){
 				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numelements_per_proc[rank];
 			}
+			else if(M==this->numberofelements+1){
+				istimeseries = true;
+				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numelements_per_proc[rank]+1;
+			}
 			else{
-				_error_("not supported yet");
+				_error_("not supported yet ( M = "<<M<<" ) (while fetching "<<data_name<<")");
 			}
 		}
 		else{
