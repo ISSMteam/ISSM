@@ -2140,8 +2140,6 @@ void       Element::InputCreateLocal(IssmDouble* vector,Inputs* inputs,IoModel* 
 			xDelete<IssmDouble>(times);
 		}
 		else if(M==iomodel->numberofelements){
-			_error_("TO BE ADDED 2");
-
 			/*This is a Patch!*/
 			IssmDouble* evalues = xNew<IssmDouble>(N);
 			for(int j=0;j<N;j++) evalues[j]=vector[this->lid*N+j];

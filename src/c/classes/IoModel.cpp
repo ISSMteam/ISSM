@@ -1409,6 +1409,7 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 	int          M,N,M_local;
    int          code,layout;
 	bool         istimeseries = false;
+	bool         patch        = false; /*layout 1 data given per element (element x nodes)*/
 	IssmPDouble *matrix       = NULL;
 	int          my_rank      = IssmComm::GetRank();
 
@@ -1478,6 +1479,10 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 				istimeseries = true;
 				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numvertices_per_proc[rank]+1;
 			}
+			else if(M==this->numberofelements){
+				patch = true;
+				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numelements_per_proc[rank];
+			}
 			else{
 				_error_("Size "<<M<<"x"<<N<<" not supported yet for layout=1 (while fetching "<<data_name<<")");
 			}
@@ -1518,12 +1523,12 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 
 			/*Construct matrix relevant to this rank*/
 			all_matrices[rank] = xNew<IssmPDouble>(M_local_list[rank]*N);
-			if(layout==1){
+			if(layout==1 && !patch){
 				for(int i=0; i<this->numvertices_per_proc[rank]; i++){
 					for(int j=0; j<N; j++){ all_matrices[rank][i*N+j] = fullmatrix[this->rank0_vert_send_ids[rank][i]*N+j]; }
 				}
 			}
-			else if(layout==2 || layout==3){
+			else if(layout==2 || layout==3 || patch){
 				int counter = 0;
 				for(int i=0; i<this->numberofelements; i++){
 					if(this->epart[i]==rank){
