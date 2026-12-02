@@ -2231,12 +2231,11 @@ void       Element::InputCreateLocal(IssmDouble* vector,Inputs* inputs,IoModel* 
 		}
 	}
 	else if(vector_type==3){ //Double array matrix
-		_error_("TO BE ADDED");
 
-		/*For right now we are static */
+		/*For right now we are static (rows are local elements, see IoModel::FetchDataLocal)*/
 		if(M==iomodel->numberofelements){
 			IssmDouble* layers = xNewZeroInit<IssmDouble>(N);
-			for(int t=0;t<N;t++) layers[t] = vector[N*this->Sid()+t];
+			for(int t=0;t<N;t++) layers[t] = vector[N*this->lid+t];
 			inputs->SetArrayInput(vector_enum,this->lid,layers,N);
 			xDelete<IssmDouble>(layers);
 		}

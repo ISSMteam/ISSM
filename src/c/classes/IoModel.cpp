@@ -1482,11 +1482,11 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 				_error_("Size "<<M<<"x"<<N<<" not supported yet for layout=1 (while fetching "<<data_name<<")");
 			}
 		}
-		else if(layout==2){
+		else if(layout==2 || layout==3){
 			if(M==this->numberofelements){
 				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numelements_per_proc[rank];
 			}
-			else if(M==this->numberofelements+1){
+			else if(layout==2 && M==this->numberofelements+1){
 				istimeseries = true;
 				for(int rank=0;rank<num_procs;rank++) M_local_list[rank] = this->numelements_per_proc[rank]+1;
 			}
@@ -1523,7 +1523,7 @@ void  IoModel::FetchDataLocal(IssmDouble** pmatrix,int* pM,int* pN,const char* d
 					for(int j=0; j<N; j++){ all_matrices[rank][i*N+j] = fullmatrix[this->rank0_vert_send_ids[rank][i]*N+j]; }
 				}
 			}
-			else if(layout==2){
+			else if(layout==2 || layout==3){
 				int counter = 0;
 				for(int i=0; i<this->numberofelements; i++){
 					if(this->epart[i]==rank){
