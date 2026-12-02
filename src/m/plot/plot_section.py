@@ -48,7 +48,7 @@ def plot_section(md,data,options,fig,axgrid,gridindex):
     numcurves=np.shape(data)[1]
     if is2d:
         #NOTE: It seems that this colormap is only used for 2D dataset.
-        colorm=options.getfieldvalue(options,'colormap',mpl.cm.tab20)
+        colorm=options.getfieldvalue('colormap',mpl.cm.tab20)
 
     #replug x and y onto model so that SectionValue treats the problem correctly
     md3d=copy.deepcopy(md)
@@ -156,7 +156,8 @@ def plot_section(md,data,options,fig,axgrid,gridindex):
                 #plot section value
                 if(i==0):
                     ax=axgrid[gridindex]
-                ax.plot(s,data_s,'color',color[i,:],'LineWidth',options.getfieldvalue('linewidth',1))
+                # ax.plot(s,data_s,'color',color[i,:],'LineWidth',options.getfieldvalue('linewidth',1))
+                ax.plot(s,data_s,linewidth=options.getfieldvalue('linewidth',1))
 
                 #3D
             else:
