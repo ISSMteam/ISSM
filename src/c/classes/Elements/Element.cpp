@@ -4978,10 +4978,10 @@ void       Element::ResultToVector(Vector<IssmDouble>* vector,int output_enum){/
 } /*}}}*/
 void       Element::RignotMeltParameterization(){/*{{{*/
 
-	const int numvertices = this->GetNumberOfVertices();
-	IssmDouble A, B, alpha, beta;
-	IssmDouble bed,qsg,qsg_basin,TF,yts;
-	int numbasins,basinid;
+	const int   numvertices = this->GetNumberOfVertices();
+	IssmDouble  A, B, alpha, beta;
+	IssmDouble  bed,qsg,qsg_basin,TF,yts;
+	int         numbasins,basinid,temp;
 	IssmDouble* basin_icefront_area=NULL;
 
 	/* Coefficients */
@@ -4998,8 +4998,10 @@ void       Element::RignotMeltParameterization(){/*{{{*/
 
 	this->FindParam(&yts, ConstantsYtsEnum);
 	this->parameters->FindParam(&numbasins,FrontalForcingsNumberofBasinsEnum);
-	this->parameters->FindParam(&basin_icefront_area,&numbasins,FrontalForcingsBasinIcefrontAreaEnum);
+	this->parameters->FindParam(&basin_icefront_area,&temp,FrontalForcingsBasinIcefrontAreaEnum); _assert_(temp==numbasins);
 	IssmDouble meltrates[MAXVERTICES];  
+	_assert_(basinid<=numbasins);
+	//_assert_(basinid>=0);
 
 	/* Start looping on the number of vertices: */
 	Gauss* gauss=this->NewGauss();
@@ -5011,8 +5013,9 @@ void       Element::RignotMeltParameterization(){/*{{{*/
 		qsg_input->GetInputValue(&qsg,gauss);
 		TF_input->GetInputValue(&TF,gauss);
 
-		if(basin_icefront_area[basinid]==0.) meltrates[iv]=0.;
+		if(basin_icefront_area[basinid]==0. || basinid<0) meltrates[iv]=0.;
 		else{
+			_assert_(basinid<temp);
 			/* change the unit of qsg (m^3/d -> m/d) with ice front area */
 			qsg_basin=qsg/basin_icefront_area[basinid];
 
@@ -5039,7 +5042,12 @@ void       Element::SetSubglacialDischargeFromBasins(IssmDouble* basin_discharge
 	IssmDouble qsg[MAXVERTICES];
 
 	this->GetInputValue(&basinid,FrontalForcingsBasinIdEnum);
-	for(int iv=0;iv<numvertices;iv++) qsg[iv] = (basinid<0) ? 0. : basin_discharge[basinid];
+	for(int iv=0;iv<numvertices;iv++){
+		qsg[iv] = (basinid<0) ? 0. : basin_discharge[basinid];
+		_assert_(qsg[iv]>=0.);
+		_assert_(!xIsNan<IssmDouble>(qsg[iv]));
+		_assert_(!xIsInf<IssmDouble>(qsg[iv]));
+	}
 
 	this->AddInput(FrontalForcingsSubglacialDischargeEnum,&qsg[0],P1Enum);
 }
