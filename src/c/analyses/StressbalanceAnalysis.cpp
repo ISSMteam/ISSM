@@ -5234,6 +5234,12 @@ ElementMatrix* StressbalanceAnalysis::CreateKMatrixFSFriction(Element* element){
 	int pnumnodes = element->NumberofNodesPressure();
 	int numdof    = vnumnodes*dim + pnumnodes;
 
+	/*Prepare coordinate system list*/
+	int* cs_list = xNew<int>(vnumnodes+pnumnodes);
+	if(dim==2) for(int i=0;i<vnumnodes;i++) cs_list[i] = XYEnum;
+	else       for(int i=0;i<vnumnodes;i++) cs_list[i] = XYZEnum;
+	for(int i=0;i<pnumnodes;i++) cs_list[vnumnodes+i] = PressureEnum;
+
 	/*Initialize Element matrix and vectors*/
 	ElementMatrix* Ke = element->NewElementMatrix(FSvelocityEnum);
 	IssmDouble* vbasis=xNew<IssmDouble>(vnumnodes);
@@ -5298,11 +5304,17 @@ ElementMatrix* StressbalanceAnalysis::CreateKMatrixFSFriction(Element* element){
 		}
 	}
 
-	/*DO NOT Transform Coordinate System: this stiffness matrix is already expressed in tangential coordinates*/
+	/*Transform coordinate system: each basal node has its own tangential/normal frame (built from the
+	 * local bed slope in ResetFSBasalBoundaryCondition), so the off-diagonal (node i != node j) blocks of
+	 * this mass-matrix-like friction term need Ti^T*Tj, not the identity implicitly assumed by leaving the
+	 * matrix untransformed. Only the i==j blocks are rotation-invariant (Ti^T*(c*I)*Ti=c*I); on a rough bed
+	 * where neighboring nodes' frames diverge, skipping this introduced spurious basal noise.*/
+	element->TransformStiffnessMatrixCoord(Ke,cs_list);
 
 	/*Clean up and return*/
 	delete gauss;
 	delete friction;
+	xDelete<int>(cs_list);
 	xDelete<IssmDouble>(xyz_list_base);
 	xDelete<IssmDouble>(vbasis);
 	return Ke;

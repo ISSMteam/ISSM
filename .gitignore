@@ -117,6 +117,7 @@ examples/AMR/VTK
 examples/Greenland/*.mat
 examples/Inversion/*.mat
 examples/Inversion/*.tar.gz
+examples/Pig2/Models
 
 # User-specific files#
 src/m/*_settings.m
