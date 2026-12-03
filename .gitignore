@@ -57,6 +57,7 @@ src/c/issm_ocean
 src/c/issm_post
 src/c/issm_slc
 src/m/Makefile
+src/m/classes/clusters/*_settings.m
 src/wrappers/Makefile
 src/wrappers/javascript/Makefile
 src/wrappers/matlab/Makefile
