@@ -4,6 +4,8 @@ function [bedout sourceout] = interpJakobsson2020(X,Y,string),
 %   Usage:
 %      [bedout,sourceout] = interpJakobsson2020(X,Y,string)
 
+warning('This function is deprecated, use interpIBCAO');
+
 switch oshostname(),
 	case {'ronne'}
 		ncpath ='/home/ModelData/Greenland/IBCAO/IBCAO_v4_200m.nc';
