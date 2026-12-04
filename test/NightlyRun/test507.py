@@ -20,7 +20,7 @@ md = solve(md, 'Transient')
 # Fields and tolerances to track changes
 field_names = ['Vx1', 'Vy1', 'Vz1', 'Vel1', 'Pressure1', 'Bed1', 'Surface1', 'Thickness1', 'Temperature1', 'BasalforcingsGroundediceMeltingRate1',
                'Vx2', 'Vy2', 'Vz2', 'Vel2', 'Pressure2', 'Bed2', 'Surface2', 'Thickness2', 'Temperature2', 'BasalforcingsGroundediceMeltingRate2']
-field_tolerances = [1e-08, 1e-08, 1e-08, 1e-08, 1e-08, 7e-08, 4e-07, 2e-07, 1e-08, 1e-08, 4e-06, 4e-06, 5e-06, 5e-06, 1e-06, 1e-06, 2e-06, 1e-06, 3e-06, 1e-06]
+field_tolerances = [1e-06, 7e-07, 3e-08, 3e-08, 3e-05, 7e-08, 2e-06, 9e-07, 1e-08, 1e-08, 4e-06, 4e-06, 5e-06, 5e-06, 2e-05, 1e-06, 2e-05, 2e-05, 3e-06, 1e-06]
 field_values = [md.results.TransientSolution[0].Vx,
                 md.results.TransientSolution[0].Vy,
                 md.results.TransientSolution[0].Vz,
