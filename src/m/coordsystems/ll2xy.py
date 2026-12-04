@@ -43,11 +43,14 @@ def ll2xy(lat, lon, sgn, *args):
 
     # Conversion constant from degrees to radians
     #cde = 57.29577951
+    # WGS84 ellipsoid (same as the MATLAB version)
     # Radius of the earth in meters
-    re = 6378.273 * pow(10, 3)
-    # Eccentricity of the Hughes ellipsoid squared
-    ex2 = 0.006693883
-    # Eccentricity of the Hughes ellipsoid
+    re = 6378137.
+    # Earth flattening
+    f = 1. / 298.257223563
+    # Eccentricity squared
+    ex2 = 2 * f - f**2
+    # Eccentricity
     ex = np.sqrt(ex2)
 
     latitude = np.abs(lat) * np.pi / 180.
@@ -67,10 +70,8 @@ def ll2xy(lat, lon, sgn, *args):
     y = -rho * sgn * np.cos(sgn * longitude)
     x = rho * sgn * np.sin(sgn * longitude)
 
-    cnt1 = np.nonzero(latitude >= np.pi / 2.)[0]
-
-    if len(cnt1)>0:
-        x[cnt1] = 0.0
-        y[cnt1] = 0.0
+    pole = latitude >= np.pi / 2.
+    x = np.where(pole, 0.0, x)
+    y = np.where(pole, 0.0, y)
 
     return x, y

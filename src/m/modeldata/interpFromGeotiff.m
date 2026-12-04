@@ -21,15 +21,14 @@ if nargin < 4
 	nanValue = 10^30;
 end
 
-
 usemap = 0;
-if license('test','map_toolbox')==0
-	disp('WARNING: map toolbox not installed, trying in-house code');
-	usemap = 0;
-elseif license('checkout','map_toolbox')==0
-	disp('WARNING: map toolbox not available (checkout failed), trying in-house code');
-	usemap = 0;
-end
+%if license('test','map_toolbox')==0
+%	disp('WARNING: map toolbox not installed, trying in-house code');
+%	usemap = 0;
+%elseif license('checkout','map_toolbox')==0
+%	disp('WARNING: map toolbox not available (checkout failed), trying in-house code');
+%	usemap = 0;
+%end
 
 if usemap
 	[data,R] = geotiffread(geotiffname);

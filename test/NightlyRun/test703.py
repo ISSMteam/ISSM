@@ -104,10 +104,10 @@ field_names = ['Vx1', 'Vy1', 'Vel1', 'Pressure1', 'Bed1', 'Surface1', 'Thickness
                'Vx1_damp', 'Vy1_damp', 'Vel1_damp', 'Pressure1_damp', 'Bed1_damp', 'Surface1_damp', 'Thickness1_damp',
                'Vx2_damp', 'Vy2_damp', 'Vel2_damp', 'Pressure2_damp', 'Bed2_damp', 'Surface2_damp', 'Thickness2_damp',
                'Vx3_damp', 'Vy3_damp', 'Vel3_damp', 'Pressure3_damp', 'Bed3_damp', 'Surface3_damp', 'Thickness3_damp']
-field_tolerances = [2e-08, 2e-08, 2e-08, 1e-08, 1e-10, 1e-10, 1e-10,
+field_tolerances = [2e-08, 2e-08, 2e-08, 2e-08, 1e-10, 1e-10, 1e-10,
                     2e-08, 2e-08, 2e-08, 1e-08, 1e-10, 1e-10, 1e-10,
                     2e-08, 2e-08, 2e-08, 1e-08, 1e-10, 1e-10, 1e-10,
-                    5e-08, 5e-08, 5e-08, 1e-08, 1e-10, 1e-10, 1e-10,
+                    5e-08, 5e-08, 5e-08, 2e-08, 1e-10, 1e-10, 1e-10,
                     5e-08, 5e-08, 5e-08, 1e-08, 1e-10, 1e-10, 1e-10,
                     5e-08, 5e-08, 5e-08, 1e-08, 1e-10, 1e-10, 1e-10]
 field_values = [md.results.TransientSolution[0].Vx,

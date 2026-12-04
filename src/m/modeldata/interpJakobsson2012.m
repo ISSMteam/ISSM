@@ -4,6 +4,8 @@ function [bedout sourceout] = interpJakobsson2012(X,Y,string),
 %   Usage:
 %      [bedout,sourceout] = interpJakobsson2012(X,Y,string)
 
+warning('This function is deprecated, use interpIBCAO');
+
 switch oshostname(),
 	case {'murdo','thwaites','astrid'}
 		ncpath ='/u/astrid-r1b/morlighe/issmjpl/proj-morlighem/DatasetGreenland/Data/IBCAO/IBCAO_V3_500m_RR.grd';

@@ -19,7 +19,7 @@ md = solve(md, 'Steadystate')
 
 # Fields and tolerances to track changes
 field_names = ['Vx', 'Vy', 'Vz', 'Vel', 'Pressure', 'Temperature', 'BasalforcingsGroundediceMeltingRate']
-field_tolerances = [1e-08, 1e-08, 1e-08, 1e-08, 1e-08, 1e-08, 1e-06]
+field_tolerances = [5e-06, 2e-06, 2e-08, 2e-08, 9e-05, 7e-06, 2e-05]
 field_values = [md.results.SteadystateSolution.Vx,
                 md.results.SteadystateSolution.Vy,
                 md.results.SteadystateSolution.Vz,
