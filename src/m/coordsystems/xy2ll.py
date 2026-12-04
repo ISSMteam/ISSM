@@ -44,11 +44,14 @@ def xy2ll(x, y, sgn, *args):
 
     # Conversion constant from degrees to radians
     #cde = 57.29577951
+    # WGS84 ellipsoid (same as the MATLAB version)
     # Radius of the earth in meters
-    re = 6378.273 * pow(10, 3)
-    # Eccentricity of the Hughes ellipsoid squared
-    ex2 = 0.006693883
-    # Eccentricity of the Hughes ellipsoid
+    re = 6378137.
+    # Earth flattening
+    f = 1. / 298.257223563
+    # Eccentricity squared
+    ex2 = 2 * f - f**2
+    # Eccentricity
     ex = np.sqrt(ex2)
 
     sl = slat * pi / 180.0
@@ -68,10 +71,9 @@ def xy2ll(x, y, sgn, *args):
     lon = np.arctan2(sgn * x, -sgn * y)
     lon = sgn * lon
 
-    res1 = np.nonzero(rho <= 0.1)[0]
-    if len(res1) > 0:
-        lat[res1] = pi / 2. * sgn
-        lon[res1] = 0.0
+    pole = rho <= 0.1
+    lat = np.where(pole, pi / 2. * sgn, lat)
+    lon = np.where(pole, 0.0, lon)
 
     lon = lon * 180. / pi
     lat = lat * 180. / pi

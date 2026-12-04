@@ -7,6 +7,8 @@ function [x,y,scale_factor] = ll2xy(lat,lon,sgn,central_meridian,standard_parall
 %   in areas and volumes
 %   Author: Michael P. Schodlok, December 2003 (map2ll)
 %
+%   lat and lon can be scalars, vectors or matrices (same size)
+%
 %   Usage:
 %      [x,y] = ll2xy(lat,lon,sgn)
 %      [x,y,scale_factor] = ll2xy(lat,lon,sgn)
@@ -72,14 +74,12 @@ end
 y = -rho .* sgn .* cos(sgn.*longitude);
 x =  rho .* sgn .* sin(sgn.*longitude);
 
-[cnt1,cnt2] = find(latitude(:) >= pi / 2.);
-
-if cnt1
-	x(cnt1) = 0.0;
-	y(cnt1) = 0.0;
-end
+%Points at the pole (works for vectors and matrices)
+pole = (latitude >= pi / 2.);
+x(pole) = 0.0;
+y(pole) = 0.0;
 
 if nargout==3
-	m=((1+sin(abs(slat)*pi/180))*ones(length(lat),1)./(1+sin(abs(lat)*pi/180)));
+	m=(1+sin(abs(slat)*pi/180))./(1+sin(abs(lat)*pi/180));
 	scale_factor=(1./m).^2;
 end
