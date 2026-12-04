@@ -65,14 +65,16 @@ void DamageEvolutionAnalysis::UpdateElements(Elements* elements,Inputs* inputs,I
 	iomodel->DeleteData(1,"md.flowequation.element_equation");
 
    /*First, reset all F to 0 */
-	for(Object* & object : elements->objects){
-		Element*       element = xDynamicCast<Element*>(object);
-		element->SetElementInput(inputs,DamageFEnum,0.);
-	}
+	//for(Object* & object : elements->objects){
+	//	Element*       element = xDynamicCast<Element*>(object);
+	//	element->SetElementInput(inputs,DamageFEnum,0.);
+	//}
+	InputUpdateFromConstantx(inputs,elements,0.,DamageFEnum);
 
 	/*What input do I need to run my damage evolution model?*/
 	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vx",VxEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vy",VyEnum);
+	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vz",VzEnum);
 	if(iomodel->domaintype==Domain3DEnum) iomodel->FetchDataToInput(inputs,elements,"md.initialization.vz",VzEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.damage.D",DamageDEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.mask.ice_levelset",MaskIceLevelsetEnum);
@@ -137,7 +139,8 @@ void           DamageEvolutionAnalysis::CreateDamageFInput(Element* element){/*{
 	}
 
 	/*Add input*/
-	element->AddInput(DamageFEnum,f,element->GetElementType());
+	element->AddInput(DamageFEnum,f,P1DGEnum);
+	//element->AddInput(DamageFEnum,f,element->GetElementType());
 
 	/*Clean up and return*/
 	xDelete<IssmDouble>(f);
@@ -220,7 +223,8 @@ void           DamageEvolutionAnalysis::CreateDamageFInputArctan(Element* elemen
 	}
 
 	/*Add input*/
-	element->AddInput(DamageFEnum,f,element->GetElementType());
+	//element->AddInput(DamageFEnum,f,element->GetElementType());
+	element->AddInput(DamageFEnum,f,P1DGEnum);
 
 	/*Clean up and return*/
 	xDelete<IssmDouble>(f);
@@ -639,6 +643,9 @@ ElementVector* DamageEvolutionAnalysis::CreatePVector(Element* element){/*{{{*/
 		case 3:
 			this->CreateDamageFInputArctan(element);
 			break;
+		case 10:
+			this->CreateDamageFInput(element);
+			break;
 		default:
 			_error_("not implemented yet");
 	}
@@ -674,7 +681,13 @@ ElementVector* DamageEvolutionAnalysis::CreatePVector(Element* element){/*{{{*/
 	return pe;
 }/*}}}*/
 void           DamageEvolutionAnalysis::GetSolutionFromInputs(Vector<IssmDouble>* solution,Element* element){/*{{{*/
-	element->GetSolutionFromInputsOneDof(solution,DamageDbarEnum);
+	int domaintype;
+	element->FindParam(&domaintype,DomainTypeEnum);
+	if(domaintype==Domain2DhorizontalEnum){
+		element->GetSolutionFromInputsOneDof(solution,DamageDbarEnum);
+	}else if(domaintype==Domain3DEnum || domaintype==Domain2DverticalEnum){
+		element->GetSolutionFromInputsOneDof(solution,DamageDEnum);
+	}
 }/*}}}*/
 void           DamageEvolutionAnalysis::GradientJ(Vector<IssmDouble>* gradient,Element*  element,int control_type,int control_interp,int control_index){/*{{{*/
 	_error_("Not implemented yet");
@@ -729,12 +742,15 @@ ElementMatrix* DamageEvolutionAnalysis::CreateFctKMatrix(Element* element){/*{{{
 
 	/*Intermediaries */
 	IssmDouble Jdet;
-	IssmDouble vx,vy;
+	IssmDouble vx,vy,vz;
 	IssmDouble* xyz_list = NULL;
 
 	/*Fetch number of nodes and dof for this finite element*/
+	int domaintype;
 	int numnodes = element->GetNumberOfNodes();
 	int dim      = 2;
+	element->FindParam(&domaintype,DomainTypeEnum);
+	if(domaintype==Domain3DEnum) dim=3;
 
 	/*Initialize Element vector and other vectors*/
 	ElementMatrix* Ke     = element->NewElementMatrix();
@@ -745,6 +761,10 @@ ElementMatrix* DamageEvolutionAnalysis::CreateFctKMatrix(Element* element){/*{{{
 	element->GetVerticesCoordinates(&xyz_list);
 	Input* vxaverage_input=element->GetInput(VxEnum); _assert_(vxaverage_input);
 	Input* vyaverage_input=element->GetInput(VyEnum); _assert_(vyaverage_input);
+	Input* vzaverage_input=NULL;
+	if(dim==3){
+		vzaverage_input=element->GetInput(VzEnum); _assert_(vzaverage_input);
+	}
 
 	/* Start  looping on the number of gaussian points: */
 	Gauss* gauss=element->NewGauss(2);
@@ -756,12 +776,16 @@ ElementMatrix* DamageEvolutionAnalysis::CreateFctKMatrix(Element* element){/*{{{
 
 		vxaverage_input->GetInputValue(&vx,gauss);
 		vyaverage_input->GetInputValue(&vy,gauss);
+		if(dim==3) vzaverage_input->GetInputValue(&vz,gauss);
 
 		IssmDouble factor = -gauss->weight*Jdet;
 		for(int i=0;i<numnodes;i++){
 			for(int j=0;j<numnodes;j++){
 				/*\phi_i v\cdot\nabla\phi_j*/
 				Ke->values[i*numnodes+j] += factor*basis[i]*(vx*dbasis[0*numnodes+j] + vy*dbasis[1*numnodes+j]);
+				if(dim==3){
+					Ke->values[i*numnodes+j] += factor*basis[i]*(vz*dbasis[2*numnodes+j]);
+				}
 			}
 		}
 	}
@@ -810,7 +834,77 @@ ElementMatrix* DamageEvolutionAnalysis::CreateMassMatrix(Element* element){/*{{{
 }/*}}}*/
 ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{*/
 
-	return this->CreatePVector(element);
+	/* Check if ice in element */
+	if(!element->IsIceInElement()) return NULL;
+
+	/*Intermediaries*/
+	int      domaintype,damagelaw;
+	IssmDouble  Jdet,dt;
+	IssmDouble  f,damage;
+	IssmDouble* xyz_list = NULL;
+	/*Get element*/
+	element->FindParam(&domaintype,DomainTypeEnum);
+
+	/*Fetch number of nodes and dof for this finite element*/
+	int numnodes = element->GetNumberOfNodes();
+
+	/*Initialize Element vector and other vectors*/
+	ElementVector* pe    = element->NewElementVector();
+	IssmDouble*    basis = xNew<IssmDouble>(numnodes);
+
+	/*Retrieve all inputs and parameters*/
+	element->GetVerticesCoordinates(&xyz_list);
+	element->FindParam(&dt,TimesteppingTimeStepEnum);
+	element->FindParam(&damagelaw,DamageLawEnum);
+	switch(damagelaw){
+		case 0:
+			this->CreateDamageFInput(element);
+			break;
+		case 1:
+			this->CreateDamageFInputPralong(element);
+			break;
+		case 2:
+			this->CreateDamageFInputExp(element);
+			break;
+		case 3:
+			this->CreateDamageFInputArctan(element);
+			break;
+		case 10:
+			this->CreateDamageFInput(element);
+			break;
+		default:
+			_error_("not implemented yet");
+	}
+
+	Input* damaged_input = NULL;
+	Input* damagef_input = element->GetInput(DamageFEnum); _assert_(damagef_input);
+	if(domaintype==Domain2DhorizontalEnum){
+		damaged_input = element->GetInput(DamageDbarEnum); _assert_(damaged_input);
+	}
+	else{
+		damaged_input = element->GetInput(DamageDEnum); _assert_(damaged_input);
+	}
+
+	/* Start  looping on the number of gaussian points: */
+	Gauss* gauss=element->NewGauss(2);
+	while(gauss->next()){
+
+		element->JacobianDeterminant(&Jdet,xyz_list,gauss);
+		element->NodalFunctions(basis,gauss);
+
+		damaged_input->GetInputValue(&damage,gauss);
+		damagef_input->GetInputValue(&f,gauss);
+
+		IssmDouble factor = Jdet*gauss->weight*(f);
+		for(int i=0;i<numnodes;i++){
+			pe->values[i]+=factor*basis[i];
+		}
+	}
+	/*Clean up and return*/
+	xDelete<IssmDouble>(xyz_list);
+	xDelete<IssmDouble>(basis);
+	delete gauss;
+	return pe;
 
 }/*}}}*/
 void           DamageEvolutionAnalysis::FctKMatrix(Matrix<IssmDouble>** pKff,Matrix<IssmDouble>** pKfs,FemModel* femmodel){/*{{{*/
