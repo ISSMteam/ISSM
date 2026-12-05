@@ -65,16 +65,11 @@ void DamageEvolutionAnalysis::UpdateElements(Elements* elements,Inputs* inputs,I
 	iomodel->DeleteData(1,"md.flowequation.element_equation");
 
    /*First, reset all F to 0 */
-	//for(Object* & object : elements->objects){
-	//	Element*       element = xDynamicCast<Element*>(object);
-	//	element->SetElementInput(inputs,DamageFEnum,0.);
-	//}
 	InputUpdateFromConstantx(inputs,elements,0.,DamageFEnum);
 
 	/*What input do I need to run my damage evolution model?*/
 	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vx",VxEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vy",VyEnum);
-	iomodel->FetchDataToInput(inputs,elements,"md.initialization.vz",VzEnum);
 	if(iomodel->domaintype==Domain3DEnum) iomodel->FetchDataToInput(inputs,elements,"md.initialization.vz",VzEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.damage.D",DamageDEnum);
 	iomodel->FetchDataToInput(inputs,elements,"md.mask.ice_levelset",MaskIceLevelsetEnum);
