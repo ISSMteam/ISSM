@@ -88,7 +88,7 @@ classdef damage
 			
 			md = checkfield(md,'fieldname','damage.isdamage','values',[1,0]);
 			if self.isdamage
-				md = checkfield(md,'fieldname','damage.law','numel',[1],'values',[0,1,2,3]);
+				md = checkfield(md,'fieldname','damage.law','numel',[1],'values',[0,1,2,3,10]);
 				md = checkfield(md,'fieldname','damage.D','>=',0,'<=',self.max_damage,'size',[md.mesh.numberofvertices 1]);
 				md = checkfield(md,'fieldname','damage.spcdamage','Inf',1,'timeseries',1);
 				md = checkfield(md,'fieldname','damage.max_damage','<',1,'>=',0);
