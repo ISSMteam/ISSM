@@ -27,7 +27,8 @@ def postqmu(md):
             fline = fide.read()
             print(fline)
 
-        raise RuntimeError('Dakota returned error in ' + str(qmuerrfile) + ' file.')
+        # NOTE: As in postqmu.m, only warn (Dakota writes non-fatal warnings, e.g., "extrapolation required", to this file)
+        print('WARNING: Dakota returned error in ' + str(qmuerrfile) + ' file. QMU directory retained.')
 
     # parse inputs and results from dakota
     qmuinfile = str(md.miscellaneous.name) + '.qmu.in'

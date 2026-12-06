@@ -85,7 +85,7 @@ for pa in range(np.size(mint_on_partition)):
     mint = telms[0, vi] * 1.05
     pos = np.where(mint < Tmin)
     mint[pos] = Tmin
-    mint_on_partition[pa] = max(mint / telms[0, vi])
+    mint_on_partition[pa] = np.max(mint / telms[0, vi])
 
 mint_on_partition[np.where(np.isnan(mint_on_partition))] = 10**-10
 upper = np.maximum(np.minimum(np.maximum(1.05, mint_on_partition), 0.9999), 0.0001)

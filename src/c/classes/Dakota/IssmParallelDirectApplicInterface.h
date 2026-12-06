@@ -30,6 +30,10 @@
 
 #if !defined(_WRAPPERS_) && defined(_HAVE_DAKOTA_) && _DAKOTA_MAJOR_ >= 6
 
+/*Dakota >= 7: Teuchos was built without MPI, so its MPI comm header is not installed. ISSM's config.h defines HAVE_MPI (ISSM itself only uses _HAVE_MPI_), which would make Teuchos headers try to include it: undefine before including Dakota headers.*/
+#if _DAKOTA_MAJOR_ >= 7
+#undef HAVE_MPI
+#endif
 #include <DirectApplicInterface.hpp>
 class FemModel;
 
@@ -39,7 +43,11 @@ namespace SIM {
 		private: 
 			FemModel* femmodel_init;
 		public:
+			#if _DAKOTA_MAJOR_ >= 7
+			IssmParallelDirectApplicInterface(const Dakota::ProblemDescDB& problem_db, Dakota::ParallelLibrary& parallel_lib, const MPI_Comm& evaluation_comm, int argc, char** argv);
+			#else
 			IssmParallelDirectApplicInterface(const Dakota::ProblemDescDB& problem_db, const MPI_Comm& evaluation_comm, int argc, char** argv);
+			#endif
 			~IssmParallelDirectApplicInterface();
 		protected:
 			/// execute an analysis code portion of a direct evaluation invocation

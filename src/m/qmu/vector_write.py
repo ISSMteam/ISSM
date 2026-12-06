@@ -17,7 +17,11 @@ function to write a vector on multiple lines
     lsvec = cmax
 
     # transpose vector from column - wise to row - wise
-    vec = np.array(vec).conj().T
+    # NOTE: conj() is only defined for numeric dtypes (NumPy 2.x raises a TypeError for string arrays, e.g., descriptors)
+    vec = np.array(vec)
+    if np.issubdtype(vec.dtype, np.number):
+        vec = vec.conj()
+    vec = vec.T
 
     # assemble each line, flushing when necessary
     for i in range(np.size(vec, 0)):

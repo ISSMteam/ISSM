@@ -54,12 +54,14 @@ def QmuSetupVariables(md, variables):
                 # Text parsing in Dakota requires literal "'identifier'" not just "identifier"
                 dvar[-1].descriptor = "'" + str(variables.descriptor) + '_' + str(j + 1) + "'"
 
+                # NOTE: index [j, 0] (not [j]) so that each expanded variable holds a scalar, as in MATLAB; a length-1 array
+                # cannot be assigned to a float array element as of NumPy 2.x
                 if isinstance(variables, uniform_uncertain):
-                    dvar[-1].lower = variables.lower[j]
-                    dvar[-1].upper = variables.upper[j]
+                    dvar[-1].lower = variables.lower[j, 0]
+                    dvar[-1].upper = variables.upper[j, 0]
                 elif isinstance(variables, normal_uncertain):
-                    dvar[-1].stddev = variables.stddev[j]
-                    dvar[-1].mean = variables.mean[j]
+                    dvar[-1].stddev = variables.stddev[j, 0]
+                    dvar[-1].mean = variables.mean[j, 0]
         else:
             for j in range(npart):
                 for k in range(nt):

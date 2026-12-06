@@ -131,7 +131,7 @@ def dakota_out_parse(filei):  # {{{
                 nsamp = nsamp_read(fidi, fline)
             elif 'Moments for each response function' in fline:
                 dresp = moments_read(fidi, dresp, fline)
-            elif 'Moment-based statistics for each response function' in fline:
+            elif 'Moment-based statistics for each response function' in fline or 'Sample moment statistics for each response function' in fline:
                 dresp = mbstats_read(fidi, dresp, fline)
             elif '95% confidence intervals for each response function' in fline:
                 dresp = cis_read(fidi, dresp, fline)
@@ -424,19 +424,19 @@ def cis_read(fidi, dresp, fline):  # {{{
             print('  ' + str(dresp[idresp].descriptor))
 
         #  add confidence intervals to response functions
-        dresp[i].meanci = np.array([[np.nan], [np.nan]])
-        dresp[i].stddevci = np.array([[np.nan], [np.nan]])
+        dresp[idresp].meanci = np.array([[np.nan], [np.nan]])
+        dresp[idresp].stddevci = np.array([[np.nan], [np.nan]])
 
         if (ntokens == 14):
-            dresp[i].meanci[0, 0] = tokens[4]
-            dresp[i].meanci[1, 0] = tokens[5]
-            dresp[i].stddevci[0, 0] = tokens[11]
-            dresp[i].stddevci[1, 0] = tokens[12]
+            dresp[idresp].meanci[0, 0] = tokens[4]
+            dresp[idresp].meanci[1, 0] = tokens[5]
+            dresp[idresp].stddevci[0, 0] = tokens[11]
+            dresp[idresp].stddevci[1, 0] = tokens[12]
         else:
-            dresp[i].meanci[0, 0] = tokens[1]
-            dresp[i].meanci[1, 0] = tokens[2]
-            dresp[i].stddevci[0, 0] = tokens[3]
-            dresp[i].stddevci[1, 0] = tokens[4]
+            dresp[idresp].meanci[0, 0] = tokens[1]
+            dresp[idresp].meanci[1, 0] = tokens[2]
+            dresp[idresp].stddevci[0, 0] = tokens[3]
+            dresp[idresp].stddevci[1, 0] = tokens[4]
 
     print('  Number of Dakota response functions = ' + str(len(dresp)))
 
@@ -566,46 +566,42 @@ def corrmat_read(fidi, cmstr, fline):  # {{{
 
     if fline is None or fline == '' or fline.isspace():
         fline = findline(fidi, cmstr)
-        if fline == '' or fline.isspace():
-            cmat = struct()
-            return
+        if fline is None or fline == '' or fline.isspace():
+            return struct()
 
-    print('Reading ' + fline)
+    print('Reading ' + fline.strip())
 
+    cmat = struct()
     cmat.title = fline
 
-    while (fline != '' and not fline.isspace()):
+    #  process column headings of matrix
+    fline = fidi.readline()
+    if fline == '' or fline.isspace():
+        return cmat
+
+    [ntokens, tokens] = fltokens(fline)
+    cmat.column = [str(tokens[i]) for i in range(ntokens)]
+    cmat.row = []
+    rows = []
+
+    #  process rows of matrix, reading until blank line
+    while True:
         fline = fidi.readline()
         if fline == '' or fline.isspace():
             break
 
-        #  process column headings of matrix
         [ntokens, tokens] = fltokens(fline)
-        cmat.column = np.empty((1, ntokens))
-        cmat.column.fill(0.0)
-        cmat.row = np.empty((1, 1))
-        cmat.row.fill(0.0)
-        cmat.matrix = np.zeros((1, ntokens))
 
-        for i in range(ntokens):
-            cmat.column[1, i] = str(tokens[i])
+        #  add row heading to matrix
+        cmat.row.append(str(tokens[0]))
 
-        #  process rows of matrix, reading until blank line
-        nrow = 0
-        while True:
-            fline = fidi.readline()
-            if fline == '' or fline.isspace():
-                break
+        #  add row values to matrix (lower-triangular matrices are zero-padded, as in MATLAB)
+        values = np.zeros(len(cmat.column))
+        for i in range(1, min(ntokens, len(cmat.column) + 1)):
+            values[i - 1] = tokens[i]
+        rows.append(values)
 
-            [ntokens, tokens] = fltokens(fline)
-
-            #  add row heading to matrix
-            nrow = nrow + 1
-            cmat.row[nrow - 1, 0] = str(tokens[0])
-
-            #  add row values to matrix
-            for i in range(1, ntokens):
-                cmat.matrix[nrow - 1, i - 1] = tokens[i]
+    cmat.matrix = np.array(rows) if len(rows) > 0 else np.zeros((0, len(cmat.column)))
 
     return cmat
     # }}}
@@ -648,13 +644,15 @@ def mvstats_read(fidi, dresp, fline):  # {{{
         dresp[-1].impfac = []
         dresp[-1].sens = []
 
-        while (fline != '' and not fline.isspace()) and strncmpi(fline, '  Importance Factor for variable ', 33):
+        # NOTE: Dakota >= 7 dropped the word 'variable' ('Importance Factor for NAME = ...'), which shifts the tokens by one
+        while (fline != '' and not fline.isspace()) and strncmpi(fline, '  Importance Factor for ', 24):
             [ntokens, tokens] = fltokens(fline)
             idvar = idvar + 1
-            dresp[-1].var.append(str(tokens[4]))
-            dresp[-1].impfac.append(tokens[6])
-            if (ntokens >= 10):
-                dresp[-1].sens.append(tokens[9])
+            ioff = 1 if str(tokens[3]).lower() == 'variable' else 0
+            dresp[-1].var.append(str(tokens[3 + ioff]))
+            dresp[-1].impfac.append(tokens[5 + ioff])
+            if (ntokens >= 9 + ioff):
+                dresp[-1].sens.append(tokens[8 + ioff])
             else:
                 dresp[-1].sens.append(np.nan)
 
@@ -704,7 +702,7 @@ def mvstats_read(fidi, dresp, fline):  # {{{
 
             #  read and add cdf table to response function
             fline = fidi.readline()
-            while (fline != '' and not fline.isspace()) and not strncmpi(fline, 'MV Statistics for ', 18) and not strncmp(fline, ' - ', 1):
+            while (fline != '' and not fline.isspace()) and not strncmpi(fline, 'MV Statistics for ', 18) and not strncmpi(fline, 'Cumulative Distribution Function', 32) and not strncmp(fline, ' - ', 1):
                 [ntokens, tokens] = fltokens(fline)
                 icdf = icdf + 1
                 dresp[idresp].cdf = np.zeros((icdf, 4))
@@ -722,7 +720,7 @@ def mvstats_read(fidi, dresp, fline):  # {{{
         #  if cdf missing, skip to end of response function
         if not icdf:
             print('    Cumulative Distribution Function not available')
-            dresp[ndresp].cdf = []
+            dresp[-1].cdf = []
             while (fline != '' and not fline.isspace()) and not strncmpi(fline, 'MV Statistics for ', 18) and not strncmp(fline, ' - ', 1):
                 fline = fidi.readline()
 

@@ -116,7 +116,8 @@ function [method,dresp,scm,pcm,srcm,prcm]=dakota_out_parse(filei) % {{{
 			[nsamp]=nsamp_read(fidi,fline);
 		elseif strncmp(fline,'Moments for each response function',34)
 			[dresp]=moments_read(fidi,dresp,fline);
-		elseif strncmp(fline,'Moment-based statistics for each response function',50)
+		elseif strncmp(fline,'Moment-based statistics for each response function',50) || ...
+				strncmp(fline,'Sample moment statistics for each response function',51)
 			[dresp]=mbstats_read(fidi,dresp,fline);
 		elseif strncmp(fline,'95% confidence intervals for each response function',51)
 			[dresp]=cis_read(fidi,dresp,fline);
@@ -414,15 +415,15 @@ function [dresp]=cis_read(fidi,dresp,fline) % {{{
 		%  add confidence intervals to response functions
 
 		if (ntokens == 14)
-			dresp(i).meanci  (1,1)=tokens{1}{ 5};
-			dresp(i).meanci  (2,1)=tokens{1}{ 6};
-			dresp(i).stddevci(1,1)=tokens{1}{12};
-			dresp(i).stddevci(2,1)=tokens{1}{13};
+			dresp(idresp).meanci  (1,1)=tokens{1}{ 5};
+			dresp(idresp).meanci  (2,1)=tokens{1}{ 6};
+			dresp(idresp).stddevci(1,1)=tokens{1}{12};
+			dresp(idresp).stddevci(2,1)=tokens{1}{13};
 		else
-			dresp(i).meanci  (1,1)=tokens{1}{ 2};
-			dresp(i).meanci  (2,1)=tokens{1}{ 3};
-			dresp(i).stddevci(1,1)=tokens{1}{ 4};
-			dresp(i).stddevci(2,1)=tokens{1}{ 5};
+			dresp(idresp).meanci  (1,1)=tokens{1}{ 2};
+			dresp(idresp).meanci  (2,1)=tokens{1}{ 3};
+			dresp(idresp).stddevci(1,1)=tokens{1}{ 4};
+			dresp(idresp).stddevci(2,1)=tokens{1}{ 5};
 		end
 	end
 
@@ -658,14 +659,17 @@ function [dresp]=mvstats_read(fidi,dresp,fline) % {{{
 			break;
 		end
 
+		%  NOTE: Dakota >= 7 dropped the word 'variable' ('Importance Factor for NAME = ...'), which shifts the tokens by one
 		while ischar(fline) && ~isempty(fline) && ...
-				strncmpi(fline,'  Importance Factor for variable ',33)
+				strncmpi(fline,'  Importance Factor for ',24)
 			[ntokens,tokens]=fltokens(fline);
 			idvar=idvar+1;
-			dresp(end).var   (idvar,1)=cellstr(tokens{1}{ 5});
-			dresp(end).impfac(idvar,1)=        tokens{1}{ 7};
-			if (ntokens >= 10)
-				dresp(end).sens  (idvar,1)=        tokens{1}{10};
+			ioff=0;
+			if strcmpi(tokens{1}{4},'variable'), ioff=1; end
+			dresp(end).var   (idvar,1)=cellstr(tokens{1}{4+ioff});
+			dresp(end).impfac(idvar,1)=        tokens{1}{6+ioff};
+			if (ntokens >= 9+ioff)
+				dresp(end).sens  (idvar,1)=        tokens{1}{9+ioff};
 			else
 				dresp(end).sens  (idvar,1)=NaN;
 			end
@@ -719,8 +723,9 @@ function [dresp]=mvstats_read(fidi,dresp,fline) % {{{
 			%  read and add cdf table to response function
 
 			fline=fgetl(fidi);
-			while ~isempty(fline) && ...
+			while ischar(fline) && ~isempty(fline) && ...
 					~strncmpi(fline,'MV Statistics for ',18) && ...
+					~strncmpi(fline,'Cumulative Distribution Function',32) && ...
 					~strncmp (fline,'-',1)
 				[ntokens,tokens]=fltokens(fline);
 				icdf=icdf+1;
@@ -741,7 +746,7 @@ function [dresp]=mvstats_read(fidi,dresp,fline) % {{{
 
 		if ~icdf
 			display('    Cumulative Distribution Function not available');
-			dresp(ndresp).cdf=[];
+			dresp(end).cdf=[];
 			while ischar(fline) && ...
 					~strncmpi(fline,'MV Statistics for ',18) && ...
 					~strncmp (fline,'-',1)

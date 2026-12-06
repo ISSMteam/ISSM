@@ -518,7 +518,10 @@ AC_DEFUN([ISSM_OPTIONS],[
 		dnl
 		dnl   	AC_DEFINE_UNQUOTED([_DAKOTA_VERSION_], ${DAKOTA_VERSION}, [Dakota version number])
 		dnl
-		if test -f "${DAKOTA_ROOT}/VERSION"; then
+		if test -f "${DAKOTA_ROOT}/lib/cmake/Dakota/DakotaVersion.cmake"; then
+			dnl Dakota >= 7 no longer installs a VERSION file, and bin/dakota may not run without DYLD_LIBRARY_PATH set; report as MAJOR.MINOR
+			DAKOTA_VERSION=`grep 'set(PACKAGE_VERSION' ${DAKOTA_ROOT}/lib/cmake/Dakota/DakotaVersion.cmake | head -1 | sed 's/.*"\(@<:@0-9.@:>@*\)".*/\1/' | cut -d . -f 1,2`
+		elif test -f "${DAKOTA_ROOT}/VERSION"; then
 			DAKOTA_VERSION=`cat ${DAKOTA_ROOT}/VERSION | grep 'DAKOTA Version' | sed 's/.*DAKOTA Version //' | sed 's/ .*//'`
 		else
 			DAKOTA_VERSION_OUTPUT=`${DAKOTA_ROOT}/bin/dakota -v`
@@ -581,6 +584,13 @@ AC_DEFUN([ISSM_OPTIONS],[
 					fi
 					AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
 					AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
+				elif test "${DAKOTA_VERSION}" == "7.0"; then
+					DAKOTAFLAGS="-DHAVE_CONFIG_H -DDISABLE_DAKOTA_CONFIG_H -DBOOST_DISABLE_ASSERTS -DBOOST_NO_CXX98_FUNCTION_BASE -D_HAS_AUTO_PTR_ETC=0 -DHAVE_UNISTD_H -DHAVE_SYSTEM -DHAVE_WORKING_FORK -DHAVE_WORKING_VFORK -DHAVE_SYS_WAIT_H -DDAKOTA_HAVE_MPI -DHAVE_SURFPACK -DHAVE_DAKOTA_SURROGATES -DDAKOTA_F90 -DHAVE_ACRO -DDAKOTA_UTILIB -DHAVE_APPROXNN -DHAVE_ADAPTIVE_SAMPLING -DHAVE_CONMIN -DHAVE_DDACE -DHAVE_DREAM -DHAVE_FSUDACE -DDAKOTA_HOPS -DHAVE_JEGA -DHAVE_NCSU -DHAVE_NL2SOL -DHAVE_NOMAD -DHAVE_OPTPP -DDAKOTA_OPTPP -DHAVE_ROL -DHAVE_PSUADE -DHAVE_AMPL"
+					DAKOTALIB="-L${DAKOTA_ROOT}/lib -Wl,-rpath,${DAKOTA_ROOT}/lib -Wl,-rpath,${BOOST_ROOT}/lib -ldakota_src -ldakota_src_fortran -ldakota_util -ldakota_surrogates -lteuchosremainder -lteuchosnumerics -lteuchoscomm -lteuchosparameterlist -lteuchosparser -lteuchoscore -lpecos_util -lpecos_src -llhs -llhs_mods -llhs_mod -ldfftpack -lsparsegrid -lsurfpack -lsurfpack_fortran -lutilib -lcolin -linterfaces -lscolib -l3po -lpebbl -ltinyxml -lapproxnn -lconmin -lddace -ldream -lfsudace -lhopspack -ljega -ljega_fe -lmoga -lsoga -leutils -lutilities -lncsuopt -lcport -lnomad -loptpp -lpsuade -lamplsolver -lrol"
+						DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
+						DAKOTALIB="${DAKOTALIB} ${BLASLAPACKLIB}"
+					AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
+					AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
 				else
 					AC_MSG_ERROR([Dakota version not found or version (${DAKOTA_VERSION}) not supported!]);
 				fi
@@ -614,11 +624,47 @@ AC_DEFUN([ISSM_OPTIONS],[
 					fi
 					AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
 					AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
+				elif test "${DAKOTA_VERSION}" == "7.0"; then
+					DAKOTAFLAGS="-DHAVE_CONFIG_H -DDISABLE_DAKOTA_CONFIG_H -DBOOST_DISABLE_ASSERTS -DBOOST_NO_CXX98_FUNCTION_BASE -D_HAS_AUTO_PTR_ETC=0 -DHAVE_UNISTD_H -DHAVE_SYSTEM -DHAVE_WORKING_FORK -DHAVE_WORKING_VFORK -DHAVE_SYS_WAIT_H -DDAKOTA_HAVE_MPI -DHAVE_SURFPACK -DHAVE_DAKOTA_SURROGATES -DDAKOTA_F90 -DHAVE_ACRO -DDAKOTA_UTILIB -DHAVE_APPROXNN -DHAVE_ADAPTIVE_SAMPLING -DHAVE_CONMIN -DHAVE_DDACE -DHAVE_DREAM -DHAVE_FSUDACE -DDAKOTA_HOPS -DHAVE_JEGA -DHAVE_NCSU -DHAVE_NL2SOL -DHAVE_NOMAD -DHAVE_OPTPP -DDAKOTA_OPTPP -DHAVE_ROL -DHAVE_PSUADE -DHAVE_AMPL"
+					DAKOTALIB="-L${DAKOTA_ROOT}/lib -Wl,-rpath,${DAKOTA_ROOT}/lib -Wl,-rpath,${BOOST_ROOT}/lib -ldakota_src -ldakota_src_fortran -ldakota_util -ldakota_surrogates -lteuchosremainder -lteuchosnumerics -lteuchoscomm -lteuchosparameterlist -lteuchosparser -lteuchoscore -lpecos_util -lpecos_src -llhs -llhs_mods -llhs_mod -ldfftpack -lsparsegrid -lsurfpack -lsurfpack_fortran -lutilib -lcolin -linterfaces -lscolib -l3po -lpebbl -ltinyxml -lapproxnn -lconmin -lddace -ldream -lfsudace -lhopspack -ljega -ljega_fe -lmoga -lsoga -leutils -lutilities -lncsuopt -lcport -lnomad -loptpp -lpsuade -lamplsolver -lrol"
+						DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
+						DAKOTALIB="${DAKOTALIB} ${BLASLAPACKLIB}"
+					AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
+					AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
 				else
 					AC_MSG_ERROR([Dakota version not found or version (${DAKOTA_VERSION}) not supported!]);
 				fi
 			;;
 		esac
+
+		dnl Dakota >= 7 headers require C++17, Eigen and nlohmann/json. Eigen is installed under include/eigen3; nlohmann/json is not installed, so fall back to the Dakota source tree if install script has not copied it
+		if test "${DAKOTA_VERSION}" == "7.0"; then
+			DAKOTAINCL="${DAKOTAINCL} -I${DAKOTA_ROOT}/include/eigen3"
+			if test -f "${DAKOTA_ROOT}/include/nlohmann/json.hpp"; then
+				:
+			elif test -f "${ISSM_DIR}/externalpackages/dakota/src/packages/external/json/include/nlohmann/json.hpp"; then
+				DAKOTAINCL="${DAKOTAINCL} -I${ISSM_DIR}/externalpackages/dakota/src/packages/external/json/include"
+			else
+				AC_MSG_ERROR([nlohmann/json.hpp required by Dakota ${DAKOTA_VERSION} not found!])
+			fi
+			dnl generated_ir_types.hpp (included by IRStore.hpp) is also not installed
+			if ! test -f "${DAKOTA_ROOT}/include/generated_ir_types.hpp"; then
+				if test -f "${ISSM_DIR}/externalpackages/dakota/build/generated/src/ir/generated_ir_types.hpp"; then
+					DAKOTAINCL="${DAKOTAINCL} -I${ISSM_DIR}/externalpackages/dakota/build/generated/src/ir"
+				else
+					AC_MSG_ERROR([generated_ir_types.hpp required by Dakota ${DAKOTA_VERSION} not found!])
+				fi
+			fi
+			dnl util/generic_factory.hpp (included by model_utils.hpp) is also not installed
+			if ! test -f "${DAKOTA_ROOT}/include/util/generic_factory.hpp"; then
+				if test -f "${ISSM_DIR}/externalpackages/dakota/src/src/util/generic_factory.hpp"; then
+					DAKOTAINCL="${DAKOTAINCL} -I${ISSM_DIR}/externalpackages/dakota/src/src"
+				else
+					AC_MSG_ERROR([util/generic_factory.hpp required by Dakota ${DAKOTA_VERSION} not found!])
+				fi
+			fi
+			CXXFLAGS=`echo "${CXXFLAGS}" | sed 's/-std=c++11/-std=c++17/'`
+		fi
 
 		case ${DAKOTA_VERSION} in
 			@<:@1-9@:>@*.@<:@0-9@:>@*.@<:@0-9@:>@*)
@@ -650,7 +696,7 @@ AC_DEFUN([ISSM_OPTIONS],[
 		AC_SUBST([DAKOTAFLAGS])
 		AC_SUBST([DAKOTALIB])
 	fi
-	AM_CONDITIONAL([ISSM_DAKOTA], [test "x${HAVE_DAKOTA}" == "xyes" && test "x${DAKOTA_MAJOR}" == "x6"])
+	AM_CONDITIONAL([ISSM_DAKOTA], [test "x${HAVE_DAKOTA}" == "xyes" && test "x${DAKOTA_MAJOR}" != "x4" && test "x${DAKOTA_MAJOR}" != "x5"])
 	dnl }}}
 	dnl Python{{{
 	AC_MSG_CHECKING([for Python])
@@ -715,10 +761,44 @@ AC_DEFUN([ISSM_OPTIONS],[
 		fi
 		AC_MSG_RESULT([$PYTHONLIB])
 
+		dnl Some Python builds (e.g., uv-managed) embed the runtime in the 
+		dnl interpreter executable rather than loading libpython. Linking 
+		dnl wrappers against libpython then loads a second copy of the runtime
+		dnl and segfaults on import, so in that case leave Python symbols to be 
+		dnl resolved by the interpreter.
+		AC_MSG_CHECKING([whether Python interpreter links libpython])
+		PYTHON_REALPATH=$(${PYTHON_PATH} -c "import os, sys; sys.stdout.write(os.path.realpath(sys.executable))")
 		case "${host_os}" in
-			*darwin*) PYTHONLINK="-dynamiclib" ;;
-			*linux*)  PYTHONLINK="-shared" ;;
-			*mingw*)  PYTHONLINK="-shared" ;;
+			*darwin*)
+				PYTHONLINK="-dynamiclib"
+				if otool -L "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
+					AC_MSG_RESULT([yes])
+				else
+					AC_MSG_RESULT([no; not linking wrappers against libpython])
+					PYTHONLIB=""
+					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
+				fi
+				;;
+			*linux*)
+				PYTHONLINK="-shared"
+				if ldd "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
+					AC_MSG_RESULT([yes])
+				else
+					AC_MSG_RESULT([no; not linking wrappers against libpython])
+					PYTHONLIB=""
+					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
+				fi
+				;;
+			*mingw*)
+				PYTHONLINK="-shared"
+				if ntldd "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
+					AC_MSG_RESULT([yes])
+				else
+					AC_MSG_RESULT([no; not linking wrappers against libpython])
+					PYTHONLIB=""
+					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
+				fi
+				;;
 		esac
 		AC_DEFINE([_HAVE_PYTHON_], [1], [with Python in ISSM src])
 		AC_SUBST([PYTHONINCL])
