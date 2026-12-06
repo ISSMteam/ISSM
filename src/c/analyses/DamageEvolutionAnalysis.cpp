@@ -833,12 +833,10 @@ ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{
 	if(!element->IsIceInElement()) return NULL;
 
 	/*Intermediaries*/
-	int      domaintype,damagelaw;
-	IssmDouble  Jdet,dt;
+	int         damagelaw;
+	IssmDouble  Jdet,factor;
 	IssmDouble  f,damage;
 	IssmDouble* xyz_list = NULL;
-	/*Get element*/
-	element->FindParam(&domaintype,DomainTypeEnum);
 
 	/*Fetch number of nodes and dof for this finite element*/
 	int numnodes = element->GetNumberOfNodes();
@@ -849,7 +847,6 @@ ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{
 
 	/*Retrieve all inputs and parameters*/
 	element->GetVerticesCoordinates(&xyz_list);
-	element->FindParam(&dt,TimesteppingTimeStepEnum);
 	element->FindParam(&damagelaw,DamageLawEnum);
 	switch(damagelaw){
 		case 0:
@@ -871,14 +868,7 @@ ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{
 			_error_("not implemented yet");
 	}
 
-	Input* damaged_input = NULL;
 	Input* damagef_input = element->GetInput(DamageFEnum); _assert_(damagef_input);
-	if(domaintype==Domain2DhorizontalEnum){
-		damaged_input = element->GetInput(DamageDbarEnum); _assert_(damaged_input);
-	}
-	else{
-		damaged_input = element->GetInput(DamageDEnum); _assert_(damaged_input);
-	}
 
 	/* Start  looping on the number of gaussian points: */
 	Gauss* gauss=element->NewGauss(2);
@@ -890,7 +880,7 @@ ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{
 		damaged_input->GetInputValue(&damage,gauss);
 		damagef_input->GetInputValue(&f,gauss);
 
-		IssmDouble factor = Jdet*gauss->weight*(f);
+		factor = Jdet*gauss->weight*(f);
 		for(int i=0;i<numnodes;i++){
 			pe->values[i]+=factor*basis[i];
 		}
