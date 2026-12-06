@@ -1,7 +1,6 @@
 #include "./HydrologyDCInefficientAnalysis.h"
 #include "../toolkits/toolkits.h"
 #include "../classes/classes.h"
-#include "../classes/Node.h"
 #include "../shared/shared.h"
 #include "../modules/modules.h"
 #include "../classes/Inputs/TransientInput.h"
