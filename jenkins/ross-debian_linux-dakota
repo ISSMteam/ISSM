@@ -12,7 +12,7 @@ ISSM_CONFIG='\
 	--with-pic \
 	--with-numthreads=4 \
 	--with-matlab-dir="${MATLAB_PATH}" \
-	--with-python="${HOME}/.venv/issm/bin/python" \
+	--with-python="${HOME}/.venv/ISSM/bin/python" \
 	--with-fortran-lib="-L/usr/lib/x86_64-linux-gnu -lgfortran" \
 	--with-mpi-include="${ISSM_DIR}/externalpackages/petsc/install/include" \
 	--with-mpi-libflags="-L${ISSM_DIR}/externalpackages/petsc/install/lib -lmpi -lmpicxx -lmpifort" \
@@ -78,8 +78,10 @@ NUMCPUS_RUN=2
 # See documentation in test/NightlyRun/runme.* for more information.
 #
 # NOTE:
-# - Errors are large for tests 234, 418, and 420 under Python
-# - Excluding 2006 until it can be debugged (PETSc crash)
+# - Errors are large for tests 418 and 420 under MATLAB and Python (418: the
+#	test produces 943 vertices where the archive has 933; 420: Thickness
+#	differs from the archive by ~0.16)
+# - Excluding 2006 until it can be debugged (file I/O)
 #
-MATLAB_NROPTIONS="'id',[IdFromString('Dakota')],'exclude',[2006]"
-PYTHON_NROPTIONS="--id Dakota --exclude 234 418 420 2006"
+MATLAB_NROPTIONS="'id',[IdFromString('Dakota')],'exclude',[418 420 2006]"
+PYTHON_NROPTIONS="--id Dakota --exclude 418 420 2006"

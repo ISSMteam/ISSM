@@ -8,7 +8,7 @@ set -e
 
 ## Constants
 #
-VER="3.10.0"
+VER="3.13.3"
 
 PREFIX="${ISSM_DIR}/externalpackages/gdal/install"
 
