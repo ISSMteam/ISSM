@@ -252,14 +252,15 @@ def struc_class(sclass, cstr, name):
         sclasso.cstr == sclass (hard copy)
     '''
     try:
-        # I tried other methods, but this is, unfortunately, the best behaving by far
-        exec('from ' + cstr + ' import * ')
-    except:
+        # NOTE: exec() inside a function no longer binds local names as of Python 3.13 (PEP 667), so the class is looked up explicitly
+        import importlib
+        sclass_type = getattr(importlib.import_module(cstr), cstr)
+    except Exception:
         raise RuntimeError('MatlabArray.struc_class Class Error: class "' + cstr + '" does not exist')
 
     sclasso = struct()
 
-    if isinstance(sclass, eval(cstr)):
+    if isinstance(sclass, sclass_type):
         # if we were given no name, call it by its class name
         if name != '':
             setattr(sclasso, name, deepcopy(sclass))

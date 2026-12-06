@@ -261,7 +261,12 @@ elseif params.direct
     if IssmConfig('_DAKOTA_VERSION_') < 6
 		param_write(fidi,'\t  ','evaluation_static_scheduling','','\n',params);
 	else
-		param_write(fidi,'\t  ','evaluation_scheduling',' ','\n',params);
+		if str2double(IssmConfig('_DAKOTA_VERSION_')) >= 7 && strcmpi(params.evaluation_scheduling,'master')
+			%Dakota 7 renamed the dedicated master scheduler from 'master' to 'dedicated'
+			fprintf(fidi,'\t  evaluation_scheduling dedicated\n');
+		else
+			param_write(fidi,'\t  ','evaluation_scheduling',' ','\n',params);
+		end
 		param_write(fidi,'\t  ','processors_per_evaluation',' = ','\n',params);
 	end
     if ~isempty(params.analysis_components)

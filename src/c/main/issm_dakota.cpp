@@ -6,6 +6,10 @@
 
 /*Dakota includes: */
 #if defined(_HAVE_DAKOTA_) && _DAKOTA_MAJOR_ >= 6
+/*Dakota >= 7: Teuchos was built without MPI, so its MPI comm header is not installed. ISSM's config.h defines HAVE_MPI (ISSM itself only uses _HAVE_MPI_), which would make Teuchos headers try to include it: undefine before including Dakota headers.*/
+#if _DAKOTA_MAJOR_ >= 7
+#undef HAVE_MPI
+#endif
 #include "ParallelLibrary.hpp"
 #include "ProblemDescDB.hpp"
 #include "LibraryEnvironment.hpp"
@@ -58,7 +62,11 @@ int main(int argc,char **argv){ /*{{{*/
 	 * so it is written alongside other output files rather than in the process CWD */
 	{
 		Dakota::ProblemDescDB& pdb = env.problem_description_db();
+		#if _DAKOTA_MAJOR_ >= 7
+		Dakota::OutputManager& om  = env.parallel_library().output_manager();
+		#else
 		Dakota::OutputManager& om  = pdb.parallel_library().output_manager();
+		#endif
 		if (om.tabularDataFlag) {
 			std::string tabname = om.tabularDataFile.empty() ? "dakota_tabular.dat" : om.tabularDataFile;
 			/* strip any directory component the user may have put in tabname */
@@ -69,7 +77,12 @@ int main(int argc,char **argv){ /*{{{*/
 	}
 
 	/* get the list of all models matching the specified model, interface, driver:*/
+	/*Dakota >= 7 reports the type of a "single" model as "simulation"*/
+	#if _DAKOTA_MAJOR_ >= 7
+	Dakota::ModelList filt_models = env.filtered_model_list("simulation", "direct", "matlab");
+	#else
 	Dakota::ModelList filt_models = env.filtered_model_list("single", "direct", "matlab");
+	#endif
 	if (filt_models.empty()) {
 		Cerr << "Error: no parallel interface plugin performed.  Check compatibility "
 			<< "between parallel\n       configuration and selected analysis_driver."
@@ -78,26 +91,33 @@ int main(int argc,char **argv){ /*{{{*/
 	}
 
 	Dakota::ProblemDescDB& problem_db = env.problem_description_db();
-	Dakota::ModelLIter ml_iter;
 	size_t model_index = problem_db.get_db_model_node(); // for restoration
+	#if _DAKOTA_MAJOR_ >= 7
+	Dakota::ParallelLibrary& parallel_lib = env.parallel_library();
+	for (auto& fm : filt_models) {
+		// set DB nodes to input specification for this Model
+		problem_db.set_db_model_nodes(fm->model_id());
+
+		// Retrieve the currently active analysisComm from the Model and plug in our derived Interface
+		const MPI_Comm& analysis_comm = fm->analysis_comm();
+		fm->derived_interface(std::make_shared<SIM::IssmParallelDirectApplicInterface>(problem_db, parallel_lib, analysis_comm, argc, argv));
+	}
+	#else
+	Dakota::ModelLIter ml_iter;
 	for (ml_iter = filt_models.begin(); ml_iter != filt_models.end(); ++ml_iter) {
 		// set DB nodes to input specification for this Model
 		problem_db.set_db_model_nodes(ml_iter->model_id());
 
 		Dakota::Interface& model_interface = ml_iter->derived_interface();
 
-		// Parallel case: plug in derived Interface object with an analysisComm.
-		// Note: retrieval and passing of analysisComm is necessary only if
-		// parallel operations will be performed in the derived constructor.
-
-		// retrieve the currently active analysisComm from the Model.  In the most
-		// general case, need an array of Comms to cover all Model configurations.
+		// retrieve the currently active analysisComm from the Model.
 		const MPI_Comm& analysis_comm = ml_iter->analysis_comm();
 
 		// don't increment ref count since no other envelope shares this letter
 		model_interface.assign_rep(new
 				SIM::IssmParallelDirectApplicInterface(problem_db, analysis_comm, argc, argv), false);
 	}
+	#endif
 	problem_db.set_db_model_nodes(model_index);            // restore
 
 	/* Execute the environment:*/

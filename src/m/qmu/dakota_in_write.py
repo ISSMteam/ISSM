@@ -271,7 +271,11 @@ def interface_write(fidi, params):
         if float(IssmConfig('_DAKOTA_VERSION_')[0]) < 6:
             param_write(fidi, '\t  ', 'evaluation_static_scheduling', '', '\n', params)
         else:
-            param_write(fidi, '\t  ', 'evaluation_scheduling', ' ', '\n', params)
+            if float(IssmConfig('_DAKOTA_VERSION_')[0]) >= 7 and params.evaluation_scheduling.lower() == 'master':
+                # Dakota 7 renamed the dedicated master scheduler from 'master' to 'dedicated'
+                fidi.write('\t  evaluation_scheduling dedicated\n')
+            else:
+                param_write(fidi, '\t  ', 'evaluation_scheduling', ' ', '\n', params)
             param_write(fidi, '\t  ', 'processors_per_evaluation', '=', '\n', params)
         if len(params.analysis_components) != 0:
             pathstr, name, ext = fileparts(params.analysis_components)
