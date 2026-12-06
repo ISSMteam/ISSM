@@ -761,14 +761,16 @@ AC_DEFUN([ISSM_OPTIONS],[
 		fi
 		AC_MSG_RESULT([$PYTHONLIB])
 
+		dnl Some Python builds (e.g., uv-managed) embed the runtime in the 
+		dnl interpreter executable rather than loading libpython. Linking 
+		dnl wrappers against libpython then loads a second copy of the runtime
+		dnl and segfaults on import, so in that case leave Python symbols to be 
+		dnl resolved by the interpreter.
+		AC_MSG_CHECKING([whether Python interpreter links libpython])
+		PYTHON_REALPATH=$(${PYTHON_PATH} -c "import os, sys; sys.stdout.write(os.path.realpath(sys.executable))")
 		case "${host_os}" in
 			*darwin*)
 				PYTHONLINK="-dynamiclib"
-				dnl Some Python builds (e.g., uv-managed) embed the runtime in the interpreter executable rather than
-				dnl loading libpython. Linking wrappers against libpython then loads a second copy of the runtime
-				dnl and segfaults on import, so in that case leave Python symbols to be resolved by the interpreter.
-				AC_MSG_CHECKING([whether Python interpreter links libpython])
-				PYTHON_REALPATH=$(${PYTHON_PATH} -c "import os, sys; sys.stdout.write(os.path.realpath(sys.executable))")
 				if otool -L "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
 					AC_MSG_RESULT([yes])
 				else
@@ -777,8 +779,26 @@ AC_DEFUN([ISSM_OPTIONS],[
 					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
 				fi
 				;;
-			*linux*)  PYTHONLINK="-shared" ;;
-			*mingw*)  PYTHONLINK="-shared" ;;
+			*linux*)
+				PYTHONLINK="-shared"
+				if ldd "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
+					AC_MSG_RESULT([yes])
+				else
+					AC_MSG_RESULT([no; not linking wrappers against libpython])
+					PYTHONLIB=""
+					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
+				fi
+				;;
+			*mingw*)
+				PYTHONLINK="-shared"
+				if ntldd "${PYTHON_REALPATH}" 2>/dev/null | grep -q "libpython"; then
+					AC_MSG_RESULT([yes])
+				else
+					AC_MSG_RESULT([no; not linking wrappers against libpython])
+					PYTHONLIB=""
+					PYTHONLINK="${PYTHONLINK} -Wl,-undefined,dynamic_lookup"
+				fi
+				;;
 		esac
 		AC_DEFINE([_HAVE_PYTHON_], [1], [with Python in ISSM src])
 		AC_SUBST([PYTHONINCL])

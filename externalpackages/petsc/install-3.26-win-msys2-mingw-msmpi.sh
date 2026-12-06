@@ -17,7 +17,7 @@ set -u # NOTE: Do not set -e as it will cause this script to fail when there are
 
 ## Constants
 #
-VER="3.26.1"
+VER="3.26.2"
 
 PETSC_ARCH_INIT="arch-mswin-init"
 PETSC_ARCH_RECONF="arch-mswin-reconf"
