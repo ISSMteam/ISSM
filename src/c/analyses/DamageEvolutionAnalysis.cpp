@@ -877,7 +877,6 @@ ElementVector* DamageEvolutionAnalysis::CreateFctPVector(Element* element){/*{{{
 		element->JacobianDeterminant(&Jdet,xyz_list,gauss);
 		element->NodalFunctions(basis,gauss);
 
-		damaged_input->GetInputValue(&damage,gauss);
 		damagef_input->GetInputValue(&f,gauss);
 
 		factor = Jdet*gauss->weight*(f);
