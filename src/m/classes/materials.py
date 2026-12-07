@@ -303,11 +303,10 @@ class materials(object):
                 WriteData(fid, prefix, 'object', self, 'class', 'materials', 'fieldname', 'ebm_taul', 'format', 'DoubleMat', 'mattype', 3)
                 WriteData(fid, prefix, 'object', self, 'class', 'materials', 'fieldname', 'ebm_tauh', 'format', 'DoubleMat', 'mattype', 3)
                 # Compute earth density compatible with our layer density distribution
-                earth_density = 0
-                for i in range(self.numlayers):
-                    earth_density = earth_density + (pow(self.radius[i + 1], 3) - pow(self.radius[i], 3)) * self.density[i]
-                earth_density = earth_density / pow(self.radius[self.numlayers], 3)
-                self.earth_density = earth_density
+                n = self.numlayers
+                radius = np.asarray(self.radius, dtype=float).ravel()
+                density = np.asarray(self.density, dtype=float).ravel()
+                self.earth_density = float(np.sum((radius[1:n + 1] ** 3 - radius[:n] ** 3) * density[:n]) / radius[n] ** 3)
             elif nat == 'hydro':
                 WriteData(fid, prefix, 'object', self, 'class', 'materials', 'fieldname', 'rho_ice', 'format', 'Double')
                 WriteData(fid, prefix, 'object', self, 'class', 'materials', 'fieldname', 'rho_water', 'format', 'Double')

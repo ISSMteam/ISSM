@@ -227,19 +227,17 @@ class love(object):
 
         print('Temporal love numbers: Overriding md.love.nfreq and md.love.frequencies')
 
-        self.time = np.asarray(self.time, dtype=float).reshape(-1)
+        time = np.asarray(self.time, dtype=float).ravel()
 
         block_size = 2 * self.n_temporal_iterations
-        self.nfreq = self.time.size * block_size
-        self.frequencies = np.zeros(self.nfreq, dtype=float)
+        self.nfreq = time.size * block_size
 
-        for i, time_i in enumerate(self.time):
-            for j in range(block_size):
-                index = (i - 1) * block_size + j
-                if time_i == 0.0:
-                    self.frequencies[index] = 0.0
-                else:
-                    self.frequencies[index] = j * np.log(2.0) / time_i / (2.0 * np.pi)
+        # Convention: frequency is 0 where time is 0 (avoids marshalling infinite numbers)
+        j = np.arange(1, block_size + 1)
+        safe_time = np.where(time == 0, 1.0, time)
+        freq = j[None, :] * np.log(2.0) / safe_time[:, None] / (2.0 * np.pi)
+        freq[time == 0, :] = 0.0
+        self.frequencies = freq.ravel()
 
         return self
     # }}}
