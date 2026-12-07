@@ -8,7 +8,7 @@ AUTOCONF_VER="2.73"
 AUTOMAKE_VER="1.18.1"
 LIBTOOL_VER="2.6.2"
 M4_VER="1.4.21"
-MIRROR_URL="https://sunsite.icm.edu.pl/pub/gnu"
+MIRROR_URL="https://mirrors.ocf.berkeley.edu/gnu/"
 
 PREFIX="${ISSM_DIR}/externalpackages/autotools/install" # Set to location where external package should be installed
 
