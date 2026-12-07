@@ -40,7 +40,7 @@ md.materials.lame_lambda = np.array(md.materials.lame_mu) * 0 + 5e17
 md.materials.issolid = np.array([1, 0, 1, 1, 1, 1]).reshape(-1, 1)
 md.materials.rheologymodel = np.zeros((md.materials.numlayers, 1))
 
-md.love.frequencies = np.vstack(([0], np.logspace(-6, 3, 1000).reshape(-1, 1) / cst))
+md.love.frequencies = np.concatenate(([0], np.logspace(-6, 3, 1000) / cst))
 md.love.nfreq = len(md.love.frequencies)
 md.love.sh_nmin = 1
 md.love.sh_nmax = 1000
@@ -50,7 +50,7 @@ md.love.Gravitational_Constant = 6.6732e-11
 md.love.istemporal = 1
 md.love.n_temporal_iterations = 8
 #md.love.time = np.logspace(-6, 5, 2).reshape(-1, 1) * cst
-md.love.time = np.vstack(([0], np.logspace(-3, 5, 24).reshape(-1, 1) * cst))
+md.love.time = np.concatenate(([0], np.logspace(-3, 5, 24) * cst))
 
 #md.love.time = np.linspace(1/12, 10, 10 * 12).reshape(-1, 1) * cst / 1e3
 if md.love.istemporal:
