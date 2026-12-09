@@ -41,14 +41,17 @@ rm -rf ${PREFIX} src
 mkdir -p ${PREFIX} src
 
 # Download source
-$ISSM_DIR/scripts/DownloadExternalPackage.sh "https://gmsh.info/src/gmsh-${VER}-source.tgz" "gmsh-${VER}-source.tgz"
+#$ISSM_DIR/scripts/DownloadExternalPackage.sh "https://gmsh.info/src/gmsh-${VER}-source.tgz" "gmsh-${VER}-source.tgz"
+$ISSM_DIR/scripts/DownloadExternalPackage.sh https://github.com/gmsh-project/gmsh/archive/refs/tags/gmsh_${VER//./_}.tar.gz "gmsh-${VER}-source.tgz" # Read-only mirror of the official Gmsh Git repository hosted on https://gitlab.onelab.info/gmsh/gmsh.git
 
 # Unpack source
 tar -xvzf gmsh-${VER}-source.tgz
 
 # Move source to 'src' directory
-mv gmsh-${VER}-source/* src
-rm -rf gmsh-${VER}-source
+#mv gmsh-${VER}-source/* src
+#rm -rf gmsh-${VER}-source
+mv gmsh-gmsh_${VER//./_}/* src
+rm -rf gmsh-gmsh_${VER//./_}
 
 # Apply patches
 patch src/CMakeLists.txt < configs/${VER}/static/CMakeLists.txt.patch
