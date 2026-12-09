@@ -40,6 +40,13 @@ tar -zxvf dakota-${VER}-public-src-cli.tar.gz
 mv dakota-${VER}-public-src-cli/* ${DAK_SRC}
 rm -rf dakota-${VER}-public-src-cli
 
+# On case-insensitive file systems (default for macOS), the top-level VERSION
+# file in the source root is also visible as "version". Because the source
+# root is on the include path, libc++ (C++20) <version> resolves to it and the
+# build fails with "unknown type name DakotaVersion". Rename it; Dakota
+# then generates its own version/build info (revision recorded as Unknown).
+mv ${DAK_SRC}/VERSION ${DAK_SRC}/VERSION.dakota
+
 # Copy customized source and configuration files to 'src' directory
 cp configs/${VER%.*}/cmake/BuildDakotaCustom.cmake ${DAK_SRC}/cmake
 cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
@@ -84,4 +91,4 @@ fi
 cp -R ${DAK_SRC}/packages/external/json/include/nlohmann ${DAK_INSTALL}/include
 mkdir -p ${DAK_INSTALL}/include/util
 cp ${DAK_SRC}/src/util/*.hpp ${DAK_INSTALL}/include/util # Installed model_utils.hpp/generic_factory.hpp include these, but they are not installed
-cp ${DAK_BUILD}/generated/src/ir/generated_ir_types.hpp ${DAK_INSTALL}/include # Also included by installed headers (IRStore.hpp), but not installed
+cp ${DAK_BUILD}/../generated/src/ir/generated_ir_types.hpp ${DAK_INSTALL}/include # Also included by installed headers (IRStore.hpp), but not installed
