@@ -5,29 +5,29 @@ MATLAB_PATH="/usr/local/MATLAB/R2023b"
 #--------------------#
 
 ISSM_CONFIG='\
-	--prefix=${ISSM_DIR} \
-	--disable-static \
-	--enable-development \
-	--enable-debugging \
-	--with-numthreads=4 \
-	--with-matlab-dir=${MATLAB_PATH} \
-	--with-python="${HOME}/.venv/ISSM/bin/python" \
-	--with-fortran-lib="-L/usr/lib/x86_64-linux-gnu -lgfortran" \
-	--with-mpi-include="${ISSM_DIR}/externalpackages/petsc/install/include" \
-	--with-mpi-libflags="-L${ISSM_DIR}/externalpackages/petsc/install/lib -lmpi -lmpicxx -lmpifort" \
-	--with-blas-lapack-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-metis-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-parmetis-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-scalapack-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-mumps-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-hdf5-dir="${ISSM_DIR}/externalpackages/hdf5/install" \
-	--with-petsc-dir="${ISSM_DIR}/externalpackages/petsc/install" \
-	--with-mplapack-dir="${ISSM_DIR}/externalpackages/mplapack/install" \
-	--with-boost-dir="${ISSM_DIR}/externalpackages/boost/install" \
-	--with-dakota-dir="${ISSM_DIR}/externalpackages/dakota/install" \
-	--with-chaco-dir="${ISSM_DIR}/externalpackages/chaco/install" \
-	--with-proj-dir="${ISSM_DIR}/externalpackages/proj/install" \
-	--with-triangle-dir="${ISSM_DIR}/externalpackages/triangle/install" \
+    --prefix="${ISSM_DIR}" \
+    --disable-static \
+    --enable-development \
+    --enable-debugging \
+    --with-numthreads=4 \
+    --with-matlab-dir="${MATLAB_PATH}" \
+    --with-python="${HOME}/.venv/ISSM/bin/python" \
+    --with-fortran-lib="-L/usr/lib/x86_64-linux-gnu -lgfortran" \
+    --with-mpi-include="${ISSM_DIR}/externalpackages/petsc/install/include" \
+    --with-mpi-libflags="-L${ISSM_DIR}/externalpackages/petsc/install/lib -lmpi -lmpicxx -lmpifort" \
+    --with-blas-lapack-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-metis-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-parmetis-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-scalapack-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-mumps-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-hdf5-dir="${ISSM_DIR}/externalpackages/hdf5/install" \
+    --with-petsc-dir="${ISSM_DIR}/externalpackages/petsc/install" \
+    --with-mplapack-dir="${ISSM_DIR}/externalpackages/mplapack/install" \
+    --with-boost-dir="${ISSM_DIR}/externalpackages/boost/install" \
+    --with-dakota-dir="${ISSM_DIR}/externalpackages/dakota/install" \
+    --with-chaco-dir="${ISSM_DIR}/externalpackages/chaco/install" \
+    --with-proj-dir="${ISSM_DIR}/externalpackages/proj/install" \
+    --with-triangle-dir="${ISSM_DIR}/externalpackages/triangle/install" \
 '
 
 #-------------------#
@@ -35,23 +35,23 @@ ISSM_CONFIG='\
 #-------------------#
 
 EXTERNALPACKAGES="
-	autotools	install-linux.sh
-	cmake		install.sh
-	petsc		install-3.25-linux.sh
-	mplapack	install-2-linux.sh
-	boost		install-1.7-linux.sh
-	dakota		install-6.2-linux.sh
-	chaco		install-linux.sh
-	curl		install-7-linux.sh
-	hdf5		install-1.sh
-	netcdf		install-4.sh
-	proj		install-6.sh
-	gdal		install-3-linux-python.sh
-	gshhg		install.sh
-	gmt			install-6-linux.sh
-	gmsh		install-4-linux.sh
-	triangle	install-linux.sh
-	shell2junit	install.sh
+    autotools   install-linux.sh
+    cmake       install.sh
+    petsc       install-3.26-linux.sh
+    mplapack    install-2-linux.sh
+    boost       install-1.9-linux.sh
+    dakota      install-7.0-linux.sh
+    chaco       install-linux.sh
+    curl        install-7-linux.sh
+    hdf5        install-1.sh
+    netcdf      install-4.sh
+    proj        install-6.sh
+    gdal        install-3-linux-python.sh
+    gshhg       install.sh
+    gmt         install-6-linux.sh
+    gmsh        install-4-linux.sh
+    triangle    install-linux.sh
+    shell2junit install.sh
 "
 
 #---------#
@@ -67,7 +67,7 @@ EXAMPLES_TEST=0
 # Number of CPUs used in ISSM compilation
 #
 # NOTE: One is usually safer as some packages are very sensitive to parallel
-# 		compilation
+#       compilation
 #
 NUMCPUS_INSTALL=8
 

@@ -57,6 +57,7 @@ cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
 #       parallel runs with "insufficient available  processors". With it OFF, 
 #       Dakota keeps absolute paths to the MPI that it was built against.
 #
+cd ${DAK_BUILD}
 cmake \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_STATIC_LIBS=OFF \

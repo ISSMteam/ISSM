@@ -55,6 +55,7 @@ cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
 
 # Configure
 #
+cd ${DAK_BUILD}
 cmake \
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_STATIC_LIBS=OFF \

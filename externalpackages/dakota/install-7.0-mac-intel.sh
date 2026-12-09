@@ -65,6 +65,7 @@ patch ${DAK_SRC}/packages/dakota_parser/dakota_parser/tools/generate_validation_
 #       parallel runs with "insufficient available  processors". With it OFF, 
 #       Dakota keeps absolute paths to the MPI that it was built against.
 #
+cd ${DAK_BUILD}
 cmake \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_STATIC_LIBS=OFF \
@@ -91,4 +92,4 @@ fi
 cp -R ${DAK_SRC}/packages/external/json/include/nlohmann ${DAK_INSTALL}/include
 mkdir -p ${DAK_INSTALL}/include/util
 cp ${DAK_SRC}/src/util/*.hpp ${DAK_INSTALL}/include/util # Installed model_utils.hpp/generic_factory.hpp include these, but they are not installed
-cp ${DAK_BUILD}/../generated/src/ir/generated_ir_types.hpp ${DAK_INSTALL}/include # Also included by installed headers (IRStore.hpp), but not installed
+cp ${DAK_BUILD}/generated/src/ir/generated_ir_types.hpp ${DAK_INSTALL}/include # Also included by installed headers (IRStore.hpp), but not installed
