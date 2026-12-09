@@ -47,7 +47,7 @@ EXTERNALPACKAGES="
 	cmake		install.sh
 	petsc		install-3.26-mac-static.sh
 	boost		install-1.9-mac-static.sh
-	dakota		install-7.0-mac-static.sh
+	dakota		install-7.0-mac-intel-static.sh
 	chaco		install-mac.sh
 	curl		install-7-mac-static.sh
 	hdf5		install-1-static.sh

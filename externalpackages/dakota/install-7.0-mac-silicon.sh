@@ -1,0 +1,86 @@
+#!/bin/bash
+set -eu
+
+
+## Constants
+#
+VER="7.0.0"
+
+PREFIX="${ISSM_EXT_DIR}/dakota/install" # Set to location where external package should be installed
+
+# Find libgfortran so that we do not have to hardcode it.
+#
+# TODO:
+# - Move this to etc/environment.sh
+#
+echo "Finding libgfortran..."
+LIBGFORTRAN=$(find /usr /opt -name libgfortran* 2>/dev/null | egrep -n libgfortran.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
+LIBGFORTRAN_ROOT=${LIBGFORTRAN%/*}
+
+## Environment
+#
+export BLAS_LIBS="-lblas" # Need to export BLAS_LIBS *and* pass it as an option to CMake to ensure that external packages also find it
+export DAK_BUILD=${ISSM_DIR}/externalpackages/dakota/build # DO NOT CHANGE THIS
+export DAK_INSTALL=${PREFIX} # DO NOT CHANGE THIS
+export DAK_SRC=${ISSM_DIR}/externalpackages/dakota/src # DO NOT CHANGE THIS
+export FLIBS="-L${LIBGFORTRAN_ROOT} -lgfortran"
+export LAPACK_LIBS="-llapack" # Need to export LAPACK_LIBS *and* pass it as an option to CMake to ensure that external packages also find it
+
+# Cleanup
+rm -rf ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
+mkdir -p ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
+
+# Download source
+${ISSM_DIR}/scripts/DownloadExternalPackage.sh "https://github.com/snl-dakota/dakota/releases/download/v${VER}/dakota-${VER}-public-src-cli.tar.gz" "dakota-${VER}-public-src-cli.tar.gz"
+
+# Unpack source
+tar -zxvf dakota-${VER}-public-src-cli.tar.gz
+
+# Move source to 'src' directory
+mv dakota-${VER}-public-src-cli/* ${DAK_SRC}
+rm -rf dakota-${VER}-public-src-cli
+
+exit
+
+# Copy customized source and configuration files to 'src' directory
+cp configs/${VER%.*}/cmake/BuildDakotaCustom.cmake ${DAK_SRC}/cmake
+cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
+
+# Configure
+#
+# NOTE: DAKOTA_INSTALL_DYNAMIC_DEPS=OFF is required. When ON, Dakota's macOS 
+#       install step (cmake/install_macos_libs.py) copies external dylibs 
+#       (including PETSc's MPI libraries) into ${DAK_INSTALL}/bin and rewrites 
+#       all dependencies to @rpath/name, so Dakota loads a second, 
+#       uninitialized copy of MPI alongside the one ISSM initializes. Dakota 
+#       then reports "Running MPI Dakota executable in serial mode" and fails 
+#       parallel runs with "insufficient available  processors". With it OFF, 
+#       Dakota keeps absolute paths to the MPI that it was built against.
+#
+cmake \
+	-DBUILD_SHARED_LIBS=ON \
+	-DBUILD_STATIC_LIBS=OFF \
+	-DCMAKE_C_COMPILER=${MPI_HOME}/bin/mpicc \
+	-DCMAKE_CXX_COMPILER=${MPI_HOME}/bin/mpicxx \
+	-DCMAKE_Fortran_COMPILER=${MPI_HOME}/bin/mpif77 \
+	-DENABLE_DAKOTA_DOCS=FALSE \
+	-DDAKOTA_INSTALL_DYNAMIC_DEPS=OFF \
+	-C${DAK_SRC}/cmake/BuildDakotaCustom.cmake \
+	-C${DAK_SRC}/cmake/DakotaDev.cmake \
+	${DAK_SRC}
+
+# Compile and install
+if [ $# -eq 0 ]; then
+	make
+	make install
+else
+	make -j $1
+	make -j $1 install
+fi
+
+# Dakota's installed headers include nlohmann/json.hpp, but it is not 
+# installed; copy it so that ISSM can find it
+cp -R ${DAK_SRC}/packages/external/json/include/nlohmann ${DAK_INSTALL}/include
+mkdir -p ${DAK_INSTALL}/include/util
+cp ${DAK_SRC}/src/util/*.hpp ${DAK_INSTALL}/include/util # Installed model_utils.hpp/generic_factory.hpp include these, but they are not installed
+cp ${DAK_BUILD}/generated/src/ir/generated_ir_types.hpp ${DAK_INSTALL}/include # Also included by installed headers (IRStore.hpp), but not installed
