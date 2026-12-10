@@ -50,7 +50,7 @@ tar -xvzf gmsh-${VER}-source.tgz
 #mv gmsh-${VER}-source/* src
 #rm -rf gmsh-${VER}-source
 mv gmsh-gmsh_${VER//./_}/* src
-rm -rf gmsh-gmsh_${VER//./
+rm -rf gmsh-gmsh_${VER//./}
 
 # Configure
 #
