@@ -31,6 +31,38 @@ tar -zxvf gdal-${VER}.tar.gz
 mv gdal-${VER}/* src
 rm -rf gdal-${VER}
 
+# Patch: gtiffdataset.h has std::vector<std::unique_ptr<GTiffJPEGOverviewDS>>
+# members but only forward-declares GTiffJPEGOverviewDS, so any file that
+# instantiates the vector fails on older toolchains (e.g., Apple clang 14 /
+# MacOSX13.1 SDK). Include the complete type. No-op if already present.
+GTIFFDATASET="src/frmts/gtiff/gtiffdataset.h"
+if [ -f "${GTIFFDATASET}" ]; then
+	if ! grep -q 'gtiffjpegoverviewds.h' "${GTIFFDATASET}"; then
+		if grep -q '^#include "gdal_pam.h"' "${GTIFFDATASET}"; then
+			sed -i.bak 's|^#include "gdal_pam.h"|&\n#include "gtiffjpegoverviewds.h"|' "${GTIFFDATASET}"
+			rm -f "${GTIFFDATASET}.bak"
+		else
+			echo "WARNING: anchor include not found in ${GTIFFDATASET}; patch not applied" >&2
+		fi
+	fi
+else
+	echo "WARNING: ${GTIFFDATASET} not found; patch not applied" >&2
+fi
+
+# Patch: swig/python/setup.py.in shares one extra_compile_args list between all
+# extensions, so '-std=c++11' (added for C++ extensions) leaks into the
+# C-only osgeo._gdalconst extension and clang rejects it. Give each extension
+# its own copy. No-op if already patched.
+SETUPPY="src/swig/python/setup.py.in"
+if [ -f "${SETUPPY}" ]; then
+	if grep -q 'extra_compile_args=extra_compile_args,' "${SETUPPY}"; then
+		sed -i.bak 's|extra_compile_args=extra_compile_args,|extra_compile_args=list(extra_compile_args),|' "${SETUPPY}"
+		rm -f "${SETUPPY}.bak"
+	fi
+else
+	echo "WARNING: ${SETUPPY} not found; patch not applied" >&2
+fi
+
 # Configure
 cd src
 cmake \
