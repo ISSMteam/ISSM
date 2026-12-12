@@ -79,7 +79,10 @@ NUMCPUS_RUN=2
 # NOTE:
 # - Errors are large for tests 418 and 420 under MATLAB and Python (418: the
 #	test produces 943 vertices where the archive has 933; 420: Thickness
-#	differs from the archive by ~0.16)
+#	differs from the archive by ~0.16 under both MATLAB and Python because
+#	Chaco partitioning is not reproducible across platforms: a few vertices
+#	are assigned to different partitions, which changes the per-partition
+#	mean thickness)
 # - Excluding 2006 until it can be debugged (file I/O)
 #
 MATLAB_NROPTIONS="'id',[IdFromString('Dakota')],'exclude',[418 420 2006]"
