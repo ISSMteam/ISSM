@@ -438,7 +438,7 @@ class SMBgemb(object):
         self.Gspini = 0.0 * np.ones((mesh.numberofelements, 2))
         self.ECini = 0.0 * np.ones((mesh.numberofelements,))
         self.Wini = 0.0 * np.ones((mesh.numberofelements, 2))
-        self.Aini = 0.0 * np.ones((mesh.numberofelements, 2))
+        self.Aini = self.aSnow * np.ones((mesh.numberofelements, 2))
         self.Adiffini = np.ones((mesh.numberofelements, 2))
         self.Tini = 273.15 * np.ones((mesh.numberofelements, 2))
         #       /!\ Default value of Tini must be equal to Tmean but don't know 
