@@ -1,4 +1,4 @@
-# ISSM-Jenkins-Silicon-Mac-Mini: main external packages
+# ISSM-Jenkins-Silicon-Mac-Mini: full external packages
 #
 # One package per line, in installation order (order matters): tab-separated
 #
@@ -8,14 +8,14 @@
 # special cases). Packages install to
 # <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
 # package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the Basic ext build of
+# this node (PETSc, autotools, CMake, ...).
 
 # Other ext workspaces searched (in order) when building the packages below
-EXT_LAYERS=""
+EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
-	autotools	standard	install-mac.sh
-	cmake	standard	install.sh
-	petsc	standard	install-3.26-mac.sh
 	boost	standard	install-1.9-mac.sh
 	dakota	standard	install-7.0-mac-silicon.sh
 	chaco	standard	install-mac.sh
@@ -28,6 +28,4 @@ EXT_PACKAGES="
 	gshhg	standard	install.sh
 	gmt	standard	install-6-mac.sh
 	gmsh	standard	install-4-mac.sh
-	triangle	standard	install-mac.sh
-	shell2junit	standard	install.sh
 "

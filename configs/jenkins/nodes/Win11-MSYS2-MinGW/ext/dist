@@ -9,8 +9,8 @@
 # <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
 # package, change its install script here. Build with configs/jenkins/ext_driver.sh.
 #
-# Jenkins: this build depends on (and must run after) the main ext build of
-# this node (build tools).
+# Jenkins: this build depends on (and must run after) the Basic ext builds
+# of this node (build tools).
 # NOTE: PETSc appears twice on purpose. It is first installed without MUMPS,
 # MUMPS is installed on its own, and then PETSc is reconfigured and reinstalled
 # against that MUMPS, in the same petsc/src and petsc/<variant>/install
@@ -18,7 +18,7 @@
 # when it changed).
 
 # Other ext workspaces searched (in order) when building the packages below
-EXT_LAYERS="${EXTDIR_MAIN}"
+EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
 	msmpi	dist	install-static.sh

@@ -26,7 +26,7 @@ ISSM_CONFIG='\
 # Packages (slug, variant) this build needs, and where to look for them
 # (defined in ../node.sh; searched in order). Variants are one of
 # standard|python|dist|dist-python|javascript.
-ISSM_EXT_ROOTS="${EXTDIR_JAVASCRIPT} ${EXTDIR_MAIN}" # Searched in order; defined in ../node.sh
+ISSM_EXT_ROOTS="${EXTDIR_JAVASCRIPT} ${EXTDIR_BASIC}" # Searched in order; defined in ../node.sh
 ISSM_EXT_REQUIRED="
 	autotools  	standard
 	cmake      	standard

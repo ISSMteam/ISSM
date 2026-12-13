@@ -9,11 +9,11 @@
 # <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
 # package, change its install script here. Build with configs/jenkins/ext_driver.sh.
 #
-# Jenkins: this build depends on (and must run after) the main ext build of
+# Jenkins: this build depends on (and must run after) the Basic ext build of
 # this node (autotools, cmake).
 
 # Other ext workspaces searched (in order) when building the packages below
-EXT_LAYERS="${EXTDIR_MAIN}"
+EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
 	emscripten	javascript	install.sh

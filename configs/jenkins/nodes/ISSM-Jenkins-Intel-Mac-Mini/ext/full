@@ -1,0 +1,31 @@
+# ISSM-Jenkins-Intel-Mac-Mini: full external packages
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the Basic ext build of
+# this node (PETSc, autotools, CMake, ...).
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS="${EXTDIR_BASIC}"
+
+EXT_PACKAGES="
+	boost	standard	install-1.9-mac.sh
+	dakota	standard	install-7.0-mac-intel.sh
+	chaco	standard	install-mac.sh
+	curl	standard	install-7-mac.sh
+	hdf5	standard	install-1.sh
+	netcdf	standard	install-4.sh
+	proj	standard	install-6.sh
+	gdal	standard	install-3-mac.sh
+	gdal	python	install-3-mac-python.sh
+	gshhg	standard	install.sh
+	gmt	standard	install-6-mac.sh
+	gmsh	standard	install-4-mac.sh
+"
