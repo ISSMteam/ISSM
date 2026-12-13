@@ -14,3 +14,9 @@ EXTDIR_DIST="${ISSM_DIR}/../Intel-Mac-Ext-Pkgs-Main-Dist/externalpackages"
 # configs (--with-matlab-dir), and bin/matlab_license_check.sh. Can be
 # overridden by setting MATLAB_PATH in the environment.
 MATLAB_PATH="${MATLAB_PATH:-/Applications/MATLAB_R2023b.app}"
+
+# Number of CPUs passed to external package install scripts (and used for the
+# ISSM build unless a project config sets its own NUMCPUS_INSTALL). This only
+# affects parallelism *within* a package; ext_driver.sh always installs the
+# packages in an ext list one at a time, in order.
+NUMCPUS_INSTALL=4
