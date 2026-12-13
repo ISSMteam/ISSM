@@ -77,11 +77,12 @@ configs/jenkins/bin/dist_driver.sh           # build, package, sign/transfer a d
 packagers/<platform>/                        # packaging, signing, and transfer tools called by dist_driver.sh
 ```
 
-- **Layout.** Ext builds are Jenkins workspaces (e.g. `Debian-Linux-Ext-Pkgs-Main`) holding
+- **Layout.** Ext builds are Jenkins workspaces (e.g. `Debian-Linux-Ext-Basic`) holding
   `externalpackages/<slug>/<variant>/install`. `<variant>` is `standard`, `python` (built with
   Python bindings; today only GDAL), `dist` / `dist-python` (distributable, i.e. statically linked;
-  install scripts keep their `*-static.sh` names; built in the `...-Ext-Pkgs-Main-Dist` workspace) or `javascript`. ADOL-C, CoDiPack and JavaScript have their own
-  workspaces layered on top of Main (the Debian ADOL-C list builds `adolc standard-no-ampi`, Adjoinable MPI, then `adolc standard-with-ampi`).
+  install scripts keep their `*-static.sh` names; built in the `...-Ext-Dist` workspace) or `javascript`. The Basic ext build holds build tools, PETSc and Triangle; the Full build adds GSL, Boost, Dakota,
+  Chaco, cURL, HDF5, NetCDF, PROJ, GDAL, GSHHG, GMT and Gmsh. ADOL-C, CoDiPack and JavaScript have their own
+  workspaces layered on top of Basic (the Debian ADOL-C list builds `adolc standard-no-ampi`, Adjoinable MPI, then `adolc standard-with-ampi`).
 - **ISSM jobs** set `ISSM_EXT_ROOTS` (workspaces to search, in order) and `ISSM_EXT_REQUIRED`
   (`<slug> <variant>` pairs). `project_driver.sh` resolves them with `ext_root` (in
   `etc/environment.sh`), exports `EXT_<SLUG>` for use in `ISSM_CONFIG`, and fails if one is missing.

@@ -1,15 +1,21 @@
 # Node definitions for Debian_12-VM.
 #
-# Jenkins ext-package workspaces are siblings of the ISSM workspaces and are
-# found by fixed convention: ../<workspace>/externalpackages/<slug>/<variant>/install
-# ('dist' = distributable, i.e. statically linked).
-# Sourced by ext_driver.sh and project_driver.sh.
+# Jenkins ext-package workspaces are siblings of the ISSM project workspaces
+# (i.e., they all live directly in the Jenkins user's workspace directory, one
+# level up from ${ISSM_DIR}) and are found by fixed convention:
+#
+#	${ISSM_DIR}/../<workspace>/externalpackages/<slug>/<variant>/install
+#
+# so the Jenkins ext projects must be named exactly as below. 'Dist' =
+# distributable, i.e., statically linked. Sourced by ext_driver.sh and
+# project_driver.sh.
 
-EXTDIR_MAIN="${ISSM_DIR}/../Debian-Linux-Ext-Pkgs-Main/externalpackages"
-EXTDIR_DIST="${ISSM_DIR}/../Debian-Linux-Ext-Pkgs-Main-Dist/externalpackages"
-EXTDIR_ADOLC="${ISSM_DIR}/../Debian-Linux-Ext-Pkgs-ADOL-C/externalpackages"
-EXTDIR_CODIPACK="${ISSM_DIR}/../Debian-Linux-Ext-Pkgs-CoDiPack/externalpackages"
-EXTDIR_JAVASCRIPT="${ISSM_DIR}/../Debian-Linux-Ext-Pkgs-JavaScript/externalpackages"
+EXTDIR_BASIC="${ISSM_DIR}/../Debian-Linux-Ext-Basic/externalpackages"
+EXTDIR_FULL="${ISSM_DIR}/../Debian-Linux-Ext-Full/externalpackages"
+EXTDIR_DIST="${ISSM_DIR}/../Debian-Linux-Ext-Dist/externalpackages"
+EXTDIR_ADOLC="${ISSM_DIR}/../Debian-Linux-Ext-ADOL-C/externalpackages"
+EXTDIR_CODIPACK="${ISSM_DIR}/../Debian-Linux-Ext-CoDiPack/externalpackages"
+EXTDIR_JAVASCRIPT="${ISSM_DIR}/../Debian-Linux-Ext-JavaScript/externalpackages"
 
 # MATLAB installation on this node (MATLAB.app on macOS; directory containing
 # bin/matlab otherwise). The version differs between nodes, so it is set here
