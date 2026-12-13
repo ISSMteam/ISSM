@@ -92,6 +92,13 @@ packagers/<platform>/                        # packaging, signing, and transfer 
   scripts (Windows PETSc: install, then reconfigure against MUMPS) is listed once per script, in
   order; each step reuses the same `src` and `install` dirs. Install scripts take `PREFIX` from
   the environment and default to `$ISSM_DIR/externalpackages/<slug>/install` when run by hand.
+- **CPUs:** `NUMCPUS_INSTALL` in each node's `node.sh` is the parallelism given to external package
+  install scripts (packages are always installed one at a time, in list order). Project configs
+  can override it for the ISSM build.
+- **JUnit reports** go to `$ISSM_DIR/test/JUnit/` (git-ignored, created at run time): `external.xml`
+  (written by both drivers) and the `TEST-*.xml` files from shell2junit (`project_driver.sh`).
+  Console logs (`matlab_log*.log`, `python_log*.log`, `matlaberror.log`, ...) stay in
+  `$ISSM_DIR/nightlylog/`. Jenkins' "Publish JUnit test result report" pattern is set in the UI.
 - Jenkins job settings (config paths, upstream triggers) are configured in the Jenkins UI, not in
   this repo. `configs/jenkins/parsing_rules` is a rules file for the Jenkins Log Parser plugin
   (console-log highlighting; unrelated to the JUnit reports shell2junit produces). Nothing in the

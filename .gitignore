@@ -17,6 +17,7 @@ bin/
 lib/
 !/configs/jenkins/bin/
 !/configs/jenkins/lib/
+!/configs/dev/javascript/**/*.js
 
 # OS-generated files #
 #=====================
@@ -86,6 +87,7 @@ externalpackages/vim/addons/vim/.netrwhist
 .PREV_COMMIT
 .EXT_STATE
 nightlylog
+test/JUnit
 
 # Nightly runs #
 #===============

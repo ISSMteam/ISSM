@@ -27,7 +27,7 @@ if [ -z "${ISSM_DIR+x}" ]; then
 fi
 
 EXT_LIST="$(cd "$(dirname "${1}")" && pwd)/$(basename "${1}")"
-NUMCPUS_INSTALL=1
+NUMCPUS_INSTALL=1 # Default; overridden by node.sh
 
 # Node definitions (workspace names), then the list itself
 source "$(dirname "${EXT_LIST}")/../node.sh"
@@ -55,8 +55,9 @@ export_ext_deps
 ENTRIES=$(echo "${EXT_PACKAGES}" | sed -e 's/#.*//' | awk 'NF')
 NUMPACKAGES=$(echo "${ENTRIES}" | wc -l | tr -d ' ')
 
-EXTERNAL_TEST_FILE="${ISSM_DIR}/nightlylog/results/external.xml"
-mkdir -p "${ISSM_DIR}/nightlylog/results"
+JUNIT_DIR="${ISSM_DIR}/test/JUnit" # JUnit reports (published by Jenkins)
+EXTERNAL_TEST_FILE="${JUNIT_DIR}/external.xml"
+mkdir -p "${JUNIT_DIR}"
 echo "<testsuite tests=\"${NUMPACKAGES}\">" > "${EXTERNAL_TEST_FILE}"
 
 # How many times each package/variant has appeared so far; the Nth occurrence

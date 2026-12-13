@@ -22,6 +22,12 @@ rm -rf ${ISSM_DIR}/execution/*
 rm -rf ${ISSM_DIR}/nightlylog
 mkdir ${ISSM_DIR}/nightlylog
 
+# JUnit reports (published by Jenkins). Remove reports from any previous build
+# so that stale results are not picked up if this build fails early.
+JUNIT_DIR="${ISSM_DIR}/test/JUnit"
+mkdir -p ${JUNIT_DIR}
+rm -f ${JUNIT_DIR}/*.xml
+
 # Get configuration
 # Source config file {{{
 if [ $# -ne 1 ]; then
@@ -135,8 +141,7 @@ done <<< "${EXT_REQUIRED}"
 source ${ISSM_DIR}/etc/environment.sh
 source ${CONFIG_DIR}/../../../lib/ext.sh
 
-EXTERNAL_TEST_FILE="${ISSM_DIR}/nightlylog/results/external.xml"
-mkdir -p ${ISSM_DIR}/nightlylog/results
+EXTERNAL_TEST_FILE="${JUNIT_DIR}/external.xml"
 NUMPACKAGES=$(echo "${EXT_REQUIRED}" | wc -l | tr -d ' ')
 echo "<testsuite tests=\"${NUMPACKAGES}\">" > ${EXTERNAL_TEST_FILE}
 
@@ -417,13 +422,18 @@ fi
 # }}}
 
 # Process logs to be JUnit compatible # {{{
+# NOTE: In-place edits use perl because 'sed -i' differs between GNU (Linux, Windows)
+#	and BSD (macOS) sed; on macOS, 'sed -i -E ...' treats '-E' as a backup suffix
+#	(leaving 'file-E') and does not enable extended regular expressions.
 cd ${ISSM_DIR}/nightlylog
 source ${EXT_SHELL2JUNIT}/bin/sh2ju.sh
+juDIR="${JUNIT_DIR}" # sh2ju writes to ./results by default
+rmdir results 2>/dev/null # Remove the (empty) directory sh2ju just created in nightlylog
 juLogClean
 
 if [ ${MATLAB_TEST} -eq 1 ]; then
 	# Strip ANSI color codes
-	sed -i -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' matlab_log.log
+	perl -pi -e 's/\x1B\[[0-9;]*[[:alpha:]]//g' matlab_log.log
 
 	# Number tests
 	numtests=`cat matlab_log.log | grep "\-\-\-\-\-\-\-\-starting" | wc -l`
@@ -452,7 +462,7 @@ fi
 
 if [ ${PYTHON_TEST} -eq 1 ]; then
 	# Strip ANSI color codes
-	sed -i -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' python_log.log
+	perl -pi -e 's/\x1B\[[0-9;]*[[:alpha:]]//g' python_log.log
 
 	# Number tests
 	numtests=`cat python_log.log | grep "\-\-\-\-\-\-\-\-starting" | wc -l`
@@ -481,10 +491,10 @@ fi
 
 if [ ${EXAMPLES_TEST} -eq 1 ]; then
 	# Strip ANSI color codes
-	sed -i -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' matlab_log_examples.log
+	perl -pi -e 's/\x1B\[[0-9;]*[[:alpha:]]//g' matlab_log_examples.log
 
 	# Inexplicably, there are backspace characters in the error output; remove them
-	sed -i -e 's|\x08||g' matlab_log_examples.log
+	perl -pi -e 's/\x08//g' matlab_log_examples.log
 
 	numtests=`cat matlab_log_examples.log | grep "starting: " | wc -l`
 	testlist=`cat matlab_log_examples.log | grep "starting: " | sed 's/starting: //'`
@@ -508,6 +518,11 @@ if [ ${EXAMPLES_TEST} -eq 1 ]; then
 		exit 1
 	fi
 fi
+
+# sh2ju.sh (third-party) edits its reports with 'sed -i -e', which on macOS
+# leaves a backup named 'TEST-<suite>.xml-e' next to each report. Remove them so
+# that only reports remain in the JUnit directory.
+rm -f ${JUNIT_DIR}/*.xml-e
 
 # Clean up execution directory
 rm -rf ${ISSM_DIR}/execution/*
