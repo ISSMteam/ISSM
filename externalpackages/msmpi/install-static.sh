@@ -33,7 +33,7 @@
 
 ## Constants
 #
-PREFIX="${ISSM_DIR}/externalpackages/msmpi/install"
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/msmpi/install}"
 
 MSMPI_RUNTIME_DIR=$(cygpath -u $(cygpath -ms "/c/Program Files/Microsoft MPI"))
 MSMPI_SDK_DIR="/ucrt64"

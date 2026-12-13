@@ -10,7 +10,7 @@ set -e
 #
 VER="3.13.3"
 
-PREFIX="${ISSM_DIR}/externalpackages/gdal/install"
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gdal/install}"
 
 ## Environment
 #

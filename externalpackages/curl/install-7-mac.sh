@@ -6,7 +6,7 @@ set -eu
 #
 VER="7.73.0"
 
-PREFIX="${ISSM_DIR}/externalpackages/curl/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/curl/install}" # Set to location where external package should be installed
 
 ## Environment
 #

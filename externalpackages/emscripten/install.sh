@@ -14,7 +14,7 @@ VER="latest" # Set this to "latest", or last tag that works in case of failure
 
 ## Environment
 #
-PREFIX="${ISSM_DIR}/externalpackages/emscripten/install"
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/emscripten/install}"
 
 # Cleanup
 rm -rf ${PREFIX}

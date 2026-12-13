@@ -10,7 +10,7 @@ LIBTOOL_VER="2.6.2"
 M4_VER="1.4.21"
 MIRROR_URL="https://mirrors.ocf.berkeley.edu/gnu/"
 
-PREFIX="${ISSM_DIR}/externalpackages/autotools/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/autotools/install}" # Set to location where external package should be installed
 
 ## Environment
 #

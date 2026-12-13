@@ -6,13 +6,7 @@ set -eu
 #
 PETSC_ARCH_RECONF="arch-mswin-reconf"
 PETSC_DIR="${ISSM_DIR}/externalpackages/petsc/src" # DO NOT CHANGE THIS
-PREFIX="${ISSM_DIR}/externalpackages/petsc/install" # Set to location where external package was installed (should match initial PETSc install script)
-RECONFIGURED="${ISSM_DIR}/externalpackages/petsc/reconfigured" # Hack so that jenkins.sh does not skip over this script (cannot be 'install')
-
-# Cleanup
-if [ -f ${RECONFIGURED} ]; then
-    rm ${RECONFIGURED}
-fi
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/petsc/install}" # Set to location where external package was installed (should match initial PETSc install script)
 
 # Reconfigure with external MUMPS installation.
 #
@@ -39,6 +33,3 @@ ${PETSC_ARCH_RECONF}/lib/petsc/conf/reconfigure-${PETSC_ARCH_RECONF}.py \
 # Compile and install
 make PETSC_DIR="${PETSC_DIR}" PETSC_ARCH="${PETSC_ARCH_RECONF}" all
 make PETSC_DIR="${PETSC_DIR}" PETSC_ARCH="${PETSC_ARCH_RECONF}" install
-
-# Indicate that package has been reconfigured
-touch ${RECONFIGURED}

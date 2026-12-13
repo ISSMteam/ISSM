@@ -1,0 +1,66 @@
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+
+ISSM_CONFIG='\
+    --prefix=${ISSM_DIR} \
+    --enable-standalone-executables \
+    --enable-standalone-modules \
+    --enable-standalone-libraries \
+    --disable-dependency-tracking \
+    --with-matlab-dir="${MATLAB_PATH}" \
+    --with-mpi-include="/ucrt64/include" \
+    --with-mpi-libdir="-Wl,-L/ucrt64/lib" \
+    --with-mpi-libflags="-Wl,-lmsmpi -Wl,-lmsmpifec" \
+    --with-fortran-lib="-Wl,-L/c/msys64/mingw64/lib -Wl,-lgfortran" \
+    --with-math-lib="-Wl,-L/ucrt64/lib -Wl,-lquadmath -Wl,-lm" \
+    --with-metis-dir="${EXT_PETSC}" \
+    --with-parmetis-dir="${EXT_PETSC}" \
+    --with-blas-lapack-dir="${EXT_PETSC}" \
+    --with-scalapack-dir="${EXT_PETSC}" \
+    --with-mumps-dir="${EXT_MUMPS}" \
+    --with-petsc-dir="${EXT_PETSC}" \
+    --with-triangle-dir="${EXT_TRIANGLE}" \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_DIST} ${EXTDIR_MAIN}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	msmpi      	dist
+	petsc      	dist
+	mumps      	dist
+	triangle   	dist
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=0
+PYTHON_TEST=0
+JAVASCRIPT_TEST=0
+EXAMPLES_TEST=0
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+#       compilation
+#
+NUMCPUS_INSTALL=4
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=2
+
+# Nightly run options
+#
+MATLAB_NROPTIONS=""
+PYTHON_NROPTIONS=""

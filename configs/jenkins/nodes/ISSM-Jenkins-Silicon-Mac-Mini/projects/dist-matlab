@@ -1,0 +1,92 @@
+LIBGFORTRAN_PATH="/opt/homebrew/lib/gcc/current"
+LIBGCC_PATH="${LIBGFORTRAN_PATH}/gcc/aarch64-apple-darwin24/15"
+
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+# NOTE:
+# - We can disable dependency tracking in the Autotools because the distributions
+#	should always be a one-time build.
+#
+# TODO:
+# - Add static copy of libsqlite and make sure it is found during GMT configuration
+#
+
+ISSM_CONFIG='\
+	--prefix="${ISSM_DIR}" \
+	--enable-standalone-executables \
+	--enable-standalone-modules \
+	--enable-standalone-libraries \
+	--disable-dependency-tracking \
+	--with-matlab-dir="${MATLAB_PATH}" \
+	--with-fortran-lib="${LIBGFORTRAN_PATH}/libgfortran.a ${LIBGFORTRAN_PATH}/libquadmath.a ${LIBGCC_PATH}/libgcc.a" \
+	--with-mpi-include="${EXT_PETSC}/include" \
+	--with-mpi-libflags="-L${EXT_PETSC}/lib -lmpi -lmpicxx -lmpifort" \
+	--with-blas-lapack-dir="${EXT_PETSC}" \
+	--with-metis-dir="${EXT_PETSC}" \
+	--with-parmetis-dir="${EXT_PETSC}" \
+	--with-scalapack-dir="${EXT_PETSC}" \
+	--with-mumps-dir="${EXT_PETSC}" \
+	--with-hdf5-dir="${EXT_HDF5}" \
+	--with-petsc-dir="${EXT_PETSC}" \
+	--with-boost-dir="${EXT_BOOST}" \
+	--with-dakota-dir="${EXT_DAKOTA}" \
+	--with-chaco-dir="${EXT_CHACO}" \
+	--with-proj-dir="${EXT_PROJ}" \
+	--with-triangle-dir="${EXT_TRIANGLE}" \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_DIST} ${EXTDIR_MAIN}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	autotools  	standard
+	cmake      	standard
+	petsc      	dist
+	boost      	dist
+	dakota     	dist
+	chaco      	standard
+	curl       	dist
+	hdf5       	dist
+	netcdf     	dist
+	proj       	dist
+	gdal       	dist
+	gshhg      	standard
+	gmt        	dist
+	gmsh       	dist
+	triangle   	dist
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=0
+PYTHON_TEST=0
+JAVASCRIPT_TEST=0
+EXAMPLES_TEST=0
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+# 		compilation
+#
+NUMCPUS_INSTALL=4
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=1
+
+# Nightly run options
+#
+# See documentation in test/NightlyRun/runme.* for more information.
+#
+PYTHON_NROPTIONS=""
+MATLAB_NROPTIONS=""

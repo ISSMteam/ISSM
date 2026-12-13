@@ -22,8 +22,8 @@ VER="3.26.2"
 PETSC_ARCH_INIT="arch-mswin-init"
 PETSC_ARCH_RECONF="arch-mswin-reconf"
 PETSC_DIR="${ISSM_DIR}/externalpackages/petsc/src" # DO NOT CHANGE THIS
-PREFIX="${ISSM_DIR}/externalpackages/petsc/install" # Set to location where external package should be installed (UNIX)
-PREFIX_WIN="${ISSM_DIR_WIN}/externalpackages/petsc/install" # Set to location where external package should be installed (POSIX)
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/petsc/install}" # Set to location where external package should be installed (UNIX)
+PREFIX_WIN="$(cygpath -ms "${PREFIX}")" # Set to location where external package should be installed (POSIX)
 
 ## Environment
 #

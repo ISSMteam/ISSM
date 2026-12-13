@@ -6,7 +6,7 @@
 #
 VER="1.73.0"
 
-PREFIX="${ISSM_DIR}/externalpackages/boost/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/boost/install}" # Set to location where external package should be installed
 
 ## Environment
 #

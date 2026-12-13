@@ -1,0 +1,22 @@
+# Debian_12-VM: ADOL-C, without and with Adjoinable MPI (AMPI)
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the main ext build of
+# this node, which provides PETSc, GSL, Triangle, autotools, etc.
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS="${EXTDIR_MAIN}"
+
+EXT_PACKAGES="
+	adolc	standard-no-ampi	install.sh
+	adjoinablempi	standard	install-linux.sh
+	adolc	standard-with-ampi	install-with_ampi.sh
+"

@@ -90,7 +90,7 @@ def runme(id=None, exclude=None, benchmark='nightly', procedure='check', output=
     - At '#disp test result', make sure precision of output matches that of
     MATLAB.
     - Check for failures that do not raise exceptions (for example, 'Standard
-    exception'; see also jenkins/jenkins.sh). These should be counted as
+    exception'; see also configs/jenkins/project_driver.sh). These should be counted as
     failures.
     - Add support for 'stoponerror'
     """

@@ -6,7 +6,7 @@ set -eu
 #
 VER=2.2
 
-PREFIX="${ISSM_DIR}/externalpackages/chaco/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/chaco/install}" # Set to location where external package should be installed
 
 ## Environment
 #
