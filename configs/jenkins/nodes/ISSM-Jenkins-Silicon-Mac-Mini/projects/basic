@@ -1,0 +1,69 @@
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+ISSM_CONFIG='\
+	--prefix=${ISSM_DIR} \
+	--disable-static \
+	--enable-development \
+	--enable-debugging \
+	--with-numthreads=8 \
+	--with-matlab-dir="${MATLAB_PATH}" \
+	--with-fortran-lib="-L/opt/homebrew/lib/gcc/current -lgfortran" \
+	--with-mpi-include=${EXT_PETSC}/include \
+	--with-mpi-libflags="-L${EXT_PETSC}/lib -lmpi -lmpicxx -lmpifort" \
+	--with-blas-lapack-dir=${EXT_PETSC} \
+	--with-metis-dir=${EXT_PETSC} \
+	--with-parmetis-dir=${EXT_PETSC} \
+	--with-scalapack-dir=${EXT_PETSC} \
+	--with-mumps-dir=${EXT_PETSC} \
+	--with-petsc-dir=${EXT_PETSC} \
+	--with-triangle-dir=${EXT_TRIANGLE} \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_MAIN}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	autotools  	standard
+	cmake      	standard
+	petsc      	standard
+	triangle   	standard
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=1
+PYTHON_TEST=0
+JAVASCRIPT_TEST=0
+EXAMPLES_TEST=0
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+# 		compilation
+#
+NUMCPUS_INSTALL=8
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=2
+
+# Nightly run options
+#
+# See documentation in test/NightlyRun/runme.* for more information
+#
+# NOTE:
+# - Tests 216, 274, 362, 430, 435, 441:442, 456, 470:476, 517 are excluded because of large errors
+# - Tests 423, 433, 448, 462:464, 508, 544, 546, 550, 808 are excluded because of failure "Arrays have incompatible sizes for this operation."
+#
+MATLAB_NROPTIONS="'exclude',[IdFromString('Dakota'),216,274,362,423,430,433,435,441:442,448,456,462:464,470:476,508,517,544,546,550,808]"
+PYTHON_NROPTIONS=""

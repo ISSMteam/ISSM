@@ -5,7 +5,7 @@ set -eu
 #
 VER="5.9.1"
 
-PREFIX="${ISSM_DIR}/externalpackages/mumps/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/mumps/install}" # Set to location where external package should be installed
 
 # Cleanup
 rm -rf ${PREFIX} src

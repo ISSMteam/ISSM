@@ -6,7 +6,7 @@ set -e
 #
 VER="6.6.0"
 
-PREFIX="${ISSM_DIR}/externalpackages/gmt/install"
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gmt/install}"
 
 # Find certain libraries so we do not have to hardcode them
 #

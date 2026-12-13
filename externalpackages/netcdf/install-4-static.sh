@@ -24,7 +24,7 @@ set -e
 #
 VER="4.9.2"
 
-PREFIX="${ISSM_DIR}/externalpackages/netcdf/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/netcdf/install}" # Set to location where external package should be installed
 
 # Environment
 #

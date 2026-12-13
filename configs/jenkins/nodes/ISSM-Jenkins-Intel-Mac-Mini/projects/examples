@@ -1,0 +1,87 @@
+# NOTE:
+# - Same configuration as mac-intel-full
+#
+# TODO:
+# - Change PROJ installation script to latest version once Jenkins macOS build 
+#	node has been upgraded.
+#
+
+
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+ISSM_CONFIG='\
+	--prefix=${ISSM_DIR} \
+	--disable-static \
+	--enable-development \
+	--enable-debugging \
+	--with-numthreads=4 \
+	--with-matlab-dir="${MATLAB_PATH}" \
+	--with-fortran-lib="-L/usr/local/gfortran/lib -lgfortran" \
+	--with-mpi-include=${EXT_PETSC}/include \
+	--with-mpi-libflags="-L${EXT_PETSC}/lib -lmpi -lmpicxx -lmpifort" \
+	--with-blas-lapack-dir=${EXT_PETSC} \
+	--with-metis-dir=${EXT_PETSC} \
+	--with-parmetis-dir=${EXT_PETSC} \
+	--with-scalapack-dir=${EXT_PETSC} \
+	--with-mumps-dir=${EXT_PETSC} \
+	--with-hdf5-dir=${EXT_HDF5} \
+	--with-petsc-dir=${EXT_PETSC} \
+	--with-boost-dir=${EXT_BOOST} \
+	--with-dakota-dir=${EXT_DAKOTA} \
+	--with-chaco-dir=${EXT_CHACO} \
+	--with-proj-dir=${EXT_PROJ} \
+	--with-triangle-dir=${EXT_TRIANGLE} \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_MAIN}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	autotools  	standard
+	cmake      	standard
+	petsc      	standard
+	boost      	standard
+	dakota     	standard
+	chaco      	standard
+	curl       	standard
+	hdf5       	standard
+	netcdf     	standard
+	proj       	standard
+	gdal       	standard
+	gshhg      	standard
+	gmt        	standard
+	gmsh       	standard
+	triangle   	standard
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=0
+PYTHON_TEST=0
+JAVASCRIPT_TEST=0
+EXAMPLES_TEST=1
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+# 		compilation
+#
+NUMCPUS_INSTALL=4
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=2
+
+# Nightly run options
+MATLAB_NROPTIONS=""
+PYTHON_NROPTIONS=""

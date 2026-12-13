@@ -6,7 +6,7 @@ set -eu
 #
 VER="6.3.2"
 
-PREFIX="${ISSM_DIR}/externalpackages/proj/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/proj/install}" # Set to location where external package should be installed
 
 ## Environment
 #

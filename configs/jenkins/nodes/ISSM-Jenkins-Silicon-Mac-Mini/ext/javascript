@@ -1,0 +1,22 @@
+# ISSM-Jenkins-Silicon-Mac-Mini: JavaScript (Emscripten) external packages
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the main ext build of
+# this node (autotools, cmake).
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS="${EXTDIR_MAIN}"
+
+EXT_PACKAGES="
+	emscripten	javascript	install.sh
+	gsl	javascript	install-javascript.sh
+	triangle	javascript	install-javascript.sh
+"

@@ -53,6 +53,50 @@ Add `-Wunused-variable -Wunused-but-set-variable` to hunt dead locals. Two cavea
 - This does **not** check code inside optional-dependency guards (`_HAVE_AD_`, `_HAVE_ADOLC_`,
   `_HAVE_CODIPACK_`, `_HAVE_DAKOTA_`, `PETSC_VERSION_*`), since they compile out by default.
 
+## Jenkins
+
+The ISSM dev team runs a Jenkins installation at https://ross.ics.uci.edu/jenkins with four build
+nodes: an Intel Mac, an Apple Silicon Mac, a Debian Linux 12 VM, and a Windows 11 VM (MSYS2/MinGW).
+All configs live under `configs/` (`jenkins/`, plus `dev/`, `aws/`, `github/`, `caladan/`,
+`ub-ccr/`, `pleiades/` for non-Jenkins systems); only `configs/jenkins/` is Jenkins-related.
+
+External packages are built **separately** from ISSM so that upgrading one does not rebuild it in
+every job:
+
+```
+configs/jenkins/project_driver.sh            # ISSM project build/test driver: project_driver.sh <project config>
+configs/jenkins/ext_driver.sh                # ext-package build driver:   ext_driver.sh <ext list>
+configs/jenkins/bin/run_examples_tests.sh    # examples test suite (run by project_driver.sh)
+configs/jenkins/bin/matlab_license_check.sh  # fails if the node's MATLAB license expires soon: matlab_license_check.sh <node>
+configs/jenkins/lib/ext.sh                   # helpers sourced by both drivers
+configs/jenkins/nodes/<NODE>/node.sh         # this node's ext workspaces and MATLAB_PATH (MATLAB version differs per node)
+configs/jenkins/nodes/<NODE>/ext/<build>     # ext lists: "<slug> <variant> <install script>", in install order
+configs/jenkins/nodes/<NODE>/projects/<job>  # ISSM project configs (ISSM_CONFIG, tests)
+configs/jenkins/nodes/<NODE>/dist/<api>      # distributable package settings (matlab, python-3)
+configs/jenkins/bin/dist_driver.sh           # build, package, sign/transfer a distribution: dist_driver.sh <node> <api> [opt]
+packagers/<platform>/                        # packaging, signing, and transfer tools called by dist_driver.sh
+```
+
+- **Layout.** Ext builds are Jenkins workspaces (e.g. `Debian-Linux-Ext-Pkgs-Main`) holding
+  `externalpackages/<slug>/<variant>/install`. `<variant>` is `standard`, `python` (built with
+  Python bindings; today only GDAL), `dist` / `dist-python` (distributable, i.e. statically linked;
+  install scripts keep their `*-static.sh` names; built in the `...-Ext-Pkgs-Main-Dist` workspace) or `javascript`. ADOL-C, CoDiPack and JavaScript have their own
+  workspaces layered on top of Main (the Debian ADOL-C list builds `adolc standard-no-ampi`, Adjoinable MPI, then `adolc standard-with-ampi`).
+- **ISSM jobs** set `ISSM_EXT_ROOTS` (workspaces to search, in order) and `ISSM_EXT_REQUIRED`
+  (`<slug> <variant>` pairs). `project_driver.sh` resolves them with `ext_root` (in
+  `etc/environment.sh`), exports `EXT_<SLUG>` for use in `ISSM_CONFIG`, and fails if one is missing.
+  It reconfigures ISSM when a resolved package was rebuilt. Jobs never name versions or install scripts.
+- **Upgrading a package:** add the new `externalpackages/<slug>/install-*.sh` and change that
+  package's line (its third column) in the node's `ext/` lists. `ext_driver.sh` rebuilds when the listed
+  script differs from the `.installer-<N>` stamp. Order in a list matters. A package with several
+  scripts (Windows PETSc: install, then reconfigure against MUMPS) is listed once per script, in
+  order; each step reuses the same `src` and `install` dirs. Install scripts take `PREFIX` from
+  the environment and default to `$ISSM_DIR/externalpackages/<slug>/install` when run by hand.
+- Jenkins job settings (config paths, upstream triggers) are configured in the Jenkins UI, not in
+  this repo. `configs/jenkins/parsing_rules` is a rules file for the Jenkins Log Parser plugin
+  (console-log highlighting; unrelated to the JUnit reports shell2junit produces). Nothing in the
+  repo references it; if a job's "Console output parsing" setting does not point at it, it is dead.
+
 ## Running Tests
 
 Tests live in `test/NightlyRun/`. Each test is a numbered script (`test101.m` / `test101.py`).

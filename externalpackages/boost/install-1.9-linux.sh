@@ -6,7 +6,7 @@
 #
 VER="1.92.0"
 
-PREFIX="${ISSM_EXT_DIR}/boost/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/boost/install}" # Set to location where external package should be installed
 # Download source
 $ISSM_DIR/scripts/DownloadExternalPackage.sh "https://archives.boost.io/release/${VER}/source/boost_${VER//./_}.tar.gz" "boost_${VER//./_}.tar.gz"
 

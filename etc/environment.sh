@@ -174,6 +174,59 @@ if [ -z "${ISSM_EXT_DIR+x}" ]; then
 	export ISSM_EXT_DIR="${ISSM_DIR}/externalpackages"
 fi
 
+# Resolution of external packages.
+#
+# On Jenkins, external packages are built in dedicated workspaces laid out as
+#
+#	<ext workspace>/externalpackages/<package slug>/<variant>/install
+#
+# where <variant> is one of 'standard', 'python', 'dist' (distributable, i.e.
+# statically linked), 'dist-python', or 'javascript'. ISSM builds do not know
+# which version of a package they are using; they only know which variant of
+# each package they need and which workspaces to search.
+#
+#	ISSM_EXT_ROOTS				space-separated list of directories each
+#								containing <slug>/<variant>/install; first
+#								match wins
+#	EXT_VARIANT_<SLUG>			exact variant to use for a package (e.g.,
+#								EXT_VARIANT_GDAL=python); no fallback
+#	EXT_VARIANT_DEFAULT			variant to prefer for packages with no
+#								EXT_VARIANT_<SLUG> (falls back to 'standard');
+#								used when building external packages
+#
+# If nothing is found, the legacy location (<root>/<slug>/install) is returned,
+# so non-Jenkins setups that install into $ISSM_DIR/externalpackages keep
+# working. Prints the resolved path (which may not exist).
+#
+ext_root(){ # {{{
+	local slug="${1}"
+	local roots="${ISSM_EXT_ROOTS:-${ISSM_EXT_DIR}}"
+	local var="EXT_VARIANT_$(echo "${slug}" | tr 'a-z-' 'A-Z_')"
+	local variants=""
+	local root variant
+
+	eval "variants=\"\${${var}:-}\""
+	if [ -z "${variants}" ]; then
+		variants="${EXT_VARIANT_DEFAULT:-standard} standard"
+	fi
+
+	for root in ${roots}; do
+		for variant in ${variants}; do
+			if [ -d "${root}/${slug}/${variant}/install" ]; then
+				echo "${root}/${slug}/${variant}/install"
+				return 0
+			fi
+		done
+	done
+	for root in ${roots}; do
+		if [ -d "${root}/${slug}/install" ]; then
+			echo "${root}/${slug}/install"
+			return 0
+		fi
+	done
+	echo "${ISSM_EXT_DIR}/${slug}/install"
+} #}}}
+
 #######################
 # OS-specific handling
 #######################
@@ -213,7 +266,7 @@ fi
 #############################
 # Compilers / runtime / SDKs
 #############################
-EMSCRIPTEN_ROOT_TEMP="${ISSM_EXT_DIR}/emscripten/install"
+EMSCRIPTEN_ROOT_TEMP="$(ext_root emscripten)"
 if [ -d ${EMSCRIPTEN_ROOT_TEMP} ]; then
 	export EMSCRIPTEN_ROOT="${EMSCRIPTEN_ROOT_TEMP}" # Used in JavaScript build in installation of GSL, Triangle
 fi
@@ -221,12 +274,12 @@ fi
 #############################
 # Build systems
 #############################
-AUTOTOOLS_ROOT_TEMP="${ISSM_EXT_DIR}/autotools/install"
+AUTOTOOLS_ROOT_TEMP="$(ext_root autotools)"
 if [ -d "${AUTOTOOLS_ROOT_TEMP}" ]; then
 	path_prepend "${AUTOTOOLS_ROOT_TEMP}/bin"
 fi
 
-CMAKE_ROOT_TEMP="${ISSM_EXT_DIR}/cmake/install"
+CMAKE_ROOT_TEMP="$(ext_root cmake)"
 if [ -d "${CMAKE_ROOT_TEMP}" ]; then
 	path_prepend "${CMAKE_ROOT_TEMP}/bin"
 fi
@@ -238,7 +291,7 @@ fi
 # NOTE: The following checks *must* come before PETSc as we prefer packages 
 #		installed via PETSc
 #
-HDF5_ROOT_TEMP="${ISSM_EXT_DIR}/hdf5/install"
+HDF5_ROOT_TEMP="$(ext_root hdf5)"
 if [ -d "${HDF5_ROOT_TEMP}" ]; then
 	export HDF5_ROOT="${HDF5_ROOT_TEMP}" # Used in installation of NetCDF, GDAL
 	cpath_append "${HDF5_ROOT_TEMP}/include"
@@ -247,7 +300,7 @@ if [ -d "${HDF5_ROOT_TEMP}" ]; then
 	ld_library_path_prepend "${HDF5_ROOT_TEMP}/lib"
 fi
 
-MUMPS_ROOT_TEMP="${ISSM_EXT_DIR}/mumps/install"
+MUMPS_ROOT_TEMP="$(ext_root mumps)"
 if [ -d "${MUMPS_ROOT_TEMP}" ]; then
 	export MUMPS_ROOT="${MUMPS_ROOT_TEMP}" # Used in installation of PETSc
 	library_path_append "${MUMPS_ROOT_TEMP}/lib"
@@ -257,13 +310,13 @@ if [ -d "${MUMPS_ROOT_TEMP}" ]; then
 	fi
 fi
 
-ZLIB_ROOT_TEMP="${ISSM_EXT_DIR}/zlib/install"
+ZLIB_ROOT_TEMP="$(ext_root zlib)"
 if [ -d "${ZLIB_ROOT_TEMP}" ]; then
 	export ZLIB_ROOT="${ZLIB_ROOT_TEMP}" # Used in installation of NetCDF, GDAL, GMT
 	ld_library_path_append "${ZLIB_ROOT_TEMP}/lib"
 fi
 
-PETSC_ROOT_TEMP="${ISSM_EXT_DIR}/petsc/install"
+PETSC_ROOT_TEMP="$(ext_root petsc)"
 if [ -d "${PETSC_ROOT_TEMP}" ]; then
 	export PETSC_ROOT="${PETSC_ROOT_TEMP}" # Used in installation of Gmsh
 	cpath_prepend "${PETSC_ROOT_TEMP}/include"
@@ -319,7 +372,7 @@ if [ -d "${PETSC_ROOT_TEMP}" ]; then
 	fi
 fi
 
-MPLAPACK_ROOT_TEMP="${ISSM_EXT_DIR}/mplapack/install"
+MPLAPACK_ROOT_TEMP="$(ext_root mplapack)"
 if [ -d "${MPLAPACK_ROOT_TEMP}" ]; then
 	cplus_include_path_prepend "${MPLAPACK_ROOT_TEMP}/include"
 	cplus_include_path_prepend "${MPLAPACK_ROOT_TEMP}/include/mplapack"
@@ -327,13 +380,13 @@ if [ -d "${MPLAPACK_ROOT_TEMP}" ]; then
 	ld_library_path_prepend "${MPLAPACK_ROOT_TEMP}/lib"
 fi
 
-ADJOINTPETSC_TEMP="${ISSM_EXT_DIR}/adjointpetsc/install"
+ADJOINTPETSC_TEMP="$(ext_root adjointpetsc)"
 if [ -d "${ADJOINTPETSC_TEMP}" ]; then
 	export ADJOINTPETSC="${ADJOINTPETSC_TEMP}"
 	ld_library_path_append "${ADJOINTPETSC_TEMP}/lib"
 fi
 
-BOOST_ROOT_TEMP="${ISSM_EXT_DIR}/boost/install"
+BOOST_ROOT_TEMP="$(ext_root boost)"
 if [ -d "${BOOST_ROOT_TEMP}" ]; then
 	export BOOST_ROOT=${BOOST_ROOT_TEMP} # Used in installation of Dakota
 	export BOOST_DIR=${BOOST_ROOT_TEMP}
@@ -344,24 +397,24 @@ if [ -d "${BOOST_ROOT_TEMP}" ]; then
 	dyld_library_path_prepend "${BOOST_ROOT_TEMP}/lib"
 fi
 
-DAKOTA_ROOT_TEMP="${ISSM_EXT_DIR}/dakota/install"
+DAKOTA_ROOT_TEMP="$(ext_root dakota)"
 if [ -d "${DAKOTA_ROOT_TEMP}" ]; then
 	path_append "${DAKOTA_ROOT_TEMP}/bin"
 	ld_library_path_prepend "${DAKOTA_ROOT_TEMP}/lib"
 	dyld_library_path_prepend "${DAKOTA_ROOT_TEMP}/lib"
 fi
 
-CPPCHECK_ROOT_TEMP="${ISSM_EXT_DIR}/cppcheck/install"
+CPPCHECK_ROOT_TEMP="$(ext_root cppcheck)"
 path_append "${CPPCHECK_ROOT_TEMP}/bin"
 
-GSL_ROOT_TEMP="${ISSM_EXT_DIR}/gsl/install"
+GSL_ROOT_TEMP="$(ext_root gsl)"
 if [ -d "${GSL_ROOT_TEMP}" ]; then
 	export GSL_HOME="${GSL_ROOT_TEMP}" # Used in installation of Dakota
 	cpath_prepend "${GSL_ROOT_TEMP}/include"
 	ld_library_path_append "${GSL_ROOT_TEMP}/lib"
 fi
 
-NETCDF_ROOT_TEMP="${ISSM_EXT_DIR}/netcdf/install"
+NETCDF_ROOT_TEMP="$(ext_root netcdf)"
 if [ -d "${NETCDF_ROOT_TEMP}" ]; then
 	export NETCDF_ROOT="${NETCDF_ROOT_TEMP}" # Used in installation of GDAL, GMT
 	path_prepend "${NETCDF_ROOT_TEMP}/bin"
@@ -371,7 +424,7 @@ if [ -d "${NETCDF_ROOT_TEMP}" ]; then
 	dyld_library_path_prepend "${NETCDF_ROOT_TEMP}/lib"
 fi
 
-CURL_ROOT_TEMP="${ISSM_EXT_DIR}/curl/install"
+CURL_ROOT_TEMP="$(ext_root curl)"
 if [ -d "${CURL_ROOT_TEMP}" ]; then
 	export CURL_ROOT="${CURL_ROOT_TEMP}" # Used in installation of NetCDF, GDAL, GMT
 	cpath_prepend "${CURL_ROOT_TEMP}/include"
@@ -379,7 +432,7 @@ if [ -d "${CURL_ROOT_TEMP}" ]; then
 	dyld_library_path_prepend "${CURL_ROOT_TEMP}/lib"
 fi
 
-SQLITE_ROOT_TEMP="${ISSM_EXT_DIR}/sqlite/install"
+SQLITE_ROOT_TEMP="$(ext_root sqlite)"
 if [ -d "${SQLITE_ROOT_TEMP}" ]; then
 	export SQLITE_ROOT="${SQLITE_ROOT_TEMP}" # Used in installation of GDAL
 	path_prepend "${SQLITE_ROOT_TEMP}/bin"
@@ -388,7 +441,7 @@ if [ -d "${SQLITE_ROOT_TEMP}" ]; then
 	ld_library_path_prepend "${SQLITE_ROOT_TEMP}/lib"
 fi
 
-PROJ_ROOT_TEMP="${ISSM_EXT_DIR}/proj/install"
+PROJ_ROOT_TEMP="$(ext_root proj)"
 if [ -d "${PROJ_ROOT_TEMP}" ]; then
 	export PROJ_ROOT="${PROJ_ROOT_TEMP}" # Used in installation of GDAL
 	export PROJ_DATA="${PROJ_ROOT_TEMP}/share/proj" # In order to find proj.db (After PROJ 9.1)
@@ -398,7 +451,7 @@ if [ -d "${PROJ_ROOT_TEMP}" ]; then
 	dyld_library_path_prepend "${PROJ_ROOT_TEMP}/lib"
 fi
 
-GDAL_ROOT_TEMP="${ISSM_EXT_DIR}/gdal/install"
+GDAL_ROOT_TEMP="$(ext_root gdal)"
 if [ -d "${GDAL_ROOT_TEMP}" ]; then
 	export GDAL_ROOT="${GDAL_ROOT_TEMP}" # Used in installation of GMT
 	path_prepend "${GDAL_ROOT_TEMP}/bin"
@@ -407,26 +460,26 @@ if [ -d "${GDAL_ROOT_TEMP}" ]; then
 	dyld_library_path_prepend "${GDAL_ROOT_TEMP}/lib"
 fi
 
-GSHHG_ROOT_TEMP="${ISSM_EXT_DIR}/gshhg/install"
+GSHHG_ROOT_TEMP="$(ext_root gshhg)"
 if [ -d "${GSHHG_ROOT_TEMP}" ]; then
 	export GSHHG_ROOT="${GSHHG_ROOT_TEMP}" # Used in installation of GMT
 fi
 
-GMT_ROOT_TEMP="${ISSM_EXT_DIR}/gmt/install"
+GMT_ROOT_TEMP="$(ext_root gmt)"
 if [ -d "${GMT_ROOT_TEMP}" ]; then
 	path_prepend "${GMT_ROOT_TEMP}/bin"
 	ld_library_path_append "${GMT_ROOT_TEMP}/lib"
 	dyld_library_path_append "${GMT_ROOT_TEMP}/lib"
 fi
 
-GMSH_ROOT_TEMP="${ISSM_EXT_DIR}/gmsh/install"
+GMSH_ROOT_TEMP="$(ext_root gmsh)"
 if [ -d "${GMSH_ROOT_TEMP}" ]; then
 	path_prepend "${GMSH_ROOT_TEMP}/bin"
 	ld_library_path_append "${GMSH_ROOT_TEMP}/lib"
 	dyld_library_path_append "${GMSH_ROOT_TEMP}/lib"
 fi
 
-TRIANGLE_ROOT_TEMP="${ISSM_EXT_DIR}/triangle/install"
+TRIANGLE_ROOT_TEMP="$(ext_root triangle)"
 if [ -d "${TRIANGLE_ROOT_TEMP}" ]; then
 	ld_library_path_append "${TRIANGLE_ROOT_TEMP}/lib"
 	dyld_library_path_append "${TRIANGLE_ROOT_TEMP}/lib"
@@ -436,23 +489,23 @@ if [ -d "${TRIANGLE_ROOT_TEMP}" ]; then
 	fi
 fi
 
-ESMF_ROOT_TEMP="${ISSM_EXT_DIR}/esmf/install"
+ESMF_ROOT_TEMP="$(ext_root esmf)"
 if [ -d "${ESMF_ROOT_TEMP}" ]; then
 	path_prepend "${ESMF_ROOT_TEMP}/bin"
 	ld_library_path_append "${ESMF_ROOT_TEMP}/lib/libO/Linux.gfortran.64.mpich.default"
 fi
 
-NEOPZ_ROOT_TEMP="${ISSM_EXT_DIR}/neopz/install"
+NEOPZ_ROOT_TEMP="$(ext_root neopz)"
 if [ -d "${NEOPZ_ROOT_TEMP}" ]; then
 	export REFPATTERNDIR="${NEOPZ_ROOT_TEMP}/include/refpatterns"
 fi
 
-VALGRIND_ROOT_TEMP="${ISSM_DIR}/externalpackages/valgrind/install"
+VALGRIND_ROOT_TEMP="$(ext_root valgrind)"
 if [ -d "${VALGRIND_ROOT_TEMP}" ]; then
 	path_prepend "${VALGRIND_ROOT_TEMP}/bin"
 fi
 
-SHELL2JUNIT_ROOT_TEMP="${ISSM_EXT_DIR}/shell2junit/install"
+SHELL2JUNIT_ROOT_TEMP="$(ext_root shell2junit)"
 if [ -d "${SHELL2JUNIT_ROOT_TEMP}" ]; then
 	path_append "${SHELL2JUNIT_ROOT_TEMP}"
 fi

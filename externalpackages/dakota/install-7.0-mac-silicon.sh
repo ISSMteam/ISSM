@@ -6,7 +6,7 @@ set -eu
 #
 VER="7.0.0"
 
-PREFIX="${ISSM_EXT_DIR}/dakota/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/dakota/install}" # Set to location where external package should be installed
 
 # Find libgfortran so that we do not have to hardcode it.
 #

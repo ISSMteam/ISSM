@@ -6,7 +6,7 @@ set -eu
 #
 VER="2.3.7"
 
-PREFIX="${ISSM_DIR}/externalpackages/gshhg/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gshhg/install}" # Set to location where external package should be installed
 
 # Cleanup
 rm -rf ${PREFIX}
