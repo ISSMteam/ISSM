@@ -17,6 +17,7 @@ bin/
 lib/
 !/configs/jenkins/bin/
 !/configs/jenkins/lib/
+!/configs/dev/javascript/**/*.js
 
 # OS-generated files #
 #=====================
