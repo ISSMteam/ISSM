@@ -8,6 +8,16 @@ VER="7.0.0"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/dakota/install}" # Set to location where external package should be installed
 
+# PETSc (BLAS, LAPACK, MPI) is built by a different ext package project and may
+# not be in this workspace; etc/environment.sh sets PETSC_ROOT to wherever it
+# resolved it (and MPI_HOME if PETSc provides MPI)
+PETSC_DIR_INSTALL="${PETSC_ROOT:-${ISSM_DIR}/externalpackages/petsc/install}"
+if [ -z "${MPI_HOME:-}" ]; then
+    echo "ERROR: MPI_HOME is not set; PETSc (with MPICH) was not found at '${PETSC_DIR_INSTALL}'." >&2
+    echo "       Build the Basic external packages first (ISSM_EXT_ROOTS='${ISSM_EXT_ROOTS:-}')." >&2
+    exit 1
+fi
+
 # Find libgfortran so that we do not have to hardcode it.
 #
 # TODO:
