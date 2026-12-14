@@ -10,10 +10,10 @@
 # distributable, i.e., statically linked. Sourced by ext_driver.sh and
 # project_driver.sh.
 
-EXTDIR_BASIC="${ISSM_DIR}/../Silicon-Mac-Ext-Basic/externalpackages"
-EXTDIR_FULL="${ISSM_DIR}/../Silicon-Mac-Ext-Full/externalpackages"
-EXTDIR_DIST="${ISSM_DIR}/../Silicon-Mac-Ext-Dist/externalpackages"
-EXTDIR_JAVASCRIPT="${ISSM_DIR}/../Silicon-Mac-Ext-JavaScript/externalpackages"
+EXTDIR_BASIC="${ISSM_DIR}/../macOS-Silicon-Ext-Basic/externalpackages"
+EXTDIR_FULL="${ISSM_DIR}/../macOS-Silicon-Ext-Full/externalpackages"
+EXTDIR_DIST="${ISSM_DIR}/../macOS-Silicon-Ext-Dist/externalpackages"
+EXTDIR_JAVASCRIPT="${ISSM_DIR}/../macOS-Silicon-Ext-JavaScript/externalpackages"
 
 # MATLAB installation on this node (MATLAB.app on macOS; directory containing
 # bin/matlab otherwise). The version differs between nodes, so it is set here
