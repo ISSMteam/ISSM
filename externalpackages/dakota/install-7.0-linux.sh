@@ -9,6 +9,16 @@ VER="7.0.0"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/dakota/install}" # Set to location where external package should be installed
 
+# PETSc (BLAS, LAPACK, MPI) is built by a different ext package project and may
+# not be in this workspace; etc/environment.sh sets PETSC_ROOT to wherever it
+# resolved it (and MPI_HOME if PETSc provides MPI)
+PETSC_DIR_INSTALL="${PETSC_ROOT:-${ISSM_DIR}/externalpackages/petsc/install}"
+if [ -z "${MPI_HOME:-}" ]; then
+    echo "ERROR: MPI_HOME is not set; PETSc (with MPICH) was not found at '${PETSC_DIR_INSTALL}'." >&2
+    echo "       Build the Basic external packages first (ISSM_EXT_ROOTS='${ISSM_EXT_ROOTS:-}')." >&2
+    exit 1
+fi
+
 # Find libgfortran so that we do not have to hardcode it.
 #
 # TODO:
@@ -20,11 +30,11 @@ LIBGFORTRAN_ROOT=${LIBGFORTRAN%/*}
 
 ## Environment
 #
-export BLAS_LIBS="${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" # CMake list (semicolon-separated), NOT a space-separated string; read by configs/7.0/cmake/BuildDakotaCustom.cmake via $ENV{BLAS_LIBS}
+export BLAS_LIBS="${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" # CMake list (semicolon-separated), NOT a space-separated string; read by configs/7.0/cmake/BuildDakotaCustom.cmake via $ENV{BLAS_LIBS}
 export DAK_BUILD=${ISSM_DIR}/externalpackages/dakota/build # DO NOT CHANGE THIS
 export DAK_INSTALL=${PREFIX} # DO NOT CHANGE THIS
 export DAK_SRC=${ISSM_DIR}/externalpackages/dakota/src # DO NOT CHANGE THIS
-export LAPACK_LIBS="${ISSM_DIR}/externalpackages/petsc/install/lib/libflapack.a;${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" # CMake list (see BLAS_LIBS)
+export LAPACK_LIBS="${PETSC_DIR_INSTALL}/lib/libflapack.a;${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" # CMake list (see BLAS_LIBS)
 
 # Cleanup
 rm -rf ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
@@ -66,12 +76,12 @@ cmake \
     -DDAKOTA_INSTALL_DYNAMIC_DEPS=OFF \
     -DTPL_ENABLE_BLAS=ON \
     -DTPL_ENABLE_LAPACK=ON \
-    -DBLAS_LIBRARY_DIRS=${ISSM_DIR}/externalpackages/petsc/install/lib \
-    -DTPL_BLAS_LIBRARIES="${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" \
-    -DBLAS_LIBRARIES="${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" \
-    -DLAPACK_LIBRARY_DIRS=${ISSM_DIR}/externalpackages/petsc/install/lib \
-    -DTPL_LAPACK_LIBRARIES="${ISSM_DIR}/externalpackages/petsc/install/lib/libflapack.a;${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" \
-    -DLAPACK_LIBRARIES="${ISSM_DIR}/externalpackages/petsc/install/lib/libflapack.a;${ISSM_DIR}/externalpackages/petsc/install/lib/libfblas.a;-lgfortran" \
+    -DBLAS_LIBRARY_DIRS=${PETSC_DIR_INSTALL}/lib \
+    -DTPL_BLAS_LIBRARIES="${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" \
+    -DBLAS_LIBRARIES="${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" \
+    -DLAPACK_LIBRARY_DIRS=${PETSC_DIR_INSTALL}/lib \
+    -DTPL_LAPACK_LIBRARIES="${PETSC_DIR_INSTALL}/lib/libflapack.a;${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" \
+    -DLAPACK_LIBRARIES="${PETSC_DIR_INSTALL}/lib/libflapack.a;${PETSC_DIR_INSTALL}/lib/libfblas.a;-lgfortran" \
     -C${DAK_SRC}/cmake/BuildDakotaCustom.cmake \
     -C${DAK_SRC}/cmake/DakotaDev.cmake \
     ${DAK_SRC}
