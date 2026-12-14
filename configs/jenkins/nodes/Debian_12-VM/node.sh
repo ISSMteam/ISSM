@@ -28,4 +28,4 @@ MATLAB_PATH="${MATLAB_PATH:-/usr/local/MATLAB/R2023b}"
 # ISSM build unless a project config sets its own NUMCPUS_INSTALL). This only
 # affects parallelism *within* a package; ext_driver.sh always installs the
 # packages in an ext list one at a time, in order.
-NUMCPUS_INSTALL=8
+NUMCPUS_INSTALL=4

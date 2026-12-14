@@ -10,6 +10,7 @@ PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/adolc/install}" # Set to location
 
 # Cleanup
 rm -rf ${PREFIX} src
+mkdir -p ${PREFIX} src
 
 # Keeping the following commented line for potential future use.
 #git clone https://gitlab.com/adol-c/adol-c.git src
