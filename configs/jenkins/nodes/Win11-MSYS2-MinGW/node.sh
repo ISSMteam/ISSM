@@ -10,8 +10,9 @@
 # distributable, i.e., statically linked. Sourced by ext_driver.sh and
 # project_driver.sh.
 
-EXTDIR_BASIC="${ISSM_DIR}/../Windows-11-Ext-Basic/externalpackages"
-EXTDIR_DIST="${ISSM_DIR}/../Windows-11-Ext-Dist/externalpackages"
+JENKINS_WORKSPACE="/c/Users/jenkins/workspace"
+EXTDIR_BASIC="${JENKINS_WORKSPACE}/Windows-11-Ext-Basic/externalpackages"
+EXTDIR_DIST="${JENKINS_WORKSPACE}/Windows-11-Ext-Dist/externalpackages"
 
 # MATLAB installation on this node (MATLAB.app on macOS; directory containing
 # bin/matlab otherwise). The version differs between nodes, so it is set here

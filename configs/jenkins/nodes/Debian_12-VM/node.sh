@@ -10,12 +10,13 @@
 # distributable, i.e., statically linked. Sourced by ext_driver.sh and
 # project_driver.sh.
 
-EXTDIR_BASIC="${ISSM_DIR}/../Debian-Linux-Ext-Basic/externalpackages"
-EXTDIR_FULL="${ISSM_DIR}/../Debian-Linux-Ext-Full/externalpackages"
-EXTDIR_DIST="${ISSM_DIR}/../Debian-Linux-Ext-Dist/externalpackages"
-EXTDIR_ADOLC="${ISSM_DIR}/../Debian-Linux-Ext-ADOL-C/externalpackages"
-EXTDIR_CODIPACK="${ISSM_DIR}/../Debian-Linux-Ext-CoDiPack/externalpackages"
-EXTDIR_JAVASCRIPT="${ISSM_DIR}/../Debian-Linux-Ext-JavaScript/externalpackages"
+JENKINS_WORKSPACE="/home/jenkins/workspace"
+EXTDIR_BASIC="${JENKINS_WORKSPACE}/Debian-Linux-Ext-Basic/externalpackages"
+EXTDIR_FULL="${JENKINS_WORKSPACE}/Debian-Linux-Ext-Full/externalpackages"
+EXTDIR_DIST="${JENKINS_WORKSPACE}/Debian-Linux-Ext-Dist/externalpackages"
+EXTDIR_ADOLC="${JENKINS_WORKSPACE}/Debian-Linux-Ext-ADOL-C/externalpackages"
+EXTDIR_CODIPACK="${JENKINS_WORKSPACE}/Debian-Linux-Ext-CoDiPack/externalpackages"
+EXTDIR_JAVASCRIPT="${JENKINS_WORKSPACE}/Debian-Linux-Ext-JavaScript/externalpackages"
 
 # MATLAB installation on this node (MATLAB.app on macOS; directory containing
 # bin/matlab otherwise). The version differs between nodes, so it is set here

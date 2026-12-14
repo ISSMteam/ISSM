@@ -10,10 +10,11 @@
 # distributable, i.e., statically linked. Sourced by ext_driver.sh and
 # project_driver.sh.
 
-EXTDIR_BASIC="${ISSM_DIR}/../macOS-Silicon-Ext-Basic/externalpackages"
-EXTDIR_FULL="${ISSM_DIR}/../macOS-Silicon-Ext-Full/externalpackages"
-EXTDIR_DIST="${ISSM_DIR}/../macOS-Silicon-Ext-Dist/externalpackages"
-EXTDIR_JAVASCRIPT="${ISSM_DIR}/../macOS-Silicon-Ext-JavaScript/externalpackages"
+JENKINS_WORKSPACE="/Users/jenkins/workspace"
+EXTDIR_BASIC="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Basic/externalpackages"
+EXTDIR_FULL="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Full/externalpackages"
+EXTDIR_DIST="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Dist/externalpackages"
+EXTDIR_JAVASCRIPT="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-JavaScript/externalpackages"
 
 # MATLAB installation on this node (MATLAB.app on macOS; directory containing
 # bin/matlab otherwise). The version differs between nodes, so it is set here
