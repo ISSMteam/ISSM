@@ -2,7 +2,7 @@
 #
 # One package per line, in installation order (order matters): tab-separated
 #
-#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
 #
 # Variants: standard | python | dist | dist-python | javascript (| others for
 # special cases). Packages install to
@@ -16,17 +16,17 @@
 EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
-	gsl	standard	install.sh
-	boost	standard	install-1.9-linux.sh
-	dakota	standard	install-7.0-linux.sh
-	chaco	standard	install-linux.sh
-	curl	standard	install-7-linux.sh
-	hdf5	standard	install-1.sh
-	netcdf	standard	install-4.sh
-	proj	standard	install-6.sh
-	gdal	standard	install-3-linux.sh
-	gdal	python	install-3-linux-python.sh
-	gshhg	standard	install.sh
-	gmt	standard	install-6-linux.sh
-	gmsh	standard	install-4-linux.sh
+    gsl     standard    install.sh
+    boost   standard    install-1.9-linux.sh
+    dakota  standard    install-7.0-linux.sh
+    chaco   standard    install-linux.sh
+    curl    standard    install-7-linux.sh
+    hdf5    standard    install-1.sh
+    netcdf  standard    install-4.sh
+    proj    standard    install-6.sh
+    gdal    standard    install-3-linux.sh
+    gdal    python      install-3-linux-python.sh
+    gshhg   standard    install.sh
+    gmt     standard    install-6-linux.sh
+    gmsh    standard    install-4-linux.sh
 "

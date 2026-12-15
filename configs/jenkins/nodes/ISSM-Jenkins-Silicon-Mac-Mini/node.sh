@@ -1,14 +1,16 @@
 # Node definitions for ISSM-Jenkins-Silicon-Mac-Mini.
 #
-# Jenkins ext-package workspaces are siblings of the ISSM project workspaces
-# (i.e., they all live directly in the Jenkins user's workspace directory, one
-# level up from ${ISSM_DIR}) and are found by fixed convention:
+# Jenkins external package projects are siblings of the ISSM build projects and 
+# are found by fixed convention:
 #
-#	${ISSM_DIR}/../<workspace>/externalpackages/<slug>/<variant>/install
+#	${JENKINS_WORKSPACE}/<PROJECT>/externalpackages/<SLUG>/<VARIANT>/install
 #
-# so the Jenkins ext projects must be named exactly as below. 'Dist' =
-# distributable, i.e., statically linked. Sourced by ext_driver.sh and
-# project_driver.sh.
+# so the Jenkins ext projects must be named exactly as below.
+#
+# 'Dist' = distributable, i.e., statically linked.
+#
+# This files is sourced by ext_driver.sh and project_driver.sh.
+#
 
 JENKINS_WORKSPACE="/Users/jenkins/workspace"
 EXTDIR_BASIC="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Basic/externalpackages"

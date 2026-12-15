@@ -2,7 +2,7 @@
 #
 # One package per line, in installation order (order matters): tab-separated
 #
-#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
 #
 # Variants: standard | python | dist | dist-python | javascript (| others for
 # special cases). Packages install to
@@ -16,7 +16,7 @@
 EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
-	emscripten	javascript	install.sh
-	gsl	javascript	install-javascript.sh
-	triangle	javascript	install-javascript.sh
+    emscripten  javascript  install.sh
+    gsl         javascript  install-javascript.sh
+    triangle    javascript  install-javascript.sh
 "

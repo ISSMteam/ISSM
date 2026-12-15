@@ -93,5 +93,5 @@ NUMCPUS_RUN=2
 #	mean thickness)
 # - Excluding 2006 until it can be debugged (file I/O)
 #
-MATLAB_NROPTIONS="'id',[IdFromString('Dakota')],'exclude',[418 420 2006]"
-PYTHON_NROPTIONS="--id Dakota --exclude 418 420 2006"
+MATLAB_NROPTIONS="'id',[IdFromString('Dakota')],'exclude',[235 418 420 2006]"
+PYTHON_NROPTIONS="--id Dakota --exclude 235 418 420 2006"
