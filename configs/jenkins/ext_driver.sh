@@ -61,18 +61,23 @@ mkdir -p "${JUNIT_DIR}"
 echo "<testsuite tests=\"${NUMPACKAGES}\">" > "${EXTERNAL_TEST_FILE}"
 
 # Verify that every install script in the list exists before building anything
-MISSING=0
+PREFLIGHT_ERRORS=""
 while IFS=$'\t ' read -r SLUG VARIANT SCRIPT; do
 	if [ -z "${SCRIPT}" ]; then
-		echo "ERROR: no install script given for ${SLUG}/${VARIANT} in ${EXT_LIST}" >&2
-		MISSING=1
+		PREFLIGHT_ERRORS="${PREFLIGHT_ERRORS}ERROR: no install script given for ${SLUG}/${VARIANT} in ${EXT_LIST}
+"
 	elif [ ! -f "${ISSM_DIR}/externalpackages/${SLUG}/${SCRIPT}" ]; then
-		echo "ERROR: ${SLUG}/${SCRIPT} (from ${EXT_LIST}) does not exist" >&2
-		MISSING=1
+		PREFLIGHT_ERRORS="${PREFLIGHT_ERRORS}ERROR: ${SLUG}/${SCRIPT} (from ${EXT_LIST}) does not exist
+"
 	fi
 done <<< "${ENTRIES}"
-if [ ${MISSING} -ne 0 ]; then
-	echo '<testcase classname="externalpackages" name="preflight"><failure message="missing install script"/></testcase>' >> "${EXTERNAL_TEST_FILE}"
+if [ -n "${PREFLIGHT_ERRORS}" ]; then
+	printf '%s' "${PREFLIGHT_ERRORS}" >&2
+	echo '<testcase classname="externalpackages" name="preflight">' >> "${EXTERNAL_TEST_FILE}"
+	echo '<failure message="missing install script">' >> "${EXTERNAL_TEST_FILE}"
+	printf '%s' "${PREFLIGHT_ERRORS}" >> "${EXTERNAL_TEST_FILE}"
+	echo '</failure>' >> "${EXTERNAL_TEST_FILE}"
+	echo '</testcase>' >> "${EXTERNAL_TEST_FILE}"
 	echo '</testsuite>' >> "${EXTERNAL_TEST_FILE}"
 	exit 1
 fi
