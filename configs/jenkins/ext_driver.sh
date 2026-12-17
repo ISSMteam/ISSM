@@ -60,9 +60,27 @@ EXTERNAL_TEST_FILE="${JUNIT_DIR}/external.xml"
 mkdir -p "${JUNIT_DIR}"
 echo "<testsuite tests=\"${NUMPACKAGES}\">" > "${EXTERNAL_TEST_FILE}"
 
+# Verify that every install script in the list exists before building anything
+MISSING=0
+while IFS=$'\t ' read -r SLUG VARIANT SCRIPT; do
+	if [ -z "${SCRIPT}" ]; then
+		echo "ERROR: no install script given for ${SLUG}/${VARIANT} in ${EXT_LIST}" >&2
+		MISSING=1
+	elif [ ! -f "${ISSM_DIR}/externalpackages/${SLUG}/${SCRIPT}" ]; then
+		echo "ERROR: ${SLUG}/${SCRIPT} (from ${EXT_LIST}) does not exist" >&2
+		MISSING=1
+	fi
+done <<< "${ENTRIES}"
+if [ ${MISSING} -ne 0 ]; then
+	echo '<testcase classname="externalpackages" name="preflight"><failure message="missing install script"/></testcase>' >> "${EXTERNAL_TEST_FILE}"
+	echo '</testsuite>' >> "${EXTERNAL_TEST_FILE}"
+	exit 1
+fi
+
 # How many times each package/variant has appeared so far; the Nth occurrence
 # runs (e.g., Windows PETSc is installed, then reconfigured against MUMPS)
 REBUILT=0 # Set once anything has been (re)built in this run
+PROCESSED=0 # Number of list entries handled so far
 SEEN="" # Newline-separated list of "<slug>/<variant>" processed so far (bash 3.2 has no associative arrays)
 
 while IFS=$'\t ' read -r SLUG VARIANT SCRIPT; do
@@ -72,6 +90,8 @@ while IFS=$'\t ' read -r SLUG VARIANT SCRIPT; do
 ${KEY}"
 	NAME="${KEY}"
 	[ ${N} -gt 1 ] && NAME="${KEY} (step ${N})"
+	PROCESSED=$((PROCESSED + 1))
+	echo "Starting package ${PROCESSED} of ${NUMPACKAGES}: ${NAME}"
 
 	if [ -z "${SCRIPT}" ]; then
 		echo "ERROR: no install script given for ${KEY} in ${EXT_LIST}" >&2
@@ -130,7 +150,10 @@ ${KEY}"
 	export_ext_deps
 
 	cd "${ISSM_DIR}/externalpackages/${SLUG}"
-	PREFIX="${VARIANT_DIR}/install" ./${SCRIPT} ${NUMCPUS_INSTALL} &> compil.log
+	# NOTE: The install script must not inherit the loop's stdin (the here-string
+	# below); otherwise it can consume the remaining entries and the loop would end
+	# early, silently skipping the rest of the list
+	PREFIX="${VARIANT_DIR}/install" ./${SCRIPT} ${NUMCPUS_INSTALL} < /dev/null &> compil.log
 	STATUS=$?
 
 	# NOTE: Boost's install script has always been tolerated to return non-zero
@@ -153,5 +176,12 @@ ${KEY}"
 	REBUILT=1
 	cd "${ISSM_DIR}"
 done <<< "${ENTRIES}"
+
+if [ ${PROCESSED} -ne ${NUMPACKAGES} ]; then
+	echo "ERROR: processed ${PROCESSED} of ${NUMPACKAGES} packages in ${EXT_LIST}; the list was not fully read" >&2
+	echo '<testcase classname="externalpackages" name="list"><failure message="list not fully processed"/></testcase>' >> "${EXTERNAL_TEST_FILE}"
+	echo '</testsuite>' >> "${EXTERNAL_TEST_FILE}"
+	exit 1
+fi
 
 echo '</testsuite>' >> "${EXTERNAL_TEST_FILE}"
