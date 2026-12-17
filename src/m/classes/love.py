@@ -221,15 +221,23 @@ class love(object):
 
     def build_frequencies_from_time(self):  # {{{
         if not self.istemporal:
-            raise RuntimeError('cannot build frequencies for temporal love numbers if love.istemporal==0')
+            raise RuntimeError(
+                'cannot build frequencies for temporal love numbers if love.istemporal==0'
+            )
+
         print('Temporal love numbers: Overriding md.love.nfreq and md.love.frequencies')
-        self.nfreq = len(self.time) * 2 * self.n_temporal_iterations
-        self.frequencies = np.zeros((self.nfreq,))
-        for i in range(len(self.time)):
-            for j in range(2 * self.n_temporal_iterations):
-                if self.time[i] == 0:
-                    self.frequencies[(i - 1) * 2 * self.n_temporal_iterations + j] = 0 # Convention to avoid marshalling infinite numbers
-                else:
-                    self.frequencies[(i - 1) * 2 * self.n_temporal_iterations + j] = j * np.log(2) / self.time[i] / 2 / np.pi
+
+        time = np.asarray(self.time, dtype=float).ravel()
+
+        block_size = 2 * self.n_temporal_iterations
+        self.nfreq = time.size * block_size
+
+        # Convention: frequency is 0 where time is 0 (avoids marshalling infinite numbers)
+        j = np.arange(1, block_size + 1)
+        safe_time = np.where(time == 0, 1.0, time)
+        freq = j[None, :] * np.log(2.0) / safe_time[:, None] / (2.0 * np.pi)
+        freq[time == 0, :] = 0.0
+        self.frequencies = freq.ravel()
+
         return self
     # }}}

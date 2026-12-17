@@ -6,8 +6,11 @@ set -eu
 #
 VER="2.7.2"
 
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/adolc/install}" # Set to location where external package should be installed
+
 # Cleanup
-rm -rf install src
+rm -rf ${PREFIX} src
+mkdir -p ${PREFIX} src
 
 # Keeping the following commented line for potential future use.
 #git clone https://gitlab.com/adol-c/adol-c.git src
@@ -25,8 +28,8 @@ rm -rf ADOL-C-releases-${VER}
 # Configure and compile
 cd src
 ./configure \
-	--prefix=$ISSM_DIR/externalpackages/adolc/install \
-	--libdir=$ISSM_DIR/externalpackages/adolc/install/lib 
+	--prefix=${PREFIX} \
+	--libdir=${PREFIX}/lib 
 
 if [ $# -eq 0 ]; then
 	make V=1

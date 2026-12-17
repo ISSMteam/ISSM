@@ -1,0 +1,64 @@
+#-------------#
+# Environment #
+#-------------#
+export CXXFLAGS="-g -O2 -fPIC -std=c++11"
+
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+ISSM_CONFIG='\
+	--prefix=${ISSM_DIR} \
+	--disable-shared \
+	--with-javascript \
+	--without-fortran \
+	--without-Sealevelchange \
+	--without-Love \
+	--without-kriging \
+	--with-gsl-dir="${EXT_GSL}" \
+	--with-triangle-dir="${EXT_TRIANGLE}" \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_JAVASCRIPT} ${EXTDIR_BASIC}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	autotools  	standard
+	cmake      	standard
+	emscripten 	javascript
+	gsl        	javascript
+	triangle   	javascript
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=0
+PYTHON_TEST=0
+JAVASCRIPT_TEST=1
+EXAMPLES_TEST=0
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+#		compilation.
+#
+NUMCPUS_INSTALL=8
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=2
+
+# Nightly run options
+#
+# See documentation in test/NightlyRun/runme.* for more information.
+#
+MATLAB_NROPTIONS=""
+PYTHON_NROPTIONS=""

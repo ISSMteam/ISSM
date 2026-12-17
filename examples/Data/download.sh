@@ -4,7 +4,7 @@
 if command -v wget > /dev/null 2>&1; then
 	download() { wget "$1"; }
 elif command -v curl > /dev/null 2>&1; then
-	download() { echo "Downloading $1..." && curl -O -L "$1"; }
+	download() { echo "Downloading $1..." && env -u LD_LIBRARY_PATH -u DYLD_LIBRARY_PATH curl -O -L "$1"; }
 else
 	echo "Error: neither wget nor curl is available" >&2
 	exit 1

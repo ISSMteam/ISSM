@@ -1,0 +1,30 @@
+# Node definitions for Win11-MSYS2-MinGW.
+#
+# Jenkins external package projects are siblings of the ISSM build projects and 
+# are found by fixed convention:
+#
+#	${JENKINS_WORKSPACE}/<PROJECT>/externalpackages/<SLUG>/<VARIANT>/install
+#
+# so the Jenkins ext projects must be named exactly as below.
+#
+# 'Dist' = distributable, i.e., statically linked.
+#
+# This files is sourced by ext_driver.sh and project_driver.sh.
+#
+
+JENKINS_WORKSPACE="/c/Users/jenkins/workspace"
+EXTDIR_BASIC="${JENKINS_WORKSPACE}/Windows-11-Ext-Basic/externalpackages"
+EXTDIR_DIST="${JENKINS_WORKSPACE}/Windows-11-Ext-Dist/externalpackages"
+
+# MATLAB installation on this node (MATLAB.app on macOS; directory containing
+# bin/matlab otherwise). The version differs between nodes, so it is set here
+# rather than in the project configs. Used by project_driver.sh, the project
+# configs (--with-matlab-dir), and bin/matlab_license_check.sh. Can be
+# overridden by setting MATLAB_PATH in the environment.
+MATLAB_PATH="${MATLAB_PATH:-$(cygpath -u $(cygpath -ms "/c/Program Files/MATLAB/R2026b"))}"
+
+# Number of CPUs passed to external package install scripts (and used for the
+# ISSM build unless a project config sets its own NUMCPUS_INSTALL). This only
+# affects parallelism *within* a package; ext_driver.sh always installs the
+# packages in an ext list one at a time, in order.
+NUMCPUS_INSTALL=4

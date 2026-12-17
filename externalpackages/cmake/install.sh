@@ -6,7 +6,7 @@ set -eu
 #
 VER="3.31.12"
 
-PREFIX="${ISSM_DIR}/externalpackages/cmake/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/cmake/install}" # Set to location where external package should be installed
 
 # Download source
 $ISSM_DIR/scripts/DownloadExternalPackage.sh "https://cmake.org/files/v${VER%.*}/cmake-${VER}.tar.gz" "cmake-${VER}.tar.gz"

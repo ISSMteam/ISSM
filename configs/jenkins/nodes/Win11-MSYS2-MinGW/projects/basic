@@ -1,0 +1,70 @@
+#--------------------#
+# ISSM Configuration #
+#--------------------#
+
+
+ISSM_CONFIG='\
+    --prefix=${ISSM_DIR} \
+    --enable-development \
+    --enable-debugging \
+    --with-numthreads=4 \
+    --with-matlab-dir="${MATLAB_PATH}" \
+    --with-mpi-include="/ucrt64/include" \
+    --with-mpi-libdir="-Wl,-L/ucrt64/lib" \
+    --with-mpi-libflags="-Wl,-lmsmpi -Wl,-lmsmpifec" \
+    --with-fortran-lib="-Wl,-L/ucrt64/lib -Wl,-lgfortran" \
+    --with-math-lib="-Wl,-L/ucrt64/lib -Wl,-lquadmath -Wl,-lm" \
+    --with-metis-dir="${EXT_PETSC}" \
+    --with-parmetis-dir="${EXT_PETSC}" \
+    --with-blas-lapack-dir="${EXT_PETSC}" \
+    --with-scalapack-dir="${EXT_PETSC}" \
+    --with-mumps-dir="${EXT_MUMPS}" \
+    --with-petsc-dir="${EXT_PETSC}" \
+    --with-triangle-dir="${EXT_TRIANGLE}" \
+'
+
+#-------------------#
+# External Packages #
+#-------------------#
+
+# Packages (slug, variant) this build needs, and where to look for them
+# (defined in ../node.sh; searched in order). Variants are one of
+# standard|python|dist|dist-python|javascript.
+ISSM_EXT_ROOTS="${EXTDIR_BASIC}" # Searched in order; defined in ../node.sh
+ISSM_EXT_REQUIRED="
+	petsc      	standard
+	mumps      	standard
+	triangle   	standard
+	shell2junit	standard
+"
+
+#---------#
+# Testing #
+#---------#
+
+# Test suites
+MATLAB_TEST=1
+PYTHON_TEST=0
+JAVASCRIPT_TEST=0
+EXAMPLES_TEST=0
+
+# Number of CPUs used in ISSM compilation
+#
+# NOTE: One is usually safer as some packages are very sensitive to parallel
+#       compilation
+#
+NUMCPUS_INSTALL=4
+
+# Number of CPUs used in the nightly runs
+NUMCPUS_RUN=2
+
+# Nightly run options
+#
+# See documentation in test/NightlyRun/runme.* for more information
+#
+# NOTE:
+# - Tests 125, 126, and 129 are skipped because restart is not yet implemented for Windows (under MSYS2)
+# - test701:703 is skipped because it uses full Stokes equations
+#
+MATLAB_NROPTIONS="'exclude',[IdFromString('Dakota'),125,126,129,435,701,702,703]"
+PYTHON_NROPTIONS=""

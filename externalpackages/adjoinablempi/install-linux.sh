@@ -2,8 +2,13 @@
 set -eu
 
 
+## Constants
+#
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/adjoinablempi/install}" # Set to location where external package should be installed
+PETSC_ROOT="${EXT_PETSC:-${ISSM_DIR}/externalpackages/petsc/install}" # MPI is taken from PETSc
+
 # Cleanup
-rm -rf install src
+rm -rf ${PREFIX} src
 
 # Download source
 $ISSM_DIR/scripts/DownloadExternalPackage.sh 'https://github.com/ISSMteam/ISSM-ExternalPackages/raw/refs/heads/main/adjoinablempi.tar.gz' 'adjoinablempi.tar.gz'
@@ -14,9 +19,9 @@ tar -zxvf adjoinablempi.tar.gz
 # Configure
 cd src
 ./configure \
-	--prefix="${ISSM_DIR}/externalpackages/adjoinablempi/install" \
-	--libdir="${ISSM_DIR}/externalpackages/adjoinablempi/install/lib" \
-	--with-mpi-root="${ISSM_DIR}/externalpackages/petsc/install" \
+	--prefix="${PREFIX}" \
+	--libdir="${PREFIX}/lib" \
+	--with-mpi-root="${PETSC_ROOT}" \
 	--enable-requestOnTrace
 
 # Compile and install

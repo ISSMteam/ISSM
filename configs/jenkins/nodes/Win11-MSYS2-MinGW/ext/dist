@@ -1,0 +1,29 @@
+# Win11-MSYS2-MinGW: distributable (static) external packages
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the Basic ext builds
+# of this node (build tools).
+# NOTE: PETSc appears twice on purpose. It is first installed without MUMPS,
+# MUMPS is installed on its own, and then PETSc is reconfigured and reinstalled
+# against that MUMPS, in the same petsc/src and petsc/<variant>/install
+# directories. Each script is only run when it has not already been run (or
+# when it changed).
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS="${EXTDIR_BASIC}"
+
+EXT_PACKAGES="
+	msmpi	dist	install-static.sh
+	petsc	dist	install-3.26-win-msys2-mingw-msmpi-static.sh
+	mumps	dist	install-win-msys2-mingw-msmpi-static.sh
+	petsc	dist	reconfigure-win-msys2-mingw-ext-mumps-static.sh
+	triangle	dist	install-win-msys2-mingw-static.sh
+"

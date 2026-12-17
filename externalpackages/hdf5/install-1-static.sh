@@ -6,7 +6,7 @@ set -e
 #
 VER="1.14.3"
 
-PREFIX="${ISSM_DIR}/externalpackages/hdf5/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/hdf5/install}" # Set to location where external package should be installed
 
 ## Environment
 #

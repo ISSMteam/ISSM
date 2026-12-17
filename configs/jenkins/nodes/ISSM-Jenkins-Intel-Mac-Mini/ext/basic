@@ -1,0 +1,21 @@
+# ISSM-Jenkins-Intel-Mac-Mini: basic external packages
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS=""
+
+EXT_PACKAGES="
+	autotools	standard	install-mac.sh
+	cmake	standard	install.sh
+	petsc	standard	install-3.26-mac.sh
+	triangle	standard	install-mac.sh
+	shell2junit	standard	install.sh
+"

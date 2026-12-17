@@ -35,7 +35,7 @@ dataset_urls=()
 while IFS= read -r url; do
 	dataset_urls+=("${url}")
 done < <(
-	curl -Lks "$DATASETS_URL" |
+	env -u LD_LIBRARY_PATH -u DYLD_LIBRARY_PATH curl -Lks "$DATASETS_URL" |
 	perl -0777 -ne '
 		if (m{
 			<div\b[^>]*\bdata-marker=["'"'"']datasets-list-start["'"'"'][^>]*>\s*</div>
@@ -86,7 +86,7 @@ else
 		for url in "${urls_to_download[@]}"; do
 			file_name=$(basename "${url%%\?*}")
 
-			curl -Lk --fail --silent --show-error --output "${DIRECTORY_PREFIX}/${file_name}.part" "${url}" &&
+			env -u LD_LIBRARY_PATH -u DYLD_LIBRARY_PATH curl -Lk --fail --silent --show-error --output "${DIRECTORY_PREFIX}/${file_name}.part" "${url}" &&
 			mv "${DIRECTORY_PREFIX}/${file_name}.part" "${DIRECTORY_PREFIX}/${file_name}" ||
 			{
 				echo "Error: failed to download ${url}" >&2

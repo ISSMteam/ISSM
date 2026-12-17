@@ -6,7 +6,7 @@ set -eu
 #
 VER="1.0.0"
 
-PREFIX="${ISSM_DIR}/externalpackages/shell2junit/install" # Set to location where external package should be installed
+PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/shell2junit/install}" # Set to location where external package should be installed
 
 # Cleanup
 rm -rf ${PREFIX}

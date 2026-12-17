@@ -90,7 +90,7 @@ def runme(id=None, exclude=None, benchmark='nightly', procedure='check', output=
     - At '#disp test result', make sure precision of output matches that of
     MATLAB.
     - Check for failures that do not raise exceptions (for example, 'Standard
-    exception'; see also jenkins/jenkins.sh). These should be counted as
+    exception'; see also configs/jenkins/project_driver.sh). These should be counted as
     failures.
     - Add support for 'stoponerror'
     """
@@ -301,14 +301,10 @@ def runme(id=None, exclude=None, benchmark='nightly', procedure='check', output=
                         # Get tolerance
                         tolerance = Tmod.field_tolerances[k]
                         # Compute differences for the results computed from the nc file
-                        error_diff = np.amax(np.abs(ref - field), axis=0) / (np.amax(np.abs(ref), axis=0) + float_info.epsilon)
-                        if not np.isscalar(error_diff):
-                            error_diff = error_diff[0]
+                        error_diff = np.amax(np.abs(ref - field)) / (np.amax(np.abs(ref)) + float_info.epsilon)
 
                         # Compute the differences for the results of the nc file
-                        load_diff = np.amax(np.abs(np.squeeze(ref) - loaded_field), axis=0) / (np.amax(np.abs(np.squeeze(ref)), axis=0) + float_info.epsilon)
-                        if not np.isscalar(load_diff):
-                            load_diff = load_diff[0]
+                        load_diff = np.amax(np.abs(np.squeeze(ref) - loaded_field)) / (np.amax(np.abs(np.squeeze(ref))) + float_info.epsilon)
 
                         # Display test result
                         if (np.any(error_diff > tolerance) or np.isnan(error_diff)) and (np.any(load_diff > tolerance) or np.isnan(load_diff)):
@@ -372,9 +368,10 @@ def runme(id=None, exclude=None, benchmark='nightly', procedure='check', output=
                             if np.shape(field) != np.shape(archive):
                                 raise RuntimeError("Field '{}' from test {} is malformed; shape is {}, should be {} or {}".format(fieldname, archive_name[7:], np.shape(field.T), np.shape(archive), np.shape(archive.T)))
 
-                        error_diff = np.amax(np.abs(archive - field), axis=0) / (np.amax(np.abs(archive), axis=0) + float_info.epsilon)
-                        if not np.isscalar(error_diff):
-                            error_diff = error_diff[0]
+                        # Use the maximum over ALL entries (as runme.m does); a per-column max
+                        # followed by taking element 0 only checked the first entry of row-vector
+                        # fields such as the Dakota moments
+                        error_diff = np.amax(np.abs(archive - field)) / (np.amax(np.abs(archive)) + float_info.epsilon)
 
                         # Display test result
                         if (np.any(error_diff > tolerance) or np.isnan(error_diff)):

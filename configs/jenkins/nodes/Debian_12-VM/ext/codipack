@@ -1,0 +1,21 @@
+# Debian_12-VM: MeDiPack and CoDiPack
+#
+# One package per line, in installation order (order matters): tab-separated
+#
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
+#
+# Variants: standard | python | dist | dist-python | javascript (| others for
+# special cases). Packages install to
+# <this workspace>/externalpackages/<slug>/<variant>/install. To upgrade a
+# package, change its install script here. Build with configs/jenkins/ext_driver.sh.
+#
+# Jenkins: this build depends on (and must run after) the Basic ext build of
+# this node, which provides PETSc, GSL, Triangle, autotools, etc.
+
+# Other ext workspaces searched (in order) when building the packages below
+EXT_LAYERS="${EXTDIR_BASIC}"
+
+EXT_PACKAGES="
+    medipack    standard    install.sh
+    codipack    standard    install.sh
+"

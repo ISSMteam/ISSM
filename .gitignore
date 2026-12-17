@@ -15,6 +15,9 @@
 __pycache__
 bin/
 lib/
+!/configs/jenkins/bin/
+!/configs/jenkins/lib/
+!/configs/dev/javascript/**/*.js
 
 # OS-generated files #
 #=====================
@@ -68,6 +71,9 @@ src/wrappers/python/Makefile
 externalpackages/*/build
 externalpackages/*/compil.log
 externalpackages/*/install
+externalpackages/*/standard
+externalpackages/*/python
+externalpackages/*/javascript
 externalpackages/*/src
 externalpackages/*/*.zip
 externalpackages/*/*.gz
@@ -79,7 +85,9 @@ externalpackages/vim/addons/vim/.netrwhist
 # Jenkins #
 #==========
 .PREV_COMMIT
+.EXT_STATE
 nightlylog
+test/JUnit
 
 # Nightly runs #
 #===============

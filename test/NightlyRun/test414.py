@@ -44,7 +44,7 @@ md.qmu.variables.drag_coefficient = normal_uncertain.normal_uncertain(
 
 #responses
 md.qmu.responses.MaxVel = response_function.response_function('descriptor','MaxVel')
-md.qmu.responses.IceVolume = response_function.response_function('descriptor','IceVolume')
+#md.qmu.responses.IceVolume = response_function.response_function('descriptor','IceVolume')  #commented for matlab consistency
 md.qmu.responses.MassFlux1 = response_function.response_function('descriptor','indexed_MassFlux_1')
 md.qmu.responses.MassFlux2 = response_function.response_function('descriptor','indexed_MassFlux_2')
 md.qmu.responses.MassFlux3 = response_function.response_function('descriptor','indexed_MassFlux_3')

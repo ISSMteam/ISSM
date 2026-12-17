@@ -1,0 +1,24 @@
+--- src/packages/dakota_parser/dakota_parser/tools/generate_validation_metadata.py	2026-11-12 08:32:58
++++ configs/7.0/mac/intel/packages/dakota_parser/dakota_parser/tools/generate_validation_metadata.py	2026-12-08 15:57:31
+@@ -1684,7 +1684,9 @@
+     }
+ 
+     const auto& union_selector_map = get_union_block_selector_map();
+-    for (const auto& [block_name, block_def] : get_block_definitions()) {
++    for (const auto& block_entry : get_block_definitions()) {
++        const auto& block_name = block_entry.first;
++        const auto& block_def = block_entry.second;
+         if (!doc.contains(block_name) || doc[block_name].is_null()) continue;
+         auto& block_json = doc[block_name];
+ 
+@@ -1757,7 +1759,9 @@
+         }
+     }
+ 
+-    for (const auto& [block_name, block_def] : block_defs) {
++    for (const auto& block_entry : block_defs) {
++        const auto& block_name = block_entry.first;
++        const auto& block_def = block_entry.second;
+         if (!doc.contains(block_name)) {
+             if (block_def.is_required) {
+                 errors.push_back("Missing required block: " + block_name);
