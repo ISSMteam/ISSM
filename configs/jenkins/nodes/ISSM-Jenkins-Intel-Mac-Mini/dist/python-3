@@ -1,4 +1,4 @@
-# Settings for the ISSM distributable package with the Python 3 API on this node.
+# Settings for the ISSM distribution with the Python 3 API on this node.
 # Used by configs/jenkins/bin/dist_driver.sh.
 
 PLATFORM="mac" # mac | linux | win (selects packagers/<PLATFORM>/)

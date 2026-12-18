@@ -2,7 +2,7 @@
 #
 # One package per line, in installation order (order matters): tab-separated
 #
-#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
 #
 # Variants: standard | python | dist | dist-python | javascript (| others for
 # special cases). Packages install to
@@ -13,9 +13,9 @@
 EXT_LAYERS=""
 
 EXT_PACKAGES="
-	autotools	standard	install-mac.sh
-	cmake	standard	install.sh
-	petsc	standard	install-3.26-mac.sh
-	triangle	standard	install-mac.sh
-	shell2junit	standard	install.sh
+    autotools   standard    install-mac.sh
+    cmake       standard    install.sh
+    petsc       standard    install-3.26-mac.sh
+    triangle    standard    install-mac.sh
+    shell2junit standard    install.sh
 "

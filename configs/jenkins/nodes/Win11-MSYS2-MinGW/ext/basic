@@ -2,7 +2,7 @@
 #
 # One package per line, in installation order (order matters): tab-separated
 #
-#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
 #
 # Variants: standard | python | dist | dist-python | javascript (| others for
 # special cases). Packages install to
@@ -19,9 +19,9 @@
 EXT_LAYERS=""
 
 EXT_PACKAGES="
-	petsc	standard	install-3.26-win-msys2-mingw-msmpi.sh
-	mumps	standard	install-win-msys2-mingw-msmpi.sh
-	petsc	standard	reconfigure-win-msys2-mingw-ext-mumps.sh
-	triangle	standard	install-win-msys2-mingw.sh
-	shell2junit	standard	install.sh
+    petsc       standard    install-3.26-win-msys2-mingw-msmpi.sh
+    mumps       standard    install-win-msys2-mingw-msmpi.sh
+    petsc       standard    reconfigure-win-msys2-mingw-ext-mumps.sh
+    triangle    standard    install-win-msys2-mingw.sh
+    shell2junit standard    install.sh
 "

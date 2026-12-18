@@ -2,7 +2,7 @@
 #
 # One package per line, in installation order (order matters): tab-separated
 #
-#	<package slug>	<variant>	<install script in externalpackages/<slug>/>
+#   <package slug>  <variant>   <install script in externalpackages/<slug>/>
 #
 # Variants: standard | python | dist | dist-python | javascript (| others for
 # special cases). Packages install to
@@ -21,9 +21,9 @@
 EXT_LAYERS="${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
-	msmpi	dist	install-static.sh
-	petsc	dist	install-3.26-win-msys2-mingw-msmpi-static.sh
-	mumps	dist	install-win-msys2-mingw-msmpi-static.sh
-	petsc	dist	reconfigure-win-msys2-mingw-ext-mumps-static.sh
-	triangle	dist	install-win-msys2-mingw-static.sh
+    msmpi       dist    install-static.sh
+    petsc       dist    install-3.26-win-msys2-mingw-msmpi-static.sh
+    mumps       dist    install-win-msys2-mingw-msmpi-static.sh
+    petsc       dist    reconfigure-win-msys2-mingw-ext-mumps-static.sh
+    triangle    dist    install-win-msys2-mingw-static.sh
 "
