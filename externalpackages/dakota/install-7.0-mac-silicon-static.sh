@@ -56,9 +56,6 @@ rm -rf dakota-${VER}-public-src-cli
 cp configs/${VER%.*}/cmake/BuildDakotaCustom.cmake ${DAK_SRC}/cmake
 cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
 
-# Patch source
-patch ${DAK_SRC}/src/dakota_data_io.hpp configs/${VER}/src/dakota_data_io.hpp.patch
-
 # Configure
 #
 cd ${DAK_BUILD}

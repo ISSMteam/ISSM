@@ -38,7 +38,6 @@ export DAK_INSTALL=${PREFIX} # DO NOT CHANGE THIS
 export DAK_SRC=${ISSM_DIR}/externalpackages/dakota/src # DO NOT CHANGE THIS
 export LAPACK_LIBS="${PETSC_DIR_INSTALL}/lib/libflapack.a;${LIBGFORTRAN_ROOT}/libgfortran.a;${LIBGFORTRAN_ROOT}/libquadmath.a;${LIBGCC}" # CMake list (see BLAS_LIBS)
 
-
 # Cleanup
 rm -rf ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
 mkdir -p ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
@@ -53,12 +52,19 @@ tar -zxvf dakota-${VER}-public-src-cli.tar.gz
 mv dakota-${VER}-public-src-cli/* ${DAK_SRC}
 rm -rf dakota-${VER}-public-src-cli
 
+# On case-insensitive file systems (default for macOS), the top-level VERSION
+# file in the source root is also visible as "version". Because the source
+# root is on the include path, libc++ (C++20) <version> resolves to it and the
+# build fails with "unknown type name DakotaVersion". Rename it; Dakota
+# then generates its own version/build info (revision recorded as Unknown).
+mv ${DAK_SRC}/VERSION ${DAK_SRC}/VERSION.dakota
+
 # Copy customized source and configuration files to 'src' directory
 cp configs/${VER%.*}/cmake/BuildDakotaCustom.cmake ${DAK_SRC}/cmake
 cp configs/${VER%.*}/cmake/DakotaDev.cmake ${DAK_SRC}/cmake
 
 # Patch source
-patch ${DAK_SRC}/src/dakota_data_io.hpp configs/${VER}/src/dakota_data_io.hpp.patch
+patch ${DAK_SRC}/packages/dakota_parser/dakota_parser/tools/generate_validation_metadata.py configs/${VER%.*}/mac/intel/packages/dakota_parser/dakota_parser/tools/generate_validation_metadata.py.patch # AppleClang < 16 cannot capture structured bindings in lambdas; patched generator uses std::pair members instead
 
 # Configure
 #
