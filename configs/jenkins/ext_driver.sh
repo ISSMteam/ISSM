@@ -151,6 +151,7 @@ ${KEY}"
 
 	# Resolve other packages of the same variant first (e.g., MUMPS_ROOT)
 	export EXT_VARIANT_DEFAULT="${VARIANT}"
+	case "${VARIANT}" in *-python) export EXT_VARIANT_DEFAULT="${VARIANT} ${VARIANT%-python}";; esac # Let 'dist-python' fall back to 'dist'
 	source "${ISSM_DIR}/etc/environment.sh"
 	export_ext_deps
 
