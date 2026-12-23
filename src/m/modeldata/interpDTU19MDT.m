@@ -7,8 +7,8 @@ function mdt = interpDTU19MDT(X,Y, hemisphere);
 switch oshostname(),
 	case {'ronne'}
 		rootname='/ronne_2/home/ModelData/Global/DTU19MDT/dtu19mdt.mat';
-	case {'totten'}
-		rootname='/totten_1/ModelData/Global/DTU19MDT/dtu19mdt.mat';
+	case {'totten','helheim'}
+		rootname='/home/share/ModelData/Global/DTU19MDT/dtu19mdt.mat';
 	otherwise
 		error('machine not supported yet');
 end

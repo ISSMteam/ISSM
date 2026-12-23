@@ -9,8 +9,8 @@ if nargin < 3
 	switch (oshostname()),
 		case {'ronne'}
 			nc = '/home/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc';
-		case {'totten'}
-			nc = '/totten_1/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc';
+		case {'totten','helheim'}
+			nc = '/home/share/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc';
 		case {'amundsen.thayer.dartmouth.edu'}
 			nc = '/local/ModelData/AntarcticVelocity/v_mix.v13Mar2019.nc';
 		otherwise

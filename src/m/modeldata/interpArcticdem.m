@@ -7,8 +7,8 @@ function sout = interpArcticdem(X,Y),
 switch oshostname(),
 	case {'ronne'}
 		path='/home/ModelData/Greenland/ArcticDemMosaic/arcticdem_mosaic_100m_v3.0.tif';
-	case {'totten'}
-		path='/totten_1/ModelData/Greenland/ArcticDemMosaic/arcticdem_mosaic_100m_v3.0.tif';
+	case {'totten','helheim'}
+		path='/home/share/ModelData/Greenland/ArcticDemMosaic/arcticdem_mosaic_100m_v3.0.tif';
 	otherwise
 		error('machine not supported yet');
 end

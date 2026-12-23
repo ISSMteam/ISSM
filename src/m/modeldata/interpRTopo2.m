@@ -10,8 +10,8 @@ function [output] = interpRTopo2(X,Y,varargin),
 switch oshostname(),
 	case {'ronne'}
 		rootname='/home/ModelData/Global/RTopo-2/RTopo-2.0.1_30sec_bedrock_topography.nc';
-	case {'totten'}
-		rootname='/totten_1/ModelData/Global/RTopo-2/RTopo-2.0.1_30sec_bedrock_topography.nc';
+	case {'totten','helheim'}
+		rootname='/home/share/ModelData/Global/RTopo-2/RTopo-2.0.1_30sec_bedrock_topography.nc';
 	otherwise
 		error('machine not supported yet');
 end

@@ -11,9 +11,9 @@ switch oshostname(),
 	case {'ronne'}
 		bamber2001bedpath ='/home/ModelData/Greenland/Bamber2001/bedrock.mat';
 		bamber2001thxpath ='/home/ModelData/Greenland/Bamber2001/thickness.mat';
-	case {'totten'}
-		bamber2001bedpath ='/totten_1/ModelData/Greenland/Bamber2001/bedrock.mat';
-		bamber2001thxpath ='/totten_1/ModelData/Greenland/Bamber2001/thickness.mat';
+	case {'totten','helheim'}
+		bamber2001bedpath ='/home/share/ModelData/Greenland/Bamber2001/bedrock.mat';
+		bamber2001thxpath ='/home/share/ModelData/Greenland/Bamber2001/thickness.mat';
 	otherwise
 		error('machine not supported yet');
 end

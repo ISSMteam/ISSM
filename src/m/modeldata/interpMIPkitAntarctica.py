@@ -49,7 +49,7 @@ def interpMIPkitAntarctica(X, Y, string, ncfile=None, default_value=0): # {{{
     if ncfile is None:
         filename = 'AntarcticaObsISMIP7-v1.2.nc'
         paths = [
-            '/totten_1/ModelData/ISMIP7/MIPkit/' + filename,
+            '/home/share/ModelData/ISMIP7/MIPkit/' + filename,
             './Data/' + filename,
             './' + filename,
         ]

@@ -7,8 +7,8 @@ function [output] = interpRACMO1km(X,Y),
 switch oshostname(),
 	case {'ronne'}
 		rootname='/home/ModelData/Greenland/RACMO2_1km/SMB_MEAN1960-1989_150m.nc';
-	case {'totten'}
-		rootname='/totten_1/ModelData/Greenland/RACMO2_1km/SMB_MEAN1960-1989_150m.nc';
+	case {'totten','helheim'}
+		rootname='/home/share/ModelData/Greenland/RACMO2_1km/SMB_MEAN1960-1989_150m.nc';
 	otherwise
 		error('machine not supported yet');
 end

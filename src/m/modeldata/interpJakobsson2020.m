@@ -9,8 +9,8 @@ warning('This function is deprecated, use interpIBCAO');
 switch oshostname(),
 	case {'ronne'}
 		ncpath ='/home/ModelData/Greenland/IBCAO/IBCAO_v4_200m.nc';
-	case {'totten'}
-		ncpath ='/totten_1/ModelData/Greenland/IBCAO/IBCAO_v4_200m.nc';
+	case {'totten','helheim'}
+		ncpath ='/home/share/ModelData/Greenland/IBCAO/IBCAO_v4_200m.nc';
 	otherwise
 		error('machine not supported yet');
 end
@@ -46,7 +46,7 @@ bedout = InterpFromGrid(xdata,ydata,data,x0075,y0075);
 bedout = reshape(bedout,size(X,1),size(X,2));
 
 if nargout==2
-	ncpath ='/totten_1/ModelData/Greenland/IBCAO/IBCAO_v4_200m_TID.nc';
+	ncpath ='/home/share/ModelData/Greenland/IBCAO/IBCAO_v4_200m_TID.nc';
 	disp('   -- Jakobsson2020: loading source');
 	data = double(ncread(ncpath,'z',[id1x id1y],[id2x-id1x+1 id2y-id1y+1],[1 1]))';
 	disp('   -- Jakobsson2020: interpolating source');

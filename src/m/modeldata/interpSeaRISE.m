@@ -59,11 +59,11 @@ else
 			elseif hemisphere==-1
 				searisenc='/u/astrid-r1b/ModelData/SeaRISE/Antarctica5km_shelves_v1.0/Antarctica_5km_dev1.0.nc';
 			end
-		case {'totten'}
+		case {'totten','helheim'}
 			if hemisphere==1
-				searisenc='/totten_1/ModelData/SeaRISE/Greenland_5km_dev1.2.nc';
+				searisenc='/home/share/ModelData/SeaRISE/Greenland_5km_dev1.2.nc';
 			elseif hemisphere==-1
-				searisenc='/totten_1/ModelData/SeaRISE/Antarctica_5km_dev1.0.nc';
+				searisenc='/home/share/ModelData/SeaRISE/Antarctica_5km_dev1.0.nc';
 			end
 		otherwise
 			error('hostname not supported yet');

@@ -7,8 +7,8 @@ function sout = interpREMA(X,Y),
 switch oshostname(),
 	case {'ronne'}
 		remapath='/home/ModelData/Antarctica/REMA/REMA_200m_dem_filled.tif';
-	case {'totten'}
-		remapath='/totten_1/ModelData/Antarctica/REMA/REMA_200m_dem_filled.tif';
+	case {'totten','helheim'}
+		remapath='/home/share/ModelData/Antarctica/REMA/REMA_200m_dem_filled.tif';
 	otherwise
 		error('machine not supported yet');
 end

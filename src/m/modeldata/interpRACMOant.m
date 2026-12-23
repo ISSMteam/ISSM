@@ -8,8 +8,8 @@ if nargin < 3
 	switch oshostname(),
 		case {'ronne'}
 			smbfile = '/home/ModelData/Antarctica/RACMO2SMB/SMB_RACMO2.3_1979_2011.nc';
-		case {'totten'}
-			smbfile = '/totten_1/ModelData/Antarctica/RACMO2SMB/SMB_RACMO2.3_1979_2011.nc';
+		case {'totten','helheim'}
+			smbfile = '/home/share/ModelData/Antarctica/RACMO2SMB/SMB_RACMO2.3_1979_2011.nc';
 		otherwise
 			error('machine not supported yet');
 	end

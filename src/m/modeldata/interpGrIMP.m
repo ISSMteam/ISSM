@@ -5,9 +5,9 @@ function sout = interpGrIMP(X,Y)
 %      sout = interpGrIMP(X,Y)
 
 switch oshostname(),
-	case {'totten'}
-		datapath='/totten_1/ModelData/Greenland/GrIMP/GrIMP_100m.tif'; %McGregor
-		datapath='/totten_1/ModelData/Greenland/GrIMP/GIMP2_3413.tif'; %Bea
+	case {'totten','helheim'}
+		datapath='/home/share/ModelData/Greenland/GrIMP/GrIMP_100m.tif'; %McGregor
+		datapath='/home/share/ModelData/Greenland/GrIMP/GIMP2_3413.tif'; %Bea
 	otherwise
 		error('machine not supported yet');
 end

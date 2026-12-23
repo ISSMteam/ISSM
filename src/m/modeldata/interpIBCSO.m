@@ -9,9 +9,9 @@ switch (oshostname()),
 	case {'ronne'}
 		ncpath='/home/ModelData/Antarctica/IBCSO/ibcso_v1_bed.grd';
 		sidpath='/home/ModelData/Antarctica/IBCSO/ibcso_v1_sid.grd';
-	case {'totten'}
-		ncpath='/totten_1/ModelData/Antarctica/IBCSO/ibcso_v1_bed.grd';
-		sidpath='/totten_1/ModelData/Antarctica/IBCSO/ibcso_v1_sid.grd';
+	case {'totten','helheim'}
+		ncpath='/home/share/ModelData/Antarctica/IBCSO/ibcso_v1_bed.grd';
+		sidpath='/home/share/ModelData/Antarctica/IBCSO/ibcso_v1_sid.grd';
 	otherwise
 		error('hostname not supported yet');
 end

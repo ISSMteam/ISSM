@@ -32,8 +32,8 @@ end
 switch oshostname(),
    case {'ronne'}
 		nc='/home/ModelData/Antarctica/DHDTShepherd/antarctic_dhdt_5km_grid_1992_2017.nc';
-	case {'totten'}
-		nc='/totten_1/ModelData/Antarctica/CPOM_dhdt/antarctic_dhdt_5km_grid_1992_2017.nc';
+	case {'totten','helheim'}
+		nc='/home/share/ModelData/Antarctica/DHDTShepherd/antarctic_dhdt_5km_grid_1992_2017.nc';
 	case {'recruta'}
 		nc='/home/santos/ModelData/CPOM_dhdt_shepherd_2019/antarctic_dhdt_5km_grid_1992_2017.nc';
 	otherwise

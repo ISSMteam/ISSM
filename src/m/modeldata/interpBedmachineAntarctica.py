@@ -51,7 +51,7 @@ def interp_bedmachine_antarctica(X, Y, string="bed", method=None, ncdate="v3"):
         candidates = [
             f"/u/astrid-r1b/ModelData/BedMachine/{basename}-{version_str}.nc",
             f"/home/ModelData/Antarctica/BedMachine/{basename}-{version_str}.nc",
-            f"/totten_1/ModelData/Antarctica/BedMachine/{basename}-{version_str}.nc",
+            f"/home/share/ModelData/Antarctica/BedMachine/{basename}-{version_str}.nc",
             f"/local/ModelData/BedMachineAntarctica/{basename}-{version_str}.nc",
             f"/Users/larour/ModelData/BedMachine/{basename}-{version_str}.nc",
             f"/Users/u7322062/Downloads/{basename}-{ncdate}.nc",

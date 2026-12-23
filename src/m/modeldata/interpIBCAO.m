@@ -5,10 +5,10 @@ function [bedout sourceout] = interpIBCAO(X,Y,string),
 %      [bedout,sourceout] = interpIBCAO(X,Y,string)
 
 switch oshostname(),
-	case {'totten'}
+	case {'totten','helheim'}
 		disp('   -- IBCAO: version 5.2');
-		bathypath = '/totten_1/ModelData/Greenland/IBCAO/ibcao_v5_2_2026_depth_100m.tiff';
-		tidpath   = '/totten_1/ModelData/Greenland/IBCAO/ibcao_v5_2_2026_tid_100m.tiff';
+		bathypath = '/home/share/ModelData/Greenland/IBCAO/ibcao_v5_2_2026_depth_100m.tiff';
+		tidpath   = '/home/share/ModelData/Greenland/IBCAO/ibcao_v5_2_2026_tid_100m.tiff';
 	otherwise
 		error('machine not supported yet');
 end

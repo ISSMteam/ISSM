@@ -24,8 +24,8 @@ def _default_searise_path(hemisphere: int) -> str:
         return "/home/ModelData/SeaRISE/Greenland_5km_dev1.2.nc" if hemisphere==+1 else "/home/ModelData/SeaRISE/Antarctica_5km_dev1.0.nc"
     if host in {"thwaites","larsen","murdo","astrid"}:
         return "/u/astrid-r1b/ModelData/SeaRISE/Greenland5km_v1.2/Greenland_5km_dev1.2.nc" if hemisphere==+1 else "/u/astrid-r1b/ModelData/SeaRISE/Antarctica5km_shelves_v1.0/Antarctica_5km_dev1.0.nc"
-    if host in {"totten"}:
-        return "/totten_1/ModelData/SeaRISE/Greenland_5km_dev1.2.nc" if hemisphere==+1 else "/totten_1/ModelData/SeaRISE/Antarctica_5km_dev1.0.nc"
+    if host in {"totten", "helheim"}:
+        return "/home/share/ModelData/SeaRISE/Greenland_5km_dev1.2.nc" if hemisphere==+1 else "/home/share/ModelData/SeaRISE/Antarctica_5km_dev1.0.nc"
     if host in {"nri-085597"}:
         return "aq1_01_20.nc" if hemisphere==+1 else "aq1_01_20.nc"
     raise RuntimeError(f"hostname '{host}' not supported; pass ncfile=")

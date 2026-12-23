@@ -32,11 +32,11 @@ switch oshostname(),
 		else
 			path='/home/ModelData/Antarctica/DHDTSmith/';
 		end
-	case {'totten'}
+	case {'totten','helheim'}
 		if strcmp(string,'gris_filt') | strcmp(string,'gris')
-			path='/totten_1/ModelData/Greenland/DHDTSmith/';
+			path='/home/share/ModelData/Greenland/DHDTSmith/';
 		else
-			path='/totten_1/ModelData/Antarctica/DHDTSmith/';
+			path='/home/share/ModelData/Antarctica/DHDTSmith/';
 		end
 	case {'recruta'}
 		path='/home/santos/ModelData/ICESat1_ICESat2_mass_change/';

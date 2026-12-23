@@ -20,8 +20,8 @@ function [output] = interpBedmap2(X,Y,string),
 switch (oshostname()),
 	case {'ronne'}
 		nc = '/home/ModelData/Antarctica/BedMap2/bedmap2_bin/Bedmap2.nc';
-	case {'totten'}
-		nc = '/totten_1/ModelData/Antarctica/BedMap2/bedmap2_bin/Bedmap2.nc';
+	case {'totten','helheim'}
+		nc = '/home/share/ModelData/Antarctica/BedMap2/bedmap2_bin/Bedmap2.nc';
 	otherwise
 		error('hostname not supported yet');
 end

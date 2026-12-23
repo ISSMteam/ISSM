@@ -32,8 +32,8 @@ def interp_mouginot_ant2017(X, Y, *, speed=False, method="nearest", fill_value=n
     host = os.uname().nodename
     if host == "ronne":
         nc_path = "/home/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc"
-    elif host == "totten":
-        nc_path = "/totten_1/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc"
+    elif host in {"totten", "helheim"}:
+        nc_path = "/home/share/ModelData/Antarctica/MouginotVel/vel_nsidc.CF16_2.nc"
     elif host == "amundsen.thayer.dartmouth.edu":
         nc_path = "/local/ModelData/AntarcticVelocity/v_mix.v13Mar2019.nc"
     elif host == "nri-085597":

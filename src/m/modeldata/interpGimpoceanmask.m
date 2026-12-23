@@ -7,8 +7,8 @@ function sout = interpGimpoceanmask(X,Y),
 switch oshostname(),
 	case {'ronne'}
 		howatpath='/home/ModelData/Greenland/gimpmask/GimpOceanMask_90m.tif';
-	case {'totten'}
-		howatpath='/totten_1/ModelData/Greenland/gimpmask/GimpOceanMask_90m.tif';
+	case {'totten','helheim'}
+		howatpath='/home/share/ModelData/Greenland/gimpmask/GimpOceanMask_90m.tif';
 	otherwise
 		error('machine not supported yet');
 end

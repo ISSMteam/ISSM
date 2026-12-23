@@ -17,8 +17,8 @@ else
 	switch (oshostname()),
 		case {'ronne'}
 			nc = '/home/ModelData/Antarctica/MouginotVel/v_mix.v13Mar2019.nc';
-		case {'totten'}
-			nc = '/totten_1/ModelData/Antarctica/MouginotVel/v_mix.v8Jul2019.nc';
+		case {'totten','helheim'}
+			nc = '/home/share/ModelData/Antarctica/MouginotVel/v_mix.v8Jul2019.nc';
 		case {'amundsen.thayer.dartmouth.edu'}
 			nc = '/local/ModelData/AntarcticVelocity/v_mix.v13Mar2019.nc';
 		otherwise

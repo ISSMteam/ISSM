@@ -6,13 +6,13 @@ function [bedout tid] = interpIBCSO2(X,Y)
 
 %read data
 switch (oshostname())
-	case {'totten'}
+	case {'totten','helheim'}
 		%2022
-		ncpath  = '/totten_1/ModelData/Antarctica/IBCSO2/2022/IBCSO_v2_bed.nc';
-		sidpath = '/totten_1/ModelData/Antarctica/IBCSO2/2022/IBCSO_v2_TID.nc';
+		ncpath  = '/home/share/ModelData/Antarctica/IBCSO2/2022/IBCSO_v2_bed.nc';
+		sidpath = '/home/share/ModelData/Antarctica/IBCSO2/2022/IBCSO_v2_TID.nc';
 		%2024
-		bedpath = '/totten_1/ModelData/Antarctica/IBCSO2/2024/IBCSO_bed.tif';
-		tidpath = '/totten_1/ModelData/Antarctica/IBCSO2/2024/IBCSO_TID.tif';
+		bedpath = '/home/share/ModelData/Antarctica/IBCSO2/2024/IBCSO_bed.tif';
+		tidpath = '/home/share/ModelData/Antarctica/IBCSO2/2024/IBCSO_TID.tif';
 	otherwise
 		error('hostname not supported yet');
 end

@@ -24,8 +24,8 @@ switch oshostname(),
 		bamber2013nc='/u/astrid-r1b/morlighe/issmjpl/proj-morlighem/DatasetGreenland/Data/Bamber2013/Greenland_bedrock_topography_V3.nc';
 	case {'ronne'}
 		bamber2013nc='/home/ModelData/Greenland/Bamber2013/Greenland_bedrock_topography_V3.nc';
-	case {'totten'}
-		bamber2013nc='/totten_1/ModelData/Greenland/Bamber2013/Greenland_bedrock_topography_V3.nc';
+	case {'totten','helheim'}
+		bamber2013nc='/home/share/ModelData/Greenland/Bamber2013/Greenland_bedrock_topography_V3.nc';
 	otherwise
 		error('machine not supported yet');
 end

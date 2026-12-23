@@ -9,9 +9,9 @@ switch oshostname(),
 		howatpath='/u/astrid-r1b/morlighe/issmjpl/proj-morlighem/DatasetGreenland/Data/gimpdem/gimpdem_90m.tif';
 	case {'ronne'}
 		howatpath='/home/ModelData/Greenland/gimpdem/gimpdem_90m.tif';
-	case {'totten'}
-		%howatpath='/totten_1/ModelData/Greenland/gimpdem/gimpdem_90m_v01.1.tif';
-		howatpath='/totten_1/ModelData/Greenland/gimpdem/gimpdem_90m.tif';
+	case {'totten','helheim'}
+		%howatpath='/home/share/ModelData/Greenland/gimpdem/gimpdem_90m_v01.1.tif';
+		howatpath='/home/share/ModelData/Greenland/gimpdem/gimpdem_90m.tif';
 	case{'fenris'}
 		howatpath='/home/badgeley/ModelData/Greenland/gimpdem/gimpdem_90m.tif';
 	otherwise

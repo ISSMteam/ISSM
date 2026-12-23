@@ -7,8 +7,8 @@ function out = interpDhdt(X,Y),
 switch oshostname(),
 	case {'ronne'}
 		dhdtpath='/home/ModelData/Greenland/DHDT/dhdt0306.tif';
-	case {'totten'}
-		dhdtpath='/totten_1/ModelData/Greenland/DHDT/dhdt0306.tif';
+	case {'totten','helheim'}
+		dhdtpath='/home/share/ModelData/Greenland/DHDT/dhdt0306.tif';
 	otherwise
 		error('machine not supported yet');
 end

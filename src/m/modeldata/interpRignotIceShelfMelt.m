@@ -8,8 +8,8 @@ if nargin < 4
 	switch (oshostname())
 		case {'ronne'}
 			rignotmelt='/home/ModelData/Antarctica/RignotMeltingrate/Ant_MeltingRate.nc';
-		case {'totten'}
-			rignotmelt='/totten_1/ModelData/Antarctica/RignotMeltingrate/Ant_MeltingRate.nc';
+		case {'totten','helheim'}
+			rignotmelt='/home/share/ModelData/Antarctica/RignotMeltingrate/Ant_MeltingRate.nc';
 		case {'amundsen.thayer.dartmouth.edu'}
 			rignotmelt='/local/ModelData/AntarcticMeltRignot/Ant_MeltingRate.nc';
 		case {'thwaites','larsen','murdo','astrid','wilkins.jpl.nasa.gov'}

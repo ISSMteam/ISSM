@@ -7,8 +7,8 @@ function demout = interpBamber2009(X, Y)
 %      demout = interpBamber2009(X, Y)
 
 switch oshostname(),
-	case {'totten'}
-		bamber2009path ='/totten_1/ModelData/Antarctica/Bamber2009DEM/krigged_dem_nsidc.mat';
+	case {'totten','helheim'}
+		bamber2009path ='/home/share/ModelData/Antarctica/Bamber2009DEM/krigged_dem_nsidc.mat';
 	otherwise
 		error('machine not supported yet');
 end

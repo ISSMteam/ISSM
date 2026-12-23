@@ -53,8 +53,8 @@ function [vxout vyout errxout erryout stdxout stdyout]= interpMouginotAntTimeSer
 switch (oshostname()),
 	case {'ronne'}
 		nc = '/home/ModelData/Antarctica/MouginotVel/ASE_TimeSeries_1973-2018.nc';
-	case {'totten'}
-		nc = '/totten_1/ModelData/Antarctica/MouginotVel/ASE_TimeSeries_1973-2018.nc';
+	case {'totten','helheim'}
+		nc = '/home/share/ModelData/Antarctica/MouginotVel/ASE_TimeSeries_1973-2018.nc';
 	otherwise
 		error('hostname not supported yet');
 end

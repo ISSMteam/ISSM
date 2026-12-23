@@ -7,8 +7,8 @@ function [geoid] = interpGeoid(X,Y,varargin),
 switch oshostname(),
 	case {'ronne'}
 		rootname='/home/ModelData/Global/Geoid/eigen-6c4-1970.mat';
-	case {'totten'}
-		rootname='/totten_1/ModelData/Global/Geoid/eigen-6c4-1970.mat';
+	case {'totten','helheim'}
+		rootname='/home/share/ModelData/Global/Geoid/eigen-6c4-1970.mat';
 	otherwise
 		error('machine not supported yet');
 end

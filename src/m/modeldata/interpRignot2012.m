@@ -4,7 +4,7 @@ function [vxout vyout]= interpRignot2012(X,Y),
 %   Usage:
 %      [vxout,vyout] = interpRignot2012(X,Y)
 
-filename = '/totten_1/ModelData/Greenland/VelMouginot/RignotGreenland2012Vel.mat';
+filename = '/home/share/ModelData/Greenland/VelMouginot/RignotGreenland2012Vel.mat';
 
 
 %Figure out what subset of the matrix should be read
