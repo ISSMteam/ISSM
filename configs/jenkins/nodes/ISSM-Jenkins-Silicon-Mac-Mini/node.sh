@@ -12,6 +12,14 @@
 # This files is sourced by ext_driver.sh and project_driver.sh.
 #
 
+# Paths to required libraries.
+LIBGFORTRAN_ROOT="/opt/local/lib/gcc15"
+LIBGCC_ROOT="${LIBGFORTRAN_ROOT}/gcc/x86_64-apple-darwin21/15.3.0"
+
+LIBGFORTRAN_STATIC="${LIBGFORTRAN_ROOT}/libgfortran.a"
+LIBQUADMATH_STATIC="${LIBGFORTRAN_ROOT}/libquadmath.a"
+LIBGCC_STATIC="${LIBGCC_ROOT}/libgcc.a"
+
 JENKINS_WORKSPACE="/Users/jenkins/workspace"
 EXTDIR_BASIC="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Basic/externalpackages"
 EXTDIR_FULL="${JENKINS_WORKSPACE}/macOS-Silicon-Ext-Full/externalpackages"

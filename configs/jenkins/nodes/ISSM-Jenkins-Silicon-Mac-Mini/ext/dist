@@ -12,19 +12,21 @@
 # Jenkins: this build depends on (and must run after) the Basic and Full ext 
 # builds of this node (build tools, Chaco, GSHHG).
 
-# Other ext workspaces searched (in order) when building the packages below
-EXT_LAYERS="${EXTDIR_BASIC} ${EXTDIR_FULL}"
+# Other ext workspaces searched when building the packages below, highest
+# priority first: a package that is not in this list is taken from Full if Full
+# has it, otherwise from Basic (never the other way round)
+EXT_LAYERS="${EXTDIR_FULL} ${EXTDIR_BASIC}"
 
 EXT_PACKAGES="
     petsc       dist        install-3.26-mac-static.sh
     boost       dist        install-1.9-mac-static.sh
     dakota      dist        install-7.0-mac-silicon-static.sh
     curl        dist        install-7-mac-static.sh
-    hdf5        dist        install-1-static.sh
-    netcdf      dist        install-4-static.sh
+    hdf5        dist        install-2-static.sh
+    netcdf      dist        install-4-mac-static.sh
     proj        dist        install-6-static.sh
-    gdal        dist        install-3-static.sh
-    gdal        dist-python install-3-python-static.sh
+    gdal        dist        install-3-mac-static.sh
+    gdal        dist-python install-3-mac-python-static.sh
     gmt         dist        install-6-mac-static.sh
     gmsh        dist        install-4-mac-static.sh
     triangle    dist        install-mac-static.sh

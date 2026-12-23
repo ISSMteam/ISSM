@@ -20,7 +20,7 @@ EXT_PACKAGES="
     dakota  standard    install-7.0-mac-silicon.sh
     chaco   standard    install-mac.sh
     curl    standard    install-7-mac.sh
-    hdf5    standard    install-1.sh
+    hdf5    standard    install-2.sh
     netcdf  standard    install-4.sh
     proj    standard    install-6.sh
     gdal    standard    install-3-mac.sh
