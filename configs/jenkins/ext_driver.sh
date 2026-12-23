@@ -40,6 +40,26 @@ fi
 
 export ISSM_EXT_DIR="${ISSM_DIR}/externalpackages"
 export ISSM_EXT_ROOTS="${ISSM_EXT_DIR} ${EXT_LAYERS}"
+
+# Pin each package in this list to the variant(s) it is built as, so that the
+# environment only exposes packages of this list that have actually been built,
+# and never a package of the same name from a lower-priority workspace.
+# ISSM_EXT_ROOTS is ordered highest priority first (this workspace, then Full,
+# then Basic). Without this pin, while one package builds, every package of the
+# list that has not been built yet resolves to its 'standard' install in
+# another workspace (e.g., Ext-Full), and auto-detecting build systems (CMake
+# find_package, configure) link against it or record its path. A package listed
+# with more than one variant resolves to its '*-python' variant first (e.g.,
+# 'dist-python dist'), then the others in the order listed. Packages that are
+# NOT in this list (build tools, data) still fall back to lower-priority
+# workspaces.
+PIN_ENTRIES=$(echo "${EXT_PACKAGES}" | sed -e 's/#.*//' | awk 'NF')
+for PIN_SLUG in $(echo "${PIN_ENTRIES}" | awk '!seen[$1]++ {print $1}'); do
+	PIN_VARIANTS=$( (echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 ~ /(^|-)python$/ && !seen[$2]++ {print $2}'; echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 !~ /(^|-)python$/ && !seen[$2]++ {print $2}') | tr '\n' ' ')
+	export "EXT_VARIANT_$(echo "${PIN_SLUG}" | tr 'a-z-' 'A-Z_')=${PIN_VARIANTS% }"
+done
+unset PIN_ENTRIES PIN_SLUG PIN_VARIANTS
+# }}} end pin variants
 source "${ISSM_DIR}/etc/environment.sh"
 source "$(dirname "${EXT_LIST}")/../../../lib/ext.sh"
 

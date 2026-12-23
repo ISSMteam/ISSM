@@ -18,29 +18,34 @@ if [ -z "${MPI_HOME:-}" ]; then
     exit 1
 fi
 
-# Find libgfortran and libgcc so we do not have to hardcode them
-#
-# TODO:
-# - Move this to etc/environment.sh
-# - Test if -static-libgfortran flag will avoid all of this.
-# - Otherwise, refactor this to work with other gfortran installations.
-#
-echo "Finding libgfortran..."
-LIBGFORTRAN=$(find /usr /opt -name libgfortran* 2>/dev/null | egrep -n libgfortran.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
-LIBGFORTRAN_ROOT=${LIBGFORTRAN%/*}
-LIBGCC=$(find ${LIBGFORTRAN_ROOT} -name libgcc* 2>/dev/null | egrep -n libgcc.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
-
 ## Environment
 #
-export BLAS_LIBS="${PETSC_DIR_INSTALL}/lib/libfblas.a;${LIBGFORTRAN_ROOT}/libgfortran.a;${LIBGFORTRAN_ROOT}/libquadmath.a;${LIBGCC}" # CMake list (semicolon-separated), NOT a space-separated string; read by configs/7.0/cmake/BuildDakotaCustom.cmake via $ENV{BLAS_LIBS}
+export BLAS_LIBS="${PETSC_DIR_INSTALL}/lib/libfblas.a;${LIBGFORTRAN_STATIC};${LIBQUADMATH_STATIC};${LIBGCC_STATIC}" # CMake list (semicolon-separated), NOT a space-separated string; read by configs/7.0/cmake/BuildDakotaCustom.cmake via $ENV{BLAS_LIBS}
 export DAK_BUILD=${ISSM_DIR}/externalpackages/dakota/build # DO NOT CHANGE THIS
 export DAK_INSTALL=${PREFIX} # DO NOT CHANGE THIS
 export DAK_SRC=${ISSM_DIR}/externalpackages/dakota/src # DO NOT CHANGE THIS
-export LAPACK_LIBS="${PETSC_DIR_INSTALL}/lib/libflapack.a;${LIBGFORTRAN_ROOT}/libgfortran.a;${LIBGFORTRAN_ROOT}/libquadmath.a;${LIBGCC}" # CMake list (see BLAS_LIBS)
+export LAPACK_LIBS="${PETSC_DIR_INSTALL}/lib/libflapack.a;${LIBGFORTRAN_STATIC};${LIBQUADMATH_STATIC};${LIBGCC_STATIC}" # CMake list (see BLAS_LIBS)
 
 # Cleanup
 rm -rf ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
 mkdir -p ${DAK_BUILD} ${DAK_INSTALL} ${DAK_SRC}
+
+# Directory that contains only the STATIC Fortran runtime. The linker picks the
+# first directory on the search path that has either a .a or a .dylib of the
+# requested name, and the gcc15 directory has both (libgfortran.dylib next to
+# libgfortran.a), so '-lgfortran' would otherwise bind to the shared copy and the
+# executables would load @rpath/libgfortran.5.dylib at run time. CMake also emits
+# '-lgcc_s.1.1' (the name of the shared libgcc); libgcc.a is provided under that
+# name here so that it resolves to the static libgcc as well.
+STATIC_RUNTIME_DIR="${DAK_BUILD}/static-runtime"
+mkdir -p ${STATIC_RUNTIME_DIR}
+ln -sf ${LIBGFORTRAN_STATIC} ${STATIC_RUNTIME_DIR}/libgfortran.a
+ln -sf ${LIBQUADMATH_STATIC} ${STATIC_RUNTIME_DIR}/libquadmath.a
+ln -sf ${LIBGCC_STATIC} ${STATIC_RUNTIME_DIR}/libgcc.a
+ln -sf ${LIBGCC_STATIC} ${STATIC_RUNTIME_DIR}/libgcc_s.1.1.a
+if [ -f ${LIBGCC_ROOT}/libgcc_eh.a ]; then
+    ln -sf ${LIBGCC_ROOT}/libgcc_eh.a ${STATIC_RUNTIME_DIR}/libgcc_eh.a
+fi
 
 # Download source
 ${ISSM_DIR}/scripts/DownloadExternalPackage.sh "https://github.com/snl-dakota/dakota/releases/download/v${VER}/dakota-${VER}-public-src-cli.tar.gz" "dakota-${VER}-public-src-cli.tar.gz"
@@ -68,6 +73,15 @@ patch ${DAK_SRC}/packages/dakota_parser/dakota_parser/tools/generate_validation_
 
 # Configure
 #
+# NOTE:
+# - -DDAKOTA_NO_FIND_TRILINOS=TRUE makes Dakota build its own (static) copies of
+#	Teuchos and ROL. Without it, find_package(Trilinos) searches the parent
+#	prefix of every directory on PATH, and with several ext workspaces on
+#	PATH (see ISSM_EXT_ROOTS) it can find a shared Trilinos from another
+#	workspace (e.g., Ext-Full/dakota/standard). The resulting binaries then
+#	load librol/libteuchos*.dylib through @rpath, which are not installed
+#	alongside them, so they fail to start.
+#
 cd ${DAK_BUILD}
 cmake \
     -DBUILD_SHARED_LIBS=OFF \
@@ -75,8 +89,12 @@ cmake \
     -DCMAKE_C_COMPILER=${MPI_HOME}/bin/mpicc \
     -DCMAKE_CXX_COMPILER=${MPI_HOME}/bin/mpicxx \
     -DCMAKE_CXX_FLAGS="-fPIC" \
+    -DCMAKE_EXE_LINKER_FLAGS="-L${STATIC_RUNTIME_DIR}" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-L${STATIC_RUNTIME_DIR}" \
+    -DCMAKE_MODULE_LINKER_FLAGS="-L${STATIC_RUNTIME_DIR}" \
     -DCMAKE_Fortran_COMPILER="${MPI_HOME}/bin/mpif77" \
     -DENABLE_DAKOTA_DOCS=FALSE \
+    -DDAKOTA_NO_FIND_TRILINOS=TRUE \
     -DBoost_USE_STATIC_RUNTIME=ON \
     -DTPL_ENABLE_BLAS=ON \
     -DTPL_ENABLE_LAPACK=ON \
@@ -98,6 +116,11 @@ else
     make -j $1
     make -j $1 install
 fi
+
+# libdakota_ir.a (InstructionMaterializer, used by libdakota_src.a for JSON
+# input) is built but not installed by 'make install'; copy it so that ISSM can
+# link against it
+cp ${DAK_BUILD}/src/libdakota_ir.a ${DAK_INSTALL}/lib
 
 # Dakota's installed headers include nlohmann/json.hpp, but it is not 
 # installed; copy it so that ISSM can find it

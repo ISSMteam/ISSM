@@ -21,7 +21,7 @@ EXT_PACKAGES="
     dakota  standard    install-7.0-linux.sh
     chaco   standard    install-linux.sh
     curl    standard    install-7-linux.sh
-    hdf5    standard    install-1.sh
+    hdf5    standard    install-2.sh
     netcdf  standard    install-4.sh
     proj    standard    install-6.sh
     gdal    standard    install-3-linux.sh

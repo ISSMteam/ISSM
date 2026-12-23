@@ -1,6 +1,3 @@
-LIBGFORTRAN_PATH="/usr/local/gfortran/lib"
-LIBGCC_PATH="${LIBGFORTRAN_PATH}/gcc/x86_64-apple-darwin21/12.1.0"
-
 #--------------------#
 # ISSM Configuration #
 #--------------------#
@@ -20,7 +17,7 @@ ISSM_CONFIG='\
 	--enable-standalone-libraries \
 	--disable-dependency-tracking \
 	--with-python="${HOME}/.venv/ISSM/bin/python" \
-	--with-fortran-lib="${LIBGFORTRAN_PATH}/libgfortran.a ${LIBGFORTRAN_PATH}/libquadmath.a ${LIBGCC_PATH}/libgcc.a" \
+	--with-fortran-lib="${LIBGFORTRAN_STATIC} ${LIBQUADMATH_STATIC} ${LIBGCC_STATIC}" \
 	--with-mpi-include="${EXT_PETSC}/include" \
 	--with-mpi-libflags="-L${EXT_PETSC}/lib -lmpi -lmpicxx -lmpifort" \
 	--with-blas-lapack-dir="${EXT_PETSC}" \
