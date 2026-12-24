@@ -40,7 +40,6 @@ cd ${PETSC_DIR}
 	--CFLAGS="-fPIC" \
 	--CXXFLAGS="-fPIC" \
 	--FFLAGS="-fPIC -ffree-line-length-none" \
-	--with-fc="${PETSC_FC:-/opt/local/bin/gfortran-mp-15}" \
 	--with-debugging=0 \
 	--with-valgrind=0 \
 	--with-x=0 \
