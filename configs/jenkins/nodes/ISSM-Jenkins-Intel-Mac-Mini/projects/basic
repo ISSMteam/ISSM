@@ -9,7 +9,7 @@ ISSM_CONFIG='\
 	--enable-debugging \
 	--with-numthreads=4 \
 	--with-matlab-dir="${MATLAB_PATH}" \
-	--with-fortran-lib="-L${LIBGFORTRAN_ROOT}/lib -lgfortran" \
+	--with-fortran-lib="-L${LIBGFORTRAN_ROOT} -lgfortran" \
 	--with-mpi-include=${EXT_PETSC}/include \
 	--with-mpi-libflags="-L${EXT_PETSC}/lib -lmpi -lmpicxx -lmpifort" \
 	--with-blas-lapack-dir=${EXT_PETSC} \
