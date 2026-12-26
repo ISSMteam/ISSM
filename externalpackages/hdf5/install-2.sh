@@ -55,7 +55,7 @@ cmake .. \
     -DHDF5_ENABLE_SZIP_SUPPORT=OFF \
     -DZLIB_ROOT="${ZLIB_ROOT}" \
     -DZLIB_INCLUDE_DIR="${ZLIB_ROOT}/include" \
-    -DZLIB_LIBRARY="-L${ZLIB_ROOT}/lib -lz"
+    -DZLIB_LIBRARY="${ZLIB_ROOT}/lib/libz.dylib"
 
 # Compile and install
 #
