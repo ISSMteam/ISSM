@@ -83,6 +83,7 @@ fi
 # Configure
 cd src
 cmake \
+    ${ICONV_CMAKE_ARGS} \
     -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER=mpicc \

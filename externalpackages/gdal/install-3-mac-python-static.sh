@@ -118,6 +118,7 @@ export GDAL_PYTHON_LDFLAGS="-lm ${ZLIB_ROOT}/lib/libz.a ${CURL_ROOT}/lib/libcurl
 # Configure
 cd src
 cmake \
+    ${ICONV_CMAKE_ARGS} \
     -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER=mpicc \
