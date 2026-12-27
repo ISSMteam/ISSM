@@ -62,7 +62,7 @@
 #Time stepping parameters
  &PARM03
  startTime=0.,
- nTimeSteps=192,
+ nTimeSteps=185,
 #endTime=2592000.,
  deltaT=450.0,
  forcing_In_AB  = .FALSE.,

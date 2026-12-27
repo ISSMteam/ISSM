@@ -121,8 +121,9 @@ C--   Accumulate the melt that was applied during the last time step
 
       exchangeNow  = .NOT.firstCall .AND.
      &     MOD( myTime-startTime+deltaT/2., CouplingTime ) .LT. deltaT
-C     No further interval fits in this run, so ISSM sends no more mass
-      lastExchange = myTime+CouplingTime .GT. endTime+deltaT/2.
+C     The last call is at endTime-deltaT. If the next exchange would come
+C     later than that, ISSM is done and sends no more mass.
+      lastExchange = myTime+CouplingTime .GT. endTime-deltaT/2.
 
       IF ( exchangeNow ) THEN
 C--   Exchange times, then send time-mean melt to ISSM

@@ -343,9 +343,11 @@ if perform(org,'RunCoupledMITgcmISSM'),
     md.groundingline.melt_interpolation='NoMeltOnPartiallyFloating';
     md.groundingline.friction_interpolation='SubelementFriction2';
     md.masstransport.stabilization=1;
-    md.timestepping.coupling_time=1/24/365/100;          % 1/100 hour in decimal years
-    md.timestepping.time_step=1/24/365/100;              % 1/100 hour in decimal years
-    md.timestepping.final_time=23/24/365;            % hour 23 in decimal years
+    % Exchange every MITgcm time step (deltaT=450 s, i.e., 1/8 hour); the interval cannot be shorter than deltaT
+    md.timestepping.coupling_time=1/8/24/365;        % 1/8 hour in decimal years
+    md.timestepping.time_step=1/8/24/365;            % 1/8 hour in decimal years
+    % End 3e-5 s early: otherwise rounding can add a tiny extra step, and ISSM waits forever for the ocean
+    md.timestepping.final_time=23/24/365-1e-12;      % hour 23 in decimal years
     md.cluster=generic('name',oshostname(),'np',2);
     md.cluster.npocean=nPx*nPy;
     md.cluster.np=2;
@@ -415,7 +417,7 @@ if perform(org,'RunCoupledMITgcmISSM'),
     % }}}
     % }}}
 
-    md=solveiceocean(md,'Transient','runtimename',false);
+    md=solveiceocean4003(md,'Transient','runtimename',false);
 
     savemodel(org,md);
     
