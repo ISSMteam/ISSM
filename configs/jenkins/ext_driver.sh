@@ -49,16 +49,34 @@ export ISSM_EXT_ROOTS="${ISSM_EXT_DIR} ${EXT_LAYERS}"
 # list that has not been built yet resolves to its 'standard' install in
 # another workspace (e.g., Ext-Full), and auto-detecting build systems (CMake
 # find_package, configure) link against it or record its path. A package listed
-# with more than one variant resolves to its '*-python' variant first (e.g.,
-# 'dist-python dist'), then the others in the order listed. Packages that are
+# with more than one variant resolves to its '*-python' variant first only while
+# a '*-python' variant is being built (e.g., 'dist-python dist'); otherwise the
+# non-python variants come first (see pin_variants below). Packages that are
 # NOT in this list (build tools, data) still fall back to lower-priority
 # workspaces.
-PIN_ENTRIES=$(echo "${EXT_PACKAGES}" | sed -e 's/#.*//' | awk 'NF')
-for PIN_SLUG in $(echo "${PIN_ENTRIES}" | awk '!seen[$1]++ {print $1}'); do
-	PIN_VARIANTS=$( (echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 ~ /(^|-)python$/ && !seen[$2]++ {print $2}'; echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 !~ /(^|-)python$/ && !seen[$2]++ {print $2}') | tr '\n' ' ')
-	export "EXT_VARIANT_$(echo "${PIN_SLUG}" | tr 'a-z-' 'A-Z_')=${PIN_VARIANTS% }"
-done
-unset PIN_ENTRIES PIN_SLUG PIN_VARIANTS
+# pin_variants <variant being built>
+#
+# A package listed with both a '*-python' variant and others resolves to the
+# '*-python' variant first only when the variant being built is itself
+# '*-python' (e.g., building 'gdal python'). Otherwise, the non-python variants
+# come first so that, for example, GMT is built against the standard GDAL
+# rather than the one that only exists to compile the Python wrappers. The
+# python variant stays as a trailing fallback.
+pin_variants(){ # {{{
+	local CURRENT_VARIANT="${1:-}"
+	local PIN_ENTRIES PIN_SLUG PIN_PYTHON PIN_OTHER PIN_VARIANTS
+	PIN_ENTRIES=$(echo "${EXT_PACKAGES}" | sed -e 's/#.*//' | awk 'NF')
+	for PIN_SLUG in $(echo "${PIN_ENTRIES}" | awk '!seen[$1]++ {print $1}'); do
+		PIN_PYTHON=$(echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 ~ /(^|-)python$/ && !seen[$2]++ {print $2}' | tr '\n' ' ')
+		PIN_OTHER=$(echo "${PIN_ENTRIES}" | awk -v s="${PIN_SLUG}" '$1 == s && $2 !~ /(^|-)python$/ && !seen[$2]++ {print $2}' | tr '\n' ' ')
+		case "${CURRENT_VARIANT}" in
+			*python) PIN_VARIANTS="${PIN_PYTHON}${PIN_OTHER}";;
+			*) PIN_VARIANTS="${PIN_OTHER}${PIN_PYTHON}";;
+		esac
+		export "EXT_VARIANT_$(echo "${PIN_SLUG}" | tr 'a-z-' 'A-Z_')=${PIN_VARIANTS% }"
+	done
+} #}}}
+pin_variants ""
 # }}} end pin variants
 source "${ISSM_DIR}/etc/environment.sh"
 source "$(dirname "${EXT_LIST}")/../../../lib/ext.sh"
@@ -172,6 +190,7 @@ ${KEY}"
 	# Resolve other packages of the same variant first (e.g., MUMPS_ROOT)
 	export EXT_VARIANT_DEFAULT="${VARIANT}"
 	case "${VARIANT}" in *-python) export EXT_VARIANT_DEFAULT="${VARIANT} ${VARIANT%-python}";; esac # Let 'dist-python' fall back to 'dist'
+	pin_variants "${VARIANT}"
 	source "${ISSM_DIR}/etc/environment.sh"
 	export_ext_deps
 
