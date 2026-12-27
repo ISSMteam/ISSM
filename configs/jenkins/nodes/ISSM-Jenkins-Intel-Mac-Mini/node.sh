@@ -16,9 +16,9 @@
 LIBGFORTRAN_ROOT="/opt/local/lib/gcc15"
 LIBGCC_ROOT="${LIBGFORTRAN_ROOT}/gcc/x86_64-apple-darwin21/15.3.0"
 
-LIBGFORTRAN_STATIC="${LIBGFORTRAN_ROOT}/libgfortran.a"
-LIBQUADMATH_STATIC="${LIBGFORTRAN_ROOT}/libquadmath.a"
-LIBGCC_STATIC="${LIBGCC_ROOT}/libgcc.a"
+export LIBGFORTRAN_STATIC="${LIBGFORTRAN_ROOT}/libgfortran.a"
+export LIBQUADMATH_STATIC="${LIBGFORTRAN_ROOT}/libquadmath.a"
+export LIBGCC_STATIC="${LIBGCC_ROOT}/libgcc.a"
 
 # Paths to external package workspaces.
 JENKINS_WORKSPACE="/Users/jenkins/workspace"
