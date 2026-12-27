@@ -22,7 +22,7 @@ EXT_PACKAGES="
     boost       dist        install-1.9-linux-static.sh
     dakota      dist        install-7.0-linux-static.sh
     curl        dist        install-7-linux-static.sh
-    hdf5        dist        install-2-static.sh
+    hdf5        dist        install-2-linux-static.sh
     netcdf      dist        install-4-mac-static.sh
     proj        dist        install-6-static.sh
     gdal        dist        install-3-linux-static.sh
