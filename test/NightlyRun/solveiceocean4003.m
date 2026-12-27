@@ -1,8 +1,8 @@
 function md=solveiceocean4003(md,solutionstring,varargin)
-%SOLVEICEOCEAN4003 - apply ice/ocean solution sequence for test4003 and test4004
+%SOLVEICEOCEAN4003 - apply ice/ocean solution sequence for tests 4002, 4003, and 4004
 %
 %   Writes the input files in md.cluster.executionpath and launches both ISSM and MITgcm.
-%   Used only by test4003 and test4004.
+%   Used only by tests 4002, 4003, and 4004.
 %
 %   Usage:
 %      md=solveiceocean4003(md,solutionstring,varargin)

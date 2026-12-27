@@ -1005,14 +1005,15 @@ if perform(org,'RunCoupledMITgcmISSM2'),
     md.groundingline.friction_interpolation='SubelementFriction2';
     md.timestepping.coupling_time=time_step;
     md.timestepping.time_step=time_step;
-    md.timestepping.final_time=final_time-time_step;
+    % End 3e-5 s early: otherwise rounding can add a tiny extra step, and ISSM waits forever for the ocean
+    md.timestepping.final_time=final_time-time_step-1e-12;
 	 md.transient.requested_outputs={'default','MaskOceanLevelset'};
     md.cluster.npocean=nPx*nPy;
     md.cluster.np=2;
     md.cluster.executionpath=[pwd '/run'];
     md.masstransport.requested_outputs={'default','BasalforcingsFloatingiceMeltingRate'};
 
-    md=solveiceocean(md,'Transient','runtimename',false);
+    md=solveiceocean4003(md,'Transient','runtimename',false);
 
 %   %eval(['!mpiexec -np ' int2str(md.cluster.np) ' ' md.cluster.codepath '/issm_ocean.exe TransientSolution ' pwd ' ' md.miscellaneous.name ' ']);
 %   eval(['!mpiexec -np ' int2str(md.cluster.np) ' ' md.cluster.codepath '/issm_ocean.exe TransientSolution ' pwd ' ' md.miscellaneous.name ' : -np ' int2str(nPx*nPy) ' ./mitgcmuv']);
