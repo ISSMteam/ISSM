@@ -35,6 +35,7 @@ rm -rf gdal-${VER}
 # members but only forward-declares GTiffJPEGOverviewDS, so any file that
 # instantiates the vector fails on older toolchains (e.g., Apple clang 14 /
 # MacOSX13.1 SDK). Include the complete type. No-op if already present.
+#
 GTIFFDATASET="src/frmts/gtiff/gtiffdataset.h"
 if [ -f "${GTIFFDATASET}" ]; then
 	if ! grep -q 'gtiffjpegoverviewds.h' "${GTIFFDATASET}"; then
@@ -53,6 +54,7 @@ fi
 # extensions, so '-std=c++11' (added for C++ extensions) leaks into the
 # C-only osgeo._gdalconst extension and clang rejects it. Give each extension
 # its own copy. No-op if already patched.
+#
 SETUPPY="src/swig/python/setup.py.in"
 if [ -f "${SETUPPY}" ]; then
 	if grep -q 'extra_compile_args=extra_compile_args,' "${SETUPPY}"; then
@@ -61,6 +63,28 @@ if [ -f "${SETUPPY}" ]; then
 	fi
 else
 	echo "WARNING: ${SETUPPY} not found; patch not applied" >&2
+fi
+
+# Patch: if MacPorts' libiconv is installed, assume the build picks up its
+# iconv.h (e.g., via C_INCLUDE_PATH/CPLUS_INCLUDE_PATH). That header renames 
+# iconv() to libiconv() and declares the input buffer as a non-const 'char **', 
+# which does not match the argument type GDAL derives from its configure check 
+# (against the SDK's libiconv) in port/cpl_recode_iconv.cpp. The cast is valid 
+# for either constness of the buffer. Also point CMake at MacPorts' libiconv so 
+# that the 'libiconv' symbol resolves at link time. No-op if already patched.
+#
+ICONV_CMAKE_ARGS=""
+if [ -f /opt/local/include/iconv.h ] && [ -f /opt/local/lib/libiconv.dylib ]; then
+    ICONV_SRC="src/port/cpl_recode_iconv.cpp"
+    if [ -f "${ICONV_SRC}" ]; then
+        if ! grep -q 'const_cast<char \*\*>(&pszSrcBuf)' "${ICONV_SRC}"; then
+            sed -i.bak 's|iconv(sConv, &pszSrcBuf,|iconv(sConv, const_cast<char **>(\&pszSrcBuf),|' "${ICONV_SRC}"
+            rm -f "${ICONV_SRC}.bak"
+        fi
+    else
+        echo "WARNING: ${ICONV_SRC} not found; patch not applied" >&2
+    fi
+    ICONV_CMAKE_ARGS="-DIconv_INCLUDE_DIR=/opt/local/include -DIconv_LIBRARY=/opt/local/lib/libiconv.dylib"
 fi
 
 # Configure
