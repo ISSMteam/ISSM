@@ -398,14 +398,14 @@ if perform(org,'RunCoupledMITgcmISSM'),
     namF='run/bathy_flat.bin';
     fid=fopen(namF,'w','b'); fwrite(fid,bathymetry,prec);fclose(fid);
     
-    draft=md.results.TransientSolution(end).Base;
-    draft=reshape(draft,[Nx+1,Ny+1]);
-    pos=ones(Nx+1,Ny+1);
-    pos(find(md.mask.ice_levelset>0))=0;
-    draft=draft.*pos;
-    draft=draft(1:Nx,1:Ny)+draft(2:end,1:Ny)+draft(1:Nx,2:end)+draft(2:end,2:end);
-    pos=pos(1:Nx,1:Ny)+pos(2:end,1:Ny)+pos(1:Nx,2:end)+pos(2:end,2:end);
-    draft(find(pos))=draft(find(pos))./pos(find(pos));
+    % Give MITgcm the same initial ice mass that ISSM will send it, i.e., the
+    % same interpolation and ice mask as OceanExchangeDatax.cpp. Otherwise the
+    % difference is applied as a spurious mass change in the first interval.
+    xc=lon(:); yc=lat(:);
+    mass=md.materials.rho_ice*InterpFromMeshToMesh2d(md.mesh.elements,md.mesh.long,md.mesh.lat,md.geometry.thickness,xc,yc,'default',0);
+    icemask=InterpFromMeshToMesh2d(md.mesh.elements,md.mesh.long,md.mesh.lat,md.mask.ice_levelset,xc,yc,'default',1);
+    mass(icemask>0)=0;
+    draft=reshape(-mass/rho_water,[Nx Ny]);
     namF='run/shelficeTopo.Lin.bin';
     fid=fopen(namF,'w','b'); fwrite(fid,draft,prec);fclose(fid);
     
@@ -454,15 +454,30 @@ if perform(org,'RunCoupledMITgcmISSM'),
 
     md.timestepping.coupling_time=1/24/365;          % 1 hour in decimal years
     md.timestepping.time_step=1/24/365;              % 1 hour in decimal years
-    md.timestepping.final_time=23/24/365;            % hour 23 in decimal years
+    % End 3e-5 s early: otherwise rounding can add a tiny extra step, and ISSM waits forever for the ocean
+    md.timestepping.final_time=23/24/365-1e-12;      % hour 23 in decimal years
     md.cluster.npocean=nPx*nPy;
     md.cluster.np=2;
     md.cluster.executionpath=[pwd '/run'];
     md.transient.requested_outputs={'default','MaskOceanLevelset'};
 
-    md=solveiceocean(md,'Transient','runtimename',false);
+    md=solveiceocean4003(md,'Transient','runtimename',false);
 
 %eval(['!mpiexec -np ' int2str(md.cluster.np) ' ' md.cluster.codepath '/issm_ocean.exe TransientSolution ' pwd ' ' md.miscellaneous.name ' ']);
 %eval(['!mpiexec -np ' int2str(md.cluster.np) ' ' md.cluster.codepath '/issm_ocean.exe TransientSolution ' pwd ' ' md.miscellaneous.name ' : -np ' int2str(nPx*nPy) ' ./mitgcmuv']);
 end
 % }}}
+
+%Fields and tolerances to track changes
+result=md.results.TransientSolution(end);
+field_names     ={'Vx','Vy','Thickness','Base','Surface','MaskOceanLevelset','FloatingiceMeltingRate'};
+field_tolerances={1e-9,1e-9,1e-10,1e-10,1e-10,1e-10,1e-7};
+field_values={...
+    (result.Vx),...
+    (result.Vy),...
+    (result.Thickness),...
+    (result.Base),...
+    (result.Surface),...
+    (result.MaskOceanLevelset),...
+    (result.BasalforcingsFloatingiceMeltingRate),...
+    };
