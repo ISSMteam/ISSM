@@ -34,6 +34,13 @@ VER="6.6.0"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gmt/install}"
 
+# Check for MacPorts distribution of libiconv
+if [ -f /opt/local/lib/libiconv.a ]; then
+    LIBICONV="/opt/local/lib/libiconv.a"
+else
+    LIBICONV="-liconv"
+fi
+
 # Multithreading support (requires GLIB; see note above)
 GMT_USE_GLIB_THREADS="${GMT_USE_GLIB_THREADS:-FALSE}"
 GLIB_CMAKE_ARGS=()
@@ -51,7 +58,7 @@ if [ "${GMT_USE_GLIB_THREADS}" == "TRUE" ]; then
     LIBPCRE=$(find /usr /opt -name libpcre2-8* 2>/dev/null | egrep -n libpcre2-8.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
     GLIB_CMAKE_ARGS=(
         -DGLIB_INCLUDE_DIRS="${GLIB_H_DIR};${GLIBCONFIG_H_DIR}"
-        -DGLIB_LIBRARY="${LIBGLIB} ${LIBGLIB_ROOT}/libgthread-2.0.a ${LIBINTL} -liconv ${LIBPCRE} -framework Foundation"
+        -DGLIB_LIBRARY="${LIBGLIB} ${LIBGLIB_ROOT}/libgthread-2.0.a ${LIBINTL} ${LIBICONV} ${LIBPCRE} -framework Foundation"
     )
 fi
 
@@ -60,7 +67,7 @@ fi
 # libsqlite3.tbd) and blosc_list_compressors(). Blosc in turn needs LZ4 and zstd.
 # They must be listed explicitly, as static libraries do not carry their own
 # dependencies.
-GDAL_EXTRA_LIBS="-lm ${HDF5_ROOT}/lib/libhdf5_hl.a ${HDF5_ROOT}/lib/libhdf5.a ${ZLIB_ROOT}/lib/libz.a -ldl /opt/local/lib/libsqlite3.a ${PROJ_ROOT}/lib/libproj.a /opt/local/lib/libblosc.a /opt/local/lib/liblz4.a /opt/local/lib/libzstd.a -liconv ${MPI_ROOT}/lib/libmpicxx.a -lc++" # See also patch for configuration file ./configs/${VER%.*}/static/cmake/modules/FindGDAL.cmake
+GDAL_EXTRA_LIBS="-lm ${HDF5_ROOT}/lib/libhdf5_hl.a ${HDF5_ROOT}/lib/libhdf5.a ${ZLIB_ROOT}/lib/libz.a -ldl /opt/local/lib/libsqlite3.a ${PROJ_ROOT}/lib/libproj.a /opt/local/lib/libblosc.a /opt/local/lib/liblz4.a /opt/local/lib/libzstd.a ${LIBICONV} ${MPI_ROOT}/lib/libmpicxx.a -lc++" # See also patch for configuration file ./configs/${VER%.*}/static/cmake/modules/FindGDAL.cmake
 NETCDF_EXTRA_LIBS="${CURL_ROOT}/lib/libcurl.a ${HDF5_ROOT}/lib/libhdf5_hl.a ${HDF5_ROOT}/lib/libhdf5.a ${ZLIB_ROOT}/lib/libz.a" # See also patch for configuration file ./configs/${VER%.*}/static/cmake/modules/FindNETCDF.cmake)
 
 # Environment

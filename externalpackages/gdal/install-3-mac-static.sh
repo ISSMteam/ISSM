@@ -67,7 +67,7 @@ fi
 # that the 'libiconv' symbol resolves at link time. No-op if already patched.
 #
 ICONV_CMAKE_ARGS=""
-if [ -f /opt/local/include/iconv.h ] && [ -f /opt/local/lib/libiconv.dylib ]; then
+if [ -f /opt/local/include/iconv.h ] && [ -f /opt/local/lib/libiconv.a ]; then
     ICONV_SRC="src/port/cpl_recode_iconv.cpp"
     if [ -f "${ICONV_SRC}" ]; then
         if ! grep -q 'const_cast<char \*\*>(&pszSrcBuf)' "${ICONV_SRC}"; then
@@ -77,7 +77,7 @@ if [ -f /opt/local/include/iconv.h ] && [ -f /opt/local/lib/libiconv.dylib ]; th
     else
         echo "WARNING: ${ICONV_SRC} not found; patch not applied" >&2
     fi
-    ICONV_CMAKE_ARGS="-DIconv_INCLUDE_DIR=/opt/local/include -DIconv_LIBRARY=/opt/local/lib/libiconv.dylib"
+    ICONV_CMAKE_ARGS="-DIconv_INCLUDE_DIR=/opt/local/include -DIconv_LIBRARY=/opt/local/lib/libiconv.a"
 fi
 
 # Configure
