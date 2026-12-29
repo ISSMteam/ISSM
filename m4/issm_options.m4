@@ -586,12 +586,12 @@ AC_DEFUN([ISSM_OPTIONS],[
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
                 elif test "${DAKOTA_VERSION}" == "7.0"; then
                     DAKOTAFLAGS="-DHAVE_CONFIG_H -DDISABLE_DAKOTA_CONFIG_H -DBOOST_DISABLE_ASSERTS -DBOOST_NO_CXX98_FUNCTION_BASE -D_HAS_AUTO_PTR_ETC=0 -DHAVE_UNISTD_H -DHAVE_SYSTEM -DHAVE_WORKING_FORK -DHAVE_WORKING_VFORK -DHAVE_SYS_WAIT_H -DDAKOTA_HAVE_MPI -DHAVE_SURFPACK -DHAVE_DAKOTA_SURROGATES -DDAKOTA_F90 -DHAVE_ACRO -DDAKOTA_UTILIB -DHAVE_APPROXNN -DHAVE_ADAPTIVE_SAMPLING -DHAVE_CONMIN -DHAVE_DDACE -DHAVE_DREAM -DHAVE_FSUDACE -DDAKOTA_HOPS -DHAVE_JEGA -DHAVE_NCSU -DHAVE_NL2SOL -DHAVE_NOMAD -DHAVE_OPTPP -DDAKOTA_OPTPP -DHAVE_ROL -DHAVE_PSUADE -DHAVE_AMPL"
-                    DAKOTALIB="-L${DAKOTA_ROOT}/lib -Wl,-rpath,${DAKOTA_ROOT}/lib -Wl,-rpath,${BOOST_ROOT}/lib -ldakota_src"
+                    DAKOTALIB="-L${DAKOTA_ROOT}/lib -Wl,-rpath,${DAKOTA_ROOT}/lib -ldakota_src"
                     if test -f "${DAKOTA_ROOT}/lib/libdakota_ir.*"; then
                         DAKOTALIB="${DAKOTALIB} -ldakota_ir"
                     fi
                     DAKOTALIB="${DAKOTALIB} -ldakota_parser_lib -ldakota_validation -ldakota_src_fortran -ldakota_util -ldakota_surrogates -lteuchosremainder -lteuchosnumerics -lteuchoscomm -lteuchosparameterlist -lteuchosparser -lteuchoscore -lpecos_util -lpecos_src -llhs -llhs_mods -llhs_mod -ldfftpack -lsparsegrid -lsurfpack -lsurfpack_fortran -lutilib -lcolin -linterfaces -lscolib -l3po -lpebbl -ltinyxml -lapproxnn -lconmin -lddace -ldream -lfsudace -lhopspack -ljega -ljega_fe -lmoga -lsoga -leutils -lutilities -lncsuopt -lcport -lnomad -loptpp -lpsuade -lamplsolver -lrol"
-                    DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
+                    DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -Wl,-rpath,${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
                     DAKOTALIB="${DAKOTALIB} ${BLASLAPACKLIB}"
                     AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
@@ -630,12 +630,12 @@ AC_DEFUN([ISSM_OPTIONS],[
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
                 elif test "${DAKOTA_VERSION}" == "7.0"; then
                     DAKOTAFLAGS="-DHAVE_CONFIG_H -DDISABLE_DAKOTA_CONFIG_H -DBOOST_DISABLE_ASSERTS -DBOOST_NO_CXX98_FUNCTION_BASE -D_HAS_AUTO_PTR_ETC=0 -DHAVE_UNISTD_H -DHAVE_SYSTEM -DHAVE_WORKING_FORK -DHAVE_WORKING_VFORK -DHAVE_SYS_WAIT_H -DDAKOTA_HAVE_MPI -DHAVE_SURFPACK -DHAVE_DAKOTA_SURROGATES -DDAKOTA_F90 -DHAVE_ACRO -DDAKOTA_UTILIB -DHAVE_APPROXNN -DHAVE_ADAPTIVE_SAMPLING -DHAVE_CONMIN -DHAVE_DDACE -DHAVE_DREAM -DHAVE_FSUDACE -DDAKOTA_HOPS -DHAVE_JEGA -DHAVE_NCSU -DHAVE_NL2SOL -DHAVE_NOMAD -DHAVE_OPTPP -DDAKOTA_OPTPP -DHAVE_ROL -DHAVE_PSUADE -DHAVE_AMPL"
-                    DAKOTALIB="-L${DAKOTA_ROOT}/lib -ldakota_src"
+                    DAKOTALIB="-L${DAKOTA_ROOT}/lib -Wl,-rpath,${DAKOTA_ROOT}/lib -ldakota_src"
                     if test -f "${DAKOTA_ROOT}/lib/libdakota_ir.*"; then
                         DAKOTALIB="${DAKOTALIB} -ldakota_ir"
                     fi
                     DAKOTALIB="${DAKOTALIB} -ldakota_parser_lib -ldakota_validation -ldakota_src_fortran -ldakota_util -ldakota_surrogates -lteuchosremainder -lteuchosnumerics -lteuchoscomm -lteuchosparameterlist -lteuchosparser -lteuchoscore -lpecos_util -lpecos_src -llhs -llhs_mods -llhs_mod -ldfftpack -lsparsegrid -lsurfpack -lsurfpack_fortran -lutilib -lcolin -linterfaces -lscolib -l3po -lpebbl -ltinyxml -lapproxnn -lconmin -lddace -ldream -lfsudace -lhopspack -ljega -ljega_fe -lmoga -lsoga -leutils -lutilities -lncsuopt -lcport -lnomad -loptpp -lpsuade -lamplsolver -lrol"
-                    DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
+                    DAKOTALIB="${DAKOTALIB} -L${BOOST_ROOT}/lib -Wl,-rpath,${BOOST_ROOT}/lib -lboost_filesystem -lboost_program_options -lboost_regex -lboost_serialization"
                     DAKOTALIB="${DAKOTALIB} ${BLASLAPACKLIB}"
                     AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
@@ -1358,10 +1358,10 @@ AC_DEFUN([ISSM_OPTIONS],[
     if test "x${HAVE_HDF5}" == "xyes"; then
         case "${host_os}" in
             *darwin*)
-                HDF5LIB="-L${HDF5_ROOT}/lib -lhdf5 -lhdf5_hl"
+                HDF5LIB="-L${HDF5_ROOT}/lib -Wl,-rpath,${HDF5_ROOT}/lib -lhdf5 -lhdf5_hl"
             ;;
             *linux*)
-                HDF5LIB="-L${HDF5_ROOT}/lib -lhdf5 -lhdf5_hl"
+                HDF5LIB="-L${HDF5_ROOT}/lib -Wl,-rpath,${HDF5_ROOT}/lib -lhdf5 -lhdf5_hl"
             ;;
             *mingw*)
                 HDF5LIB="-L${HDF5_ROOT}/lib -lhdf5 -lhdf5_hl"
