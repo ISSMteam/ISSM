@@ -596,7 +596,7 @@ AC_DEFUN([ISSM_OPTIONS],[
                     AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
                 else
-                    AC_MSG_ERROR([Dakota version not found or version (${DAKOTA_VERSION}) not supported!]);
+                    AC_MSG_ERROR([Dakota version not found or version ${DAKOTA_VERSION} not supported!]);
                 fi
             ;;
             *linux*)
@@ -640,7 +640,7 @@ AC_DEFUN([ISSM_OPTIONS],[
                     AC_DEFINE([DISABLE_DAKOTA_CONFIG_H], [1], [enabling DAKOTA_CONFIG_H])
                     AC_DEFINE([DAKOTA_HAVE_MPI], [1], [enabling Dakota with MPI])
                 else
-                    AC_MSG_ERROR([Dakota version not found or version (${DAKOTA_VERSION}) not supported!]);
+                    AC_MSG_ERROR([Dakota version not found or version ${DAKOTA_VERSION} not supported!]);
                 fi
             ;;
         esac
@@ -686,7 +686,7 @@ AC_DEFUN([ISSM_OPTIONS],[
                 DAKOTA_BUILD=0
             ;;
             *)
-                AC_MSG_ERROR([Dakota version (${DAKOTA_VERSION}) not supported!])
+                AC_MSG_ERROR([Dakota version ${DAKOTA_VERSION} not supported!])
             ;;
         esac
         AC_MSG_CHECKING(for Dakota major version)
