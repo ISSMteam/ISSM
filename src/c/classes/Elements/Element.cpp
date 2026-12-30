@@ -2830,6 +2830,7 @@ void       Element::LinearFloatingiceMeltingRate(){/*{{{*/
 	IssmDouble perturbation[MAXVERTICES];
 	IssmDouble values[MAXVERTICES];
 	IssmDouble time;
+	bool ispiecelinear=false;
 
 	parameters->FindParam(&time,TimeEnum);
 	parameters->FindParam(&deepwaterel,BasalforcingsDeepwaterElevationEnum,time);
@@ -2837,12 +2838,23 @@ void       Element::LinearFloatingiceMeltingRate(){/*{{{*/
 	parameters->FindParam(&upperwaterel,BasalforcingsUpperwaterElevationEnum,time);
 	parameters->FindParam(&upperwatermelt,BasalforcingsUpperwaterMeltingRateEnum,time);
 	_assert_(upperwaterel>deepwaterel);
+	parameters->FindParam(&ispiecelinear,BasalforcingsIsPiecewiseLinearEnum);
 
 	this->GetInputListOnVertices(&base[0],BaseEnum);
 	this->GetInputListOnVertices(&perturbation[0],BasalforcingsPerturbationMeltingRateEnum);
 	for(int i=0;i<NUM_VERTICES;i++){
 		if(base[i]>=upperwaterel){
-			values[i]=upperwatermelt;
+			if (ispiecelinear) {
+				if(base[i]>=0.){
+					values[i]=0.;
+				}
+				else {
+					values[i]=upperwatermelt*base[i]/upperwaterel;
+				}
+			}
+			else {
+				values[i]=upperwatermelt;
+			}
 		}
 		else if (base[i]<deepwaterel){
 			values[i]=deepwatermelt;

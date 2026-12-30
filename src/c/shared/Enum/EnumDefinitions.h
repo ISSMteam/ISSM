@@ -84,6 +84,7 @@ enum definitions{
 	BasalforcingsIsmip7TfDepthsEnum,
 	BasalforcingsIsmip7NumBasinsEnum,
 	BasalforcingsIsmip7GammaEnum,
+	BasalforcingsIsPiecewiseLinearEnum,
 	BasalforcingsLinearNumBasinsEnum,
 	BasalforcingsLinearNumBreaksEnum,
 	BasalforcingsLinearNumParamsEnum,

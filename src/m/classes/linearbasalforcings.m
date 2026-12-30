@@ -12,6 +12,7 @@ classdef linearbasalforcings
 		groundedice_melting_rate  = NaN;
 		perturbation_melting_rate = NaN;
 		geothermalflux            = NaN;
+		is_piecewiselinear		  = 0;
 	end
 	methods
 		function self = linearbasalforcings(varargin) % {{{
@@ -45,6 +46,7 @@ classdef linearbasalforcings
 			self.upperwater_melting_rate = 0.;
 			self.deepwater_elevation    = -800.;
 			self.upperwater_elevation   = -400.;
+			self.is_piecewiselinear		 = 0;
 
 		end % }}}
 		function md = checkconsistency(self,md,solution,analyses) % {{{
@@ -58,6 +60,7 @@ classdef linearbasalforcings
 				md = checkfield(md,'fieldname','basalforcings.deepwater_melting_rate','>=',0,'singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.upperwater_melting_rate','>=',0,'singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.deepwater_elevation','<','basalforcings.upperwater_elevation','singletimeseries',1);
+				md = checkfield(md,'fieldname','basalforcings.is_piecewiselinear','numel',1,'values',[0 1]);
 				md = checkfield(md,'fieldname','basalforcings.upperwater_elevation','<=',0,'singletimeseries',1);
 			end
 			if ismember('BalancethicknessAnalysis',analyses)
@@ -65,6 +68,7 @@ classdef linearbasalforcings
 				md = checkfield(md,'fieldname','basalforcings.deepwater_melting_rate','>=',0,'singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.upperwater_melting_rate','>=',0,'singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.deepwater_elevation','<','basalforcings.upperwater_elevation','singletimeseries',1);
+				md = checkfield(md,'fieldname','basalforcings.is_piecewiselinear','numel',1,'values',[0 1]);
 				md = checkfield(md,'fieldname','basalforcings.upperwater_elevation','<=',0,'singletimeseries',1);
 			end
 			if ismember('ThermalAnalysis',analyses) & ~(strcmp(solution,'TransientSolution') & md.transient.isthermal==0)
@@ -73,6 +77,7 @@ classdef linearbasalforcings
 				md = checkfield(md,'fieldname','basalforcings.upperwater_melting_rate','>=',0,'singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.deepwater_elevation','<','basalforcings.upperwater_elevation','singletimeseries',1);
 				md = checkfield(md,'fieldname','basalforcings.upperwater_elevation','<=',0,'singletimeseries',1);
+				md = checkfield(md,'fieldname','basalforcings.is_piecewiselinear','numel',1,'values',[0 1]);
 				md = checkfield(md,'fieldname','basalforcings.geothermalflux','NaN',1,'Inf',1,'timeseries',1,'>=',0);
 			end
 		end % }}}
@@ -86,6 +91,7 @@ classdef linearbasalforcings
 			fielddisplay(self,'groundedice_melting_rate','basal melting rate (positive if melting) [m/yr]');
 			fielddisplay(self,'perturbation_melting_rate','basal melting rate perturbation added to computed melting rate (positive if melting) [m/yr]');
 			fielddisplay(self,'geothermalflux','geothermal heat flux [W/m^2]');
+			fielddisplay(self,'is_piecewiselinear','use piecewise linear melting rate parameterization (1: true, 0: false)');
 
 		end % }}}
 		function marshall(self,prefix,md,fid) % {{{
@@ -100,6 +106,7 @@ classdef linearbasalforcings
 			WriteData(fid,prefix,'object',self,'fieldname','deepwater_elevation','format','DoubleMat','mattype',3,'name','md.basalforcings.deepwater_elevation','yts',md.constants.yts)
 			WriteData(fid,prefix,'object',self,'fieldname','upperwater_melting_rate','format','DoubleMat','mattype',3,'timeserieslength',2,'name','md.basalforcings.upperwater_melting_rate','scale',1./yts,'yts',md.constants.yts)
 			WriteData(fid,prefix,'object',self,'fieldname','upperwater_elevation','format','DoubleMat','mattype',3,'name','md.basalforcings.upperwater_elevation','yts',md.constants.yts)
+			WriteData(fid,prefix,'object',self,'fieldname','is_piecewiselinear','format','Boolean');
 		end % }}}
 	end
 end

@@ -83,6 +83,7 @@ syn keyword juliaConstC BasalforcingsIsmip7IsLocalEnum
 syn keyword juliaConstC BasalforcingsIsmip7TfDepthsEnum
 syn keyword juliaConstC BasalforcingsIsmip7NumBasinsEnum
 syn keyword juliaConstC BasalforcingsIsmip7GammaEnum
+syn keyword juliaConstC BasalforcingsIsPiecewiseLinearEnum
 syn keyword juliaConstC BasalforcingsLinearNumBasinsEnum
 syn keyword juliaConstC BasalforcingsLinearNumBreaksEnum
 syn keyword juliaConstC BasalforcingsLinearNumParamsEnum
