@@ -23,6 +23,7 @@ class linearbasalforcings(object):
             self.groundedice_melting_rate = float('NaN')
             self.perturbation_melting_rate = float('NaN')
             self.geothermalflux = float('NaN')
+            self.is_piecewiselinear = False
 
             # set defaults
             self.setdefaultparameters()
@@ -36,6 +37,7 @@ class linearbasalforcings(object):
             self.deepwater_elevation = 0.
             self.upperwater_melting_rate = 0.
             self.upperwater_elevation = 0.
+            self.is_piecewiselinear = False
 
             # Set defaults
             self.setdefaultparameters()
@@ -52,6 +54,7 @@ class linearbasalforcings(object):
         s += '{}\n'.format(fielddisplay(self, "groundedice_melting_rate", "basal melting rate (positive if melting) [m/yr]"))
         s += '{}\n'.format(fielddisplay(self, "perturbation_melting_rate", "perturbation applied to computed melting rate (positive if melting) [m/yr]"))
         s += '{}\n'.format(fielddisplay(self, "geothermalflux", "geothermal heat flux [W/m^2]"))
+        s += '{}\n'.format(fielddisplay(self, "is_piecewiselinear", "use piecewise linear melting rate parameterization (1: true, 0: false)"))
         return s
     # }}}
 
@@ -114,4 +117,5 @@ class linearbasalforcings(object):
         WriteData(fid, prefix, 'object', self, 'fieldname', 'deepwater_elevation', 'format', 'DoubleMat', 'mattype', 3, 'name', 'md.basalforcings.deepwater_elevation', 'yts', yts)
         WriteData(fid, prefix, 'object', self, 'fieldname', 'upperwater_melting_rate', 'format', 'DoubleMat', 'mattype', 3, 'timeserieslength', 2, 'name', 'md.basalforcings.upperwater_melting_rate', 'scale', 1. / yts, 'yts', yts)
         WriteData(fid, prefix, 'object', self, 'fieldname', 'upperwater_elevation', 'format', 'DoubleMat', 'mattype', 3, 'name', 'md.basalforcings.upperwater_elevation', 'yts', yts)
+        WriteData(fid, prefix, 'object', self, 'fieldname', 'is_piecewiselinear', 'format', 'Boolean')
     # }}}
