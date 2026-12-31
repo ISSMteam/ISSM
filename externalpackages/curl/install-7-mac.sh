@@ -35,6 +35,12 @@ cd src
 	--disable-manual \
 	--disable-verbose \
 	--with-zlib="${ZLIB_ROOT}" \
+	--without-zstd \
+	--without-libidn2 \
+	--without-nghttp2 \
+	--without-brotli \
+	--without-librtmp \
+	--without-libpsl \
 	--without-ssl
 
 # Compile and install

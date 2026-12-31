@@ -194,6 +194,14 @@ fi
 #								EXT_VARIANT_<SLUG> (falls back to 'standard');
 #								used when building external packages
 #
+# Priority: ISSM_EXT_ROOTS is ordered highest priority first (dist, then full,
+# then basic), and a root is only consulted if no higher-priority root has any
+# of the requested variants of the package. configs/jenkins/ext_driver.sh also
+# pins every package of the list it is building to that list's variants
+# (EXT_VARIANT_<SLUG>, '*-python' variants first), so a package of the list that
+# is not built yet is never replaced by a same-named package from a
+# lower-priority root.
+#
 # If nothing is found, the legacy location (<root>/<slug>/install) is returned,
 # so non-Jenkins setups that install into $ISSM_DIR/externalpackages keep
 # working. Prints the resolved path (which may not exist).

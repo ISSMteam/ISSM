@@ -8,20 +8,11 @@ VER="6.6.0"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gmt/install}"
 
-# Find certain libraries so we do not have to hardcode them
-#
-# TODO:
-# - Move this to etc/environment.sh
-#
-echo "Finding libgfortran..."
-LIBGFORTRAN=$(find /usr /opt -name libgfortran.* 2>/dev/null | egrep -n libgfortran.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
-LIBGFORTRAN_ROOT=${LIBGFORTRAN%/*}
-
 # Environment
 #
 export CC=mpicc
 export CFLAGS="${CFLAGS} -w"
-export LDFLAGS="-Wl,-rpath,'${GDAL_ROOT}/lib' -Wl,-rpath,'${NETCDF_ROOT}/lib'"
+export LDFLAGS="-Wl,-rpath,'${GDAL_ROOT}/lib' -Wl,-rpath,'${NETCDF_ROOT}/lib' -Wl,-rpath,'${HDF5_ROOT}/lib'"
 
 # Download source
 $ISSM_DIR/scripts/DownloadExternalPackage.sh "https://github.com/GenericMappingTools/gmt/archive/refs/tags/${VER}.tar.gz" "gmt-${VER}.tar.gz"

@@ -90,6 +90,7 @@ syn keyword cConstant BasalforcingsIsmip7IsLocalEnum
 syn keyword cConstant BasalforcingsIsmip7TfDepthsEnum
 syn keyword cConstant BasalforcingsIsmip7NumBasinsEnum
 syn keyword cConstant BasalforcingsIsmip7GammaEnum
+syn keyword cConstant BasalforcingsIsPiecewiseLinearEnum
 syn keyword cConstant BasalforcingsLinearNumBasinsEnum
 syn keyword cConstant BasalforcingsLinearNumBreaksEnum
 syn keyword cConstant BasalforcingsLinearNumParamsEnum

@@ -92,6 +92,7 @@ const char* EnumToStringx(int en){
 		case BasalforcingsIsmip7TfDepthsEnum : return "BasalforcingsIsmip7TfDepths";
 		case BasalforcingsIsmip7NumBasinsEnum : return "BasalforcingsIsmip7NumBasins";
 		case BasalforcingsIsmip7GammaEnum : return "BasalforcingsIsmip7Gamma";
+		case BasalforcingsIsPiecewiseLinearEnum : return "BasalforcingsIsPiecewiseLinear";
 		case BasalforcingsLinearNumBasinsEnum : return "BasalforcingsLinearNumBasins";
 		case BasalforcingsLinearNumBreaksEnum : return "BasalforcingsLinearNumBreaks";
 		case BasalforcingsLinearNumParamsEnum : return "BasalforcingsLinearNumParams";

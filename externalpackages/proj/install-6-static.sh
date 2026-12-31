@@ -22,7 +22,18 @@ export CXX=mpicxx
 #
 #	apt-get install sqlite3 libsqlite3-dev
 #
-export SQLITE3_LIBS="-lsqlite3"
+# NOTE:
+# - To link SQLite3 statically (so the distributable does not depend on
+#	MacPorts), -lsqlite3 is resolved against a directory that contains only the
+#	static library. Passing the path to libsqlite3.a directly does not work:
+#	libtool treats it as a convenience library and packs it into libproj.a as
+#	an archive member, which produces an unusable libproj.a.
+#
+SQLITE3_STATIC_DIR="${PWD}/sqlite3-static"
+rm -rf ${SQLITE3_STATIC_DIR}
+mkdir -p ${SQLITE3_STATIC_DIR}
+ln -s /opt/local/lib/libsqlite3.a ${SQLITE3_STATIC_DIR}/libsqlite3.a
+export SQLITE3_LIBS="-L${SQLITE3_STATIC_DIR} -lsqlite3"
 
 # Cleanup
 rm -rf ${PREFIX} src

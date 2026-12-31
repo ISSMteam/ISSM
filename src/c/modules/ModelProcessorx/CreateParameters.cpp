@@ -229,6 +229,7 @@ void CreateParameters(Parameters* parameters,IoModel* iomodel,char* rootpath,FIL
 			iomodel->FindConstant(&interp,"md.timestepping.interp_forcing");
 			iomodel->FindConstant(&cycle,"md.timestepping.cycle_forcing");
 			iomodel->FetchData(&transparam,&N,&M,"md.basalforcings.deepwater_melting_rate");
+			parameters->AddObject(iomodel->CopyConstantObject("md.basalforcings.is_piecewiselinear",BasalforcingsIsPiecewiseLinearEnum));
 			if(N==1){
 				_assert_(M==1);
 				parameters->AddObject(new DoubleParam(BasalforcingsDeepwaterMeltingRateEnum,transparam[0]));

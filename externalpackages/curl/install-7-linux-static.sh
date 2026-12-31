@@ -38,6 +38,7 @@ cd src
 	--without-nghttp2 \
 	--without-brotli \
 	--without-librtmp \
+	--without-libpsl \
 	--without-ssl
 
 # Compile and install

@@ -16,8 +16,8 @@ set -e
 #
 # TODO:
 # - Compile and link curl statically (issue with DAP and system libs on macOS 
-#	with more restrictive Gatekeeper; see also --disable-dap option in 
-#	configuration)
+#   with more restrictive Gatekeeper; see also --disable-dap option in 
+#   configuration)
 #
 
 # Constants
@@ -50,22 +50,28 @@ rm -rf netcdf-c-${VER}
 # Configure
 cd src
 cmake \
-	-DCMAKE_INSTALL_PREFIX="${PREFIX}" \
-	-DBUILD_SHARED_LIBS=OFF \
-	-DCMAKE_FIND_LIBRARY_SUFFIXES=".a" \
-	-DENABLE_NETCDF_4=ON \
-	-DENABLE_DAP=OFF \
-	-DENABLE_TESTS=OFF \
-	-DENABLE_PARALLEL4=ON \
-	-DENABLE_CDF5=ON \
-	-DENABLE_PARALLEL_TESTS=OFF \
-	-DH5Literate_vers=1
+    -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DCMAKE_FIND_LIBRARY_SUFFIXES=".a" \
+    -DENABLE_NETCDF_4=ON \
+    -DENABLE_DAP=OFF \
+    -DENABLE_TESTS=OFF \
+    -DENABLE_PARALLEL4=ON \
+    -DENABLE_CDF5=ON \
+    -DENABLE_PARALLEL_TESTS=OFF \
+    -DH5Literate_vers=1 \
+    -DHDF5_ROOT="${HDF5_ROOT}" \
+    -DHDF5_DIR="${HDF5_ROOT}/lib/cmake/hdf5" \
+    -DHDF5_USE_STATIC_LIBRARIES=ON \
+    -DBlosc_RELEASE_LIBRARY="/opt/local/lib/libblosc.a" \
+    -DZstd_RELEASE_LIBRARY="/opt/local/lib/libzstd.a" \
+    -DLIBXML2_LIBRARY="/opt/local/lib/libxml2.a"
 
 # Compile and install
 if [ $# -eq 0 ]; then
-	make
-	make install
+    make
+    make install
 else
-	make -j $1
-	make -j $1 install
+    make -j $1
+    make -j $1 install
 fi

@@ -2,22 +2,53 @@
 set -e
 
 
+# NOTE: After GMT version 6.0.0, we must build a shared copy of libgmt for our 
+# distributables as GMT moved from individual executables to a single 
+# executable with modules. For example,
+#
+#   gmtselect -> gmt select
+#
+# These modules are not compiled into the static version of libgmt (and likely) 
+# never will be.
+#
+# NOTE: GMT's optional multithreading support (the -x option of many modules) 
+# is DISABLED by default in this build. It requires GLIB (libglib-2.0, 
+# libgthread-2.0 and their dependencies libintl and libpcre2-8) to be available 
+# as STATIC libraries To build with multithreading support, install glib2 and 
+# pcre2, then run this script with,
+#
+#   GMT_USE_GLIB_THREADS=TRUE
+#
+# set in the environment. Without GLIB, the build fails at compile time with
+# "'glib.h' file not found" if threading is left enabled.
+#
+
 ## Constants
 #
 VER="6.6.0"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gmt/install}"
 
-# Find certain libraries so we do not have to hardcode them
-#
-# TODO:
-# - Move this to etc/environment.sh
-# - Test if -static-libgfortran flag will avoid all of this.
-# - Otherwise, refactor this to work with other gfortran installations.
-#
-echo "Finding libgfortran..."
-LIBGFORTRAN=$(find /usr -name libgfortran.* 2>/dev/null | egrep -n libgfortran.a | sed "s/[0-9]*://g" | head -1)
-LIBGFORTRAN_ROOT=${LIBGFORTRAN%/*}
+# Multithreading support (requires GLIB; see note above)
+GMT_USE_GLIB_THREADS="${GMT_USE_GLIB_THREADS:-FALSE}"
+GLIB_CMAKE_ARGS=()
+if [ "${GMT_USE_GLIB_THREADS}" == "TRUE" ]; then
+    echo "Finding libglib..."
+    LIBGLIB=$(find /usr -name libglib-2.0.* 2>/dev/null | egrep -n libglib-2.0.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
+    LIBGLIB_ROOT=${LIBGLIB%/*}
+    GLIB_H=$(find /usr -name glib.h 2>/dev/null | head -1)
+    GLIB_H_DIR=${GLIB_H%/*}
+    GLIBCONFIG_H=$(find /usr -name glibconfig.h 2>/dev/null | head -1)
+    GLIBCONFIG_H_DIR=${GLIBCONFIG_H%/*}
+    echo "Finding libintl..."
+    LIBINTL=$(find /usr -name libintl.* 2>/dev/null | egrep -n libintl.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
+    echo "Finding libpcre..."
+    LIBPCRE=$(find /usr -name libpcre2-8* 2>/dev/null | egrep -n libpcre2-8.a | egrep -v i386 | sed "s/[0-9]*://g" | head -1)
+    GLIB_CMAKE_ARGS=(
+        -DGLIB_INCLUDE_DIRS="${GLIB_H_DIR};${GLIBCONFIG_H_DIR}"
+        -DGLIB_LIBRARY="${LIBGLIB} ${LIBGLIB_ROOT}/libgthread-2.0.a ${LIBINTL} -liconv ${LIBPCRE}"
+    )
+fi
 
 GDAL_EXTRA_LIBS="-lm ${HDF5_ROOT}/lib/libhdf5_hl.a ${HDF5_ROOT}/lib/libhdf5.a ${ZLIB_ROOT}/lib/libz.a -ldl -lsqlite3 ${PROJ_ROOT}/lib/libproj.a ${MPI_ROOT}/lib/libmpicxx.a -lstdc++" # See also patch for configuration file ./configs/${VER%.*}/static/cmake/modules/FindGDAL.cmake; for some reason, needed to run `sudo ln -s /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libstdc++.so` after recent upgrades to make it so libstc++ is found
 NETCDF_EXTRA_LIBS="${CURL_ROOT}/lib/libcurl.a ${HDF5_ROOT}/lib/libhdf5_hl.a ${HDF5_ROOT}/lib/libhdf5.a ${ZLIB_ROOT}/lib/libz.a -ldl" # See also patch for configuration file ./configs/${VER%.*}/static/cmake/modules/FindNETCDF.cmake)
@@ -50,6 +81,15 @@ patch ./src/cmake/modules/FindGDAL.cmake < ./configs/${VER%.*}/static/cmake/modu
 patch ./src/cmake/modules/FindGSHHG.cmake < ./configs/${VER%.*}/static/cmake/modules/FindGSHHG.cmake.patch
 patch ./src/cmake/modules/FindNETCDF.cmake < ./configs/${VER%.*}/static/cmake/modules/FindNETCDF.cmake.patch
 
+# Disable multithreading unless GLIB is available (see note above)
+if [ "${GMT_USE_GLIB_THREADS}" != "TRUE" ]; then
+    sed -i.orig "s/^set (GMT_USE_THREADS TRUE)/set (GMT_USE_THREADS FALSE)/" ./src/cmake/ConfigUser.cmake
+    if ! grep -q "^set (GMT_USE_THREADS FALSE)" ./src/cmake/ConfigUser.cmake; then
+        echo "ERROR: could not disable GMT_USE_THREADS in ConfigUser.cmake" >&2
+        exit 1
+    fi
+fi
+
 # Configure
 cd src
 mkdir build
@@ -64,11 +104,11 @@ cd build
 #
 cmake \
 	-DCMAKE_INSTALL_PREFIX="${PREFIX}" \
-	-DBLAS_LIBRARIES="${BLAS_ROOT}/lib/libfblas.a;-L${LIBGFORTRAN_ROOT};-lgfortran" \
+	-DBLAS_LIBRARIES="${BLAS_ROOT}/lib/libfblas.a;${LIBGFORTRAN_STATIC};${LIBQUADMATH_STATIC};${LIBGCC_STATIC}" \
 	-DCURL_INCLUDE_DIR="${CURL_ROOT}/include" \
 	-DCURL_LIBRARY="${CURL_ROOT}/lib/libcurl.a" \
 	-DGDAL_EXTRA_LIBS="${GDAL_EXTRA_LIBS}" \
-	-DLAPACK_LIBRARIES="${LAPACK_ROOT}/lib/libflapack.a;-L${LIBGFORTRAN_ROOT};-lgfortran" \
+	-DLAPACK_LIBRARIES="${LAPACK_ROOT}/lib/libflapack.a;${LIBGFORTRAN_STATIC};${LIBQUADMATH_STATIC};${LIBGCC_STATIC}" \
 	-DNETCDF_EXTRA_LIBS="${NETCDF_EXTRA_LIBS}" \
 	..
 
