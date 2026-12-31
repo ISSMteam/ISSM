@@ -936,7 +936,7 @@ void       Tria::CalvingCrevasseDepth(){/*{{{*/
 void       Tria::CalvingRateLevermann(){/*{{{*/
 
 	IssmDouble  strainparallel;
-	IssmDouble  propcoeff,bed;
+	IssmDouble  propcoeff,bed,sealevel;
 	IssmDouble  strainperpendicular;
 	IssmDouble  calvingrate[NUMVERTICES];
 
@@ -945,6 +945,7 @@ void       Tria::CalvingRateLevermann(){/*{{{*/
 	Input *strainparallel_input      = this->GetInput(StrainRateparallelEnum);      _assert_(strainparallel_input);
 	Input *strainperpendicular_input = this->GetInput(StrainRateperpendicularEnum); _assert_(strainperpendicular_input);
 	Input *levermanncoeff_input      = this->GetInput(CalvinglevermannCoeffEnum);   _assert_(levermanncoeff_input);
+	Input *sl_input                  = this->GetInput(SealevelEnum);                _assert_(sl_input);
 
 	/* Start looping on the number of vertices: */
 	GaussTria gauss;
@@ -956,9 +957,10 @@ void       Tria::CalvingRateLevermann(){/*{{{*/
 		strainperpendicular_input->GetInputValue(&strainperpendicular,&gauss);
 		levermanncoeff_input->GetInputValue(&propcoeff,&gauss);
 		bs_input->GetInputValue(&bed,&gauss);
+		sl_input->GetInputValue(&sealevel,&gauss);
 
 		/*Calving rate proportionnal to the positive product of the strain rate along the ice flow direction and the strain rate perpendicular to the ice flow */
-		if(strainparallel>0. && strainperpendicular>0. && bed<=0.){
+		if(strainparallel>0. && strainperpendicular>0. && bed<=sealevel){
 			calvingrate[iv]=propcoeff*strainparallel*strainperpendicular;
 		}
 		else
@@ -975,7 +977,7 @@ void       Tria::CalvingPollard(){/*{{{*/
 	IssmDouble calvingrate[NUMVERTICES];
 	IssmDouble xyz_list[NUMVERTICES][3];
 	IssmDouble dvx[2], dvy[2];
-	IssmDouble B, n, H, bed, vx, vy, vel, smb;
+	IssmDouble B, n, H, bed, sealevel, vx, vy, vel, smb;
 	IssmDouble ds, db, da, dt, dw, r, R;
 
 	if(!IsIceInElement()){
@@ -1000,6 +1002,7 @@ void       Tria::CalvingPollard(){/*{{{*/
 	Input *n_input   = this->GetInput(MaterialsRheologyNEnum);    _assert_(n_input);
 	Input *H_input   = this->GetInput(ThicknessEnum);             _assert_(H_input);
 	Input *smb_input = this->GetInput(SmbMassBalanceEnum);        _assert_(smb_input);
+	Input *sl_input  = this->GetInput(SealevelEnum);              _assert_(sl_input);
 
 	/* Start looping on the number of vertices: */
 	GaussTria gauss;
@@ -1008,9 +1011,10 @@ void       Tria::CalvingPollard(){/*{{{*/
 
 		/* Get the value we need*/
 		bs_input->GetInputValue(&bed,&gauss);
+		sl_input->GetInputValue(&sealevel,&gauss);
 
 		/*Only calve if bed is below sea level, as always*/
-		if(bed<=0.){
+		if(bed<=sealevel){
 
 			/*Get Triangle node coordinates*/
 			::GetVerticesCoordinates(&xyz_list[0][0],vertices,NUMVERTICES);

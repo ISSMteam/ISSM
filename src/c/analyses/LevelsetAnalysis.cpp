@@ -131,6 +131,7 @@ void LevelsetAnalysis::UpdateElements(Elements* elements,Inputs* inputs,IoModel*
 			iomodel->ConstantToInput(inputs,elements,0.,CalvingrateyEnum,P1Enum);
 			break;
 		case CalvingHabEnum:
+			iomodel->FetchDataToInput(inputs,elements,"md.geometry.bed",BedEnum);
 			iomodel->FetchDataToInput(inputs,elements,"md.calving.flotation_fraction",CalvingHabFractionEnum);
 			iomodel->ConstantToInput(inputs,elements,0.,CalvingratexEnum,P1Enum);
 			iomodel->ConstantToInput(inputs,elements,0.,CalvingrateyEnum,P1Enum);
@@ -863,7 +864,7 @@ void           LevelsetAnalysis::UpdateConstraints(FemModel* femmodel){/*{{{*/
    if(calvinglaw==CalvingHabEnum){
 
 		/*Intermediaries*/
-		IssmDouble  thickness,water_depth,distance,hab_fraction;
+		IssmDouble  thickness,water_depth,sealevel,distance,hab_fraction;
 
 		/*Loop over all elements of this partition*/
 		for(Object* & object : femmodel->elements->objects){
@@ -876,6 +877,7 @@ void           LevelsetAnalysis::UpdateConstraints(FemModel* femmodel){/*{{{*/
 			Gauss*   gauss              = element->NewGauss();
 			Input*   H_input            = element->GetInput(ThicknessEnum); _assert_(H_input);
 			Input*   bed_input          = element->GetInput(BedEnum); _assert_(bed_input);
+			Input*   sl_input           = element->GetInput(SealevelEnum); _assert_(sl_input);
 			Input*   hab_fraction_input = element->GetInput(CalvingHabFractionEnum); _assert_(hab_fraction_input);
 			Input*   dis_input           = element->GetInput(DistanceToCalvingfrontEnum); _assert_(dis_input);
 
@@ -887,10 +889,11 @@ void           LevelsetAnalysis::UpdateConstraints(FemModel* femmodel){/*{{{*/
 
 				H_input->GetInputValue(&thickness,gauss);
 				bed_input->GetInputValue(&water_depth,gauss);
+				sl_input->GetInputValue(&sealevel,gauss);
 				dis_input->GetInputValue(&distance,gauss);
 				hab_fraction_input->GetInputValue(&hab_fraction,gauss);
 
-				if(thickness<((rho_water/rho_ice)*(1+hab_fraction)*-water_depth) && fabs(distance)<mig_max*dt){
+				if(thickness<((rho_water/rho_ice)*(1+hab_fraction)*(sealevel-water_depth)) && fabs(distance)<mig_max*dt){
 					node->ApplyConstraint(0,+1.);
 				}
 				else {
