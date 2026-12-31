@@ -14,7 +14,7 @@ IssmDouble PddSurfaceMassBalanceSicopolis(IssmDouble* monthlytemperatures, IssmD
 				 IssmDouble* melt, IssmDouble* accu, IssmDouble* melt_star, IssmDouble* t_ampl, IssmDouble* p_ampl,
 				 IssmDouble yts, IssmDouble s, IssmDouble desfac,
 				 IssmDouble s0t, IssmDouble s0p, IssmDouble rlaps,
-				 IssmDouble rho_water,IssmDouble rho_ice,IssmDouble pdd_fac_ice,IssmDouble pdd_fac_snow){
+				 IssmDouble rho_freshwater,IssmDouble rho_ice,IssmDouble pdd_fac_ice,IssmDouble pdd_fac_snow){
 
   int			imonth;				// month counter
   IssmDouble B;					// output: surface mass balance (m/a IE), melt+accumulation
@@ -32,7 +32,7 @@ IssmDouble PddSurfaceMassBalanceSicopolis(IssmDouble* monthlytemperatures, IssmD
   IssmDouble Pmax = 0.6;
   IssmDouble inv_twelve=1./12.; 
 
-  sconv=(rho_water/rho_ice);		//rhow_rain/rhoi
+  sconv=(rho_freshwater/rho_ice);		//rhow_rain/rhoi
 
   pdd_fac_snow=pdd_fac_snow*(0.001*365)*sconv; // (mm WE)/(d*deg C) --> (m IE)/(a*deg C)
   pdd_fac_ice=pdd_fac_ice*(0.001*365)*sconv; // (mm WE)/(d*deg C) --> (m IE)/(a*deg C)

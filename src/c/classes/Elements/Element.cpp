@@ -3698,7 +3698,7 @@ void       Element::PositiveDegreeDay(IssmDouble* pdds,IssmDouble* pds,IssmDoubl
 	IssmDouble avgM = 0.0;
 	IssmDouble avgSMB = 0.0;
 	IssmDouble avgP = 0.0;
-	IssmDouble rho_water,rho_ice,desfac,rlaps,rlapslgm;
+	IssmDouble rho_freshwater,rho_ice,desfac,rlaps,rlapslgm;
 	IssmDouble TdiffTime,sealevTime;
 	IssmDouble mavg=1./12.; //factor for monthly average
 
@@ -3709,7 +3709,7 @@ void       Element::PositiveDegreeDay(IssmDouble* pdds,IssmDouble* pds,IssmDoubl
 	this->GetInputValue(&isinitialized,SmbIsInitializedEnum);
 
 	/*Get material parameters :*/
-	rho_water=this->FindParam(MaterialsRhoSeawaterEnum);
+	rho_freshwater=this->FindParam(MaterialsRhoFreshwaterEnum);
 	rho_ice=this->FindParam(MaterialsRhoIceEnum);
 
 	/*Get some pdd parameters*/
@@ -3791,7 +3791,7 @@ void       Element::PositiveDegreeDay(IssmDouble* pdds,IssmDouble* pds,IssmDoubl
 		agd[iv]=PddSurfaceMassBalance(&monthlytemperatures[iv*12], &monthlyprec[iv*12],
 					pdds, pds, &melt[iv], &accu[iv], signorm, yts, h[iv], s[iv],
 					desfac, s0t[iv], s0p[iv],rlaps,rlapslgm,TdiffTime,sealevTime,
-					pddsnowfac,pddicefac,rho_water,rho_ice);
+					pddsnowfac,pddicefac,rho_freshwater,rho_ice);
 		/*Get yearlytemperatures */
 		for(int month=0;month<12;month++) {
 			yearlytemperatures[iv]=yearlytemperatures[iv]+(monthlytemperatures[iv*12+month]+273.15)*mavg; // Has to be in Kelvin
@@ -3941,7 +3941,7 @@ void       Element::PositiveDegreeDaySicopolis(bool isfirnwarming){/*{{{*/
 	IssmDouble* smbcorr=xNew<IssmDouble>(NUM_VERTICES); // surface mass balance correction; will be added after pdd call
 	IssmDouble* p_ampl=xNew<IssmDouble>(NUM_VERTICES_MONTHS_PER_YEAR);	// precip anomaly, [iv*12+month]
 	IssmDouble* t_ampl=xNew<IssmDouble>(NUM_VERTICES_MONTHS_PER_YEAR);	// temperature anomaly, [iv*12+month]
-	IssmDouble rho_water,rho_ice,desfac,rlaps;
+	IssmDouble rho_freshwater,rho_ice,desfac,rlaps;
 	IssmDouble pdd_fac_ice,pdd_fac_snow;
 	IssmDouble inv_twelve=1./12.;								//factor for monthly average
 	IssmDouble time,yts;
@@ -3950,7 +3950,7 @@ void       Element::PositiveDegreeDaySicopolis(bool isfirnwarming){/*{{{*/
 	this->GetVerticesLidList(&vertexlids[0]);
 
 	/*Get material parameters :*/
-	rho_water=this->FindParam(MaterialsRhoSeawaterEnum);
+	rho_freshwater=this->FindParam(MaterialsRhoFreshwaterEnum);
 	rho_ice=this->FindParam(MaterialsRhoIceEnum);
 
 	/*Get parameters for height corrections*/
@@ -3967,7 +3967,7 @@ void       Element::PositiveDegreeDaySicopolis(bool isfirnwarming){/*{{{*/
 
 	/* Set parameters for finrnwarming */
 	IssmDouble MU_0         = 9.7155; //Firn-warming correction, in (d*deg C)/(mm WE)
-	IssmDouble mu           = MU_0*(1000.0*86400.0)*(rho_ice/rho_water);   // (d*deg C)/(mm WE) --> (s*deg C)/(m IE)
+	IssmDouble mu           = MU_0*(1000.0*86400.0)*(rho_ice/rho_freshwater);   // (d*deg C)/(mm WE) --> (s*deg C)/(m IE)
 
 	/*Get inputs*/
 	DatasetInput* dinput =this->GetDatasetInput(SmbMonthlytemperaturesEnum); _assert_(dinput);
@@ -4034,11 +4034,11 @@ void       Element::PositiveDegreeDaySicopolis(bool isfirnwarming){/*{{{*/
 	for (int iv = 0; iv<NUM_VERTICES; iv++){
 		smb[iv]=PddSurfaceMassBalanceSicopolis(&monthlytemperatures[iv*12], &monthlyprec[iv*12],
 					&melt[iv], &accu[iv], &melt_star[iv], &t_ampl[iv*12], &p_ampl[iv*12], yts, s[iv],
-					desfac, s0t[iv], s0p[iv],rlaps,rho_water,rho_ice,pdd_fac_ice,pdd_fac_snow);
+					desfac, s0t[iv], s0p[iv],rlaps,rho_freshwater,rho_ice,pdd_fac_ice,pdd_fac_snow);
 
 		/*PddSurfaceMassBalanceSicopolis returns runoff (meltwater + excess rain) in m ice eq. s-1 as "melt".
-		 * Convert back to m water eq. s-1 with the same density used there to convert precip (rho_water)*/
-		runoff[iv] = max(melt[iv],0.)*rho_ice/rho_water;
+		 * Convert back to m water eq. s-1 with the same density used there to convert precip (rho_freshwater)*/
+		runoff[iv] = max(melt[iv],0.)*rho_ice/rho_freshwater;
 
 		/* make correction */
 		smb[iv] = smb[iv]+smbcorr[iv];
@@ -4176,7 +4176,7 @@ void       Element::PositiveDegreeDayFast(bool isfirnwarming){/*{{{*/
 	IssmDouble* smbcorr=xNew<IssmDouble>(NUM_VERTICES); // surface mass balance correction; will be added after pdd call
 	IssmDouble* p_ampl=xNew<IssmDouble>(NUM_VERTICES);	// precip anomaly
 	IssmDouble* t_ampl=xNew<IssmDouble>(NUM_VERTICES);	// remperature anomaly
-	IssmDouble rho_water,rho_ice,desfac,rlaps;
+	IssmDouble rho_freshwater,rho_ice,desfac,rlaps;
 	IssmDouble pdd_fac_ice,pdd_fac_snow;
 	IssmDouble inv_twelve=1./12.;								//factor for monthly average
 	IssmDouble time,yts;
@@ -4185,7 +4185,7 @@ void       Element::PositiveDegreeDayFast(bool isfirnwarming){/*{{{*/
 	this->GetVerticesLidList(&vertexlids[0]);
 
 	/*Get material parameters :*/
-	rho_water=this->FindParam(MaterialsRhoSeawaterEnum);
+	rho_freshwater=this->FindParam(MaterialsRhoFreshwaterEnum);
 	rho_ice=this->FindParam(MaterialsRhoIceEnum);
 
 	/*Get parameters for height corrections*/
@@ -4202,7 +4202,7 @@ void       Element::PositiveDegreeDayFast(bool isfirnwarming){/*{{{*/
 
 	/* Set parameters for finrnwarming */
 	IssmDouble MU_0         = 9.7155; //Firn-warming correction, in (d*deg C)/(mm WE)
-	IssmDouble mu           = MU_0*(1000.0*86400.0)*(rho_ice/rho_water);   // (d*deg C)/(mm WE) --> (s*deg C)/(m IE)
+	IssmDouble mu           = MU_0*(1000.0*86400.0)*(rho_ice/rho_freshwater);   // (d*deg C)/(mm WE) --> (s*deg C)/(m IE)
 
 	/*Get inputs*/
 	DatasetInput* dinput =this->GetDatasetInput(SmbMonthlytemperaturesEnum); _assert_(dinput);
@@ -4233,7 +4233,7 @@ void       Element::PositiveDegreeDayFast(bool isfirnwarming){/*{{{*/
 	for (int iv = 0; iv<NUM_VERTICES; iv++){
 		smb[iv]=PddSurfaceMassBalanceFast(&monthlytemperatures[iv*12], &monthlyprec[iv*12],
 					&melt[iv], &accu[iv], &melt_star[iv], &t_ampl[iv], &p_ampl[iv], yts, s[iv],
-					desfac, s0t[iv], s0p[iv],rlaps,rho_water,rho_ice,pdd_fac_ice,pdd_fac_snow);
+					desfac, s0t[iv], s0p[iv],rlaps,rho_freshwater,rho_ice,pdd_fac_ice,pdd_fac_snow);
 
 		/* make correction */
 		smb[iv] = smb[iv]+smbcorr[iv];
@@ -4483,7 +4483,7 @@ void       Element::SmbDebrisEvatt(){/*{{{*/
 	IssmDouble* s0t=xNew<IssmDouble>(NUM_VERTICES);
 	IssmDouble* snowheight=xNew<IssmDouble>(NUM_VERTICES);
 	IssmDouble* debriscover=xNew<IssmDouble>(NUM_VERTICES);
-	IssmDouble rho_water,rho_ice,Tf,debris,debris_here;
+	IssmDouble rho_freshwater,rho_ice,Tf,debris,debris_here;
 	IssmDouble qlaps,rlaps,dsgrad,dlgrad,windspeedgrad,humiditygrad;
 	IssmDouble time,yts,lambda;
 	IssmDouble DailyMelt,CleanIceDailyMelt, CumDailyMelt=0,CleanIceMelt,CumDailySummerMelt=0;
@@ -4515,9 +4515,9 @@ void       Element::SmbDebrisEvatt(){/*{{{*/
 	IssmDouble* icethickness   = xNew<IssmDouble>(NUM_VERTICES);
 
 	/*Get material parameters :*/
-	rho_water=this->FindParam(MaterialsRhoSeawaterEnum);
+	rho_freshwater=this->FindParam(MaterialsRhoFreshwaterEnum);
 	rho_ice=this->FindParam(MaterialsRhoIceEnum);
-	IssmDouble sconv=(rho_water/rho_ice); 
+	IssmDouble sconv=(rho_freshwater/rho_ice); 
 	Tf=this->FindParam(MaterialsMeltingpointEnum);
 
 	/*Get parameters for height corrections*/
