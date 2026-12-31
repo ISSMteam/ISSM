@@ -1,10 +1,8 @@
 #!/bin/bash
 set -eu
 
-
 ## Constants
-#
-VER="2.7"
+VER="2.9"
 
 PREFIX="${PREFIX:-${ISSM_DIR}/externalpackages/gsl/install}" # Set to location where external package should be installed
 
