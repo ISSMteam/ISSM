@@ -33,6 +33,7 @@ void thermal_core(FemModel* femmodel){
 
 	if(isenthalpy){
 		femmodel->InputMakeDiscontinuous(BasalforcingsGroundediceMeltingRateEnum);
+		femmodel->InputMakeDiscontinuous(WatercolumnEnum);
 		enthalpy_analysis = new EnthalpyAnalysis();
 		enthalpy_analysis->Core(femmodel);
 		delete enthalpy_analysis;

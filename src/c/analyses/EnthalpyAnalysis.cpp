@@ -418,7 +418,7 @@ void           EnthalpyAnalysis::ComputeBasalMeltingrate(Element* element){/*{{{
 	int finite_element = element->GetElementType(); if(finite_element==P1Enum) finite_element = P1DGEnum;
 	if(dt!=0.){
 		element->AddInput(enthalpy_enum,enthalpies,finite_element);
-		element->AddInput(WatercolumnEnum,watercolumns,finite_element);
+		element->AddInput(WatercolumnEnum,watercolumns,P1DGEnum);
 	}
 	element->AddInput(BasalforcingsGroundediceMeltingRateEnum,basalmeltingrates,P1DGEnum);
 
@@ -1041,8 +1041,7 @@ void				EnthalpyAnalysis::DrainageUpdateWatercolumn(FemModel* femmodel){/*{{{*/
 		for(k=0;k<numbasalnodes;k++){
 			watercolumn[basalnodeindices[k]]+=dt*drainage_int[basalnodeindices[k]];
 		}
-		int finite_element = element->GetElementType(); if(finite_element==P1Enum) finite_element = P1DGEnum;
-		element->AddInput(WatercolumnEnum, watercolumn,finite_element);
+		element->AddInput(WatercolumnEnum, watercolumn,P1DGEnum);
 
 		xDelete<IssmDouble>(watercolumn);
 		xDelete<IssmDouble>(drainage_int);
