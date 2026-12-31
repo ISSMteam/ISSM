@@ -23,7 +23,7 @@ class frictionweertman(object):
     # }}}
 
     def __repr__(self):  # {{{
-        string = "Weertman sliding law parameters: Sigma_b = C^(- 1 / m) * |u_b|^(1 / m - 1) * u_b"
+        string = "Weertman sliding law parameters: Sigma_b = C^2 * |u_b|^(1 / m - 1) * u_b"
 
         string = "%s\n%s" % (string, fielddisplay(self, "C", "friction coefficient [SI]"))
         string = "%s\n%s" % (string, fielddisplay(self, "m", "m exponent"))
@@ -58,7 +58,7 @@ class frictionweertman(object):
 
     def marshall(self, prefix, md, fid):  # {{{
         WriteData(fid, prefix, 'name', 'md.friction.law', 'data', 2, 'format', 'Integer')
-        WriteData(fid, prefix, 'class', 'friction', 'object', self, 'fieldname', 'C', 'format', 'DoubleMat', 'mattype', 1)
+        WriteData(fid, prefix, 'class', 'friction', 'object', self, 'fieldname', 'C', 'format', 'DoubleMat', 'mattype', 1, 'timeserieslength', md.mesh.numberofvertices + 1, 'yts', md.constants.yts)
         WriteData(fid, prefix, 'class', 'friction', 'object', self, 'fieldname', 'm', 'format', 'DoubleMat', 'mattype', 2)
         WriteData(fid, prefix, 'class', 'friction', 'object', self, 'fieldname', 'linearize', 'format', 'Integer')
     # }}}
