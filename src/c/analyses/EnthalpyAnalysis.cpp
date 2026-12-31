@@ -380,9 +380,9 @@ void           EnthalpyAnalysis::ComputeBasalMeltingrate(Element* element){/*{{{
 			friction->GetBasalSlidingSpeeds(&vx, &vy, &vz, gauss);
 			basalfriction=alpha2*(vx*vx + vy*vy + vz*vz);
 			geothermalflux_input->GetInputValue(&geothermalflux,gauss);
-			/* -Mb= Fb-(q-q_geo)/((1-w)*L*rho), and (1-w)*rho=rho_ice, cf Aschwanden 2012, eqs.1, 2, 66*/
+			/* -Mb= Fb-(q-q_geo)/((1-w)*L*rho), and (1-w)*rho=rho_ice; the melt rate is in m/s of water (rho_water), cf Aschwanden 2012, eqs.1, 2, 66*/
 			heating[is]=(heatflux+basalfriction+geothermalflux);
-			meltingrate_enthalpy[is]=heating[is]/(latentheat*rho_ice); // m/s water equivalent
+			meltingrate_enthalpy[is]=heating[is]/(latentheat*rho_water); // m/s water equivalent
 		}
 	}/*}}}*/
 
@@ -395,7 +395,7 @@ void           EnthalpyAnalysis::ComputeBasalMeltingrate(Element* element){/*{{{
 				lambda = -watercolumns[nodedown]/(dt*meltingrate_enthalpy[is]); _assert_(lambda>=0.); _assert_(lambda<1.);
 				watercolumns[nodedown]=0.;
 				basalmeltingrates[nodedown]=lambda*meltingrate_enthalpy[is]; // restrict freeze on only to size of watercolumn
-				enthalpies[nodedown]+=(1.-lambda)*dt/yts*meltingrate_enthalpy[is]*latentheat*rho_ice; // use rest of energy to cool down base: dE=L*m, m=(1-lambda)*meltingrate*rho_ice
+				enthalpies[nodedown]+=(1.-lambda)*dt/yts*meltingrate_enthalpy[is]*latentheat*rho_water; // use rest of energy to cool down base: dE=L*m, m=(1-lambda)*meltingrate*rho_water
 			}
 			else{
 				basalmeltingrates[nodedown]=meltingrate_enthalpy[is];
