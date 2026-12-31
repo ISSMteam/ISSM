@@ -208,7 +208,7 @@ class initialization(object):
         self.sediment_head = project3d(md, 'vector', self.sediment_head, 'type', 'node', 'layer', 1)
         self.epl_head = project3d(md, 'vector', self.epl_head, 'type', 'node', 'layer', 1)
         self.epl_thickness = project3d(md, 'vector', self.epl_thickness, 'type', 'node', 'layer', 1)
-        self.sealevel = project3d(md, 'vector', self.sealevel, 'type', 'node', 'layer', 1)
+        self.sealevel = project3d(md, 'vector', self.sealevel, 'type', 'node')
         self.bottompressure = project3d(md, 'vector', self.bottompressure, 'type', 'node', 'layer', 1)
         self.dsl = project3d(md, 'vector', self.dsl, 'type', 'node', 'layer', 1)
         self.str = project3d(md, 'vector', self.str, 'type', 'node', 'layer', 1)

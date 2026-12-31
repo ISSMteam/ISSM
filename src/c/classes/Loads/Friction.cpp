@@ -784,7 +784,7 @@ void Friction::GetAlpha2WaterLayer(IssmDouble* palpha2, Gauss* gauss){/*{{{*/
 	s=1./drag_p;
 
 	//From base and thickness, compute effective pressure when drag is viscous:
-	if(base>0) base=0;
+	if(base>sealevel) base=sealevel;
 	if(water_layer==0) Neff=gravity*rho_ice*thickness+gravity*rho_water*(base-sealevel);
 	else if(water_layer>0) Neff=gravity*rho_ice*thickness*F;
 	else _error_("negative water layer thickness");

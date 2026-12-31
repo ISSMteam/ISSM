@@ -3996,7 +3996,8 @@ ElementVector* StressbalanceAnalysis::CreatePVectorHOFront(Element* element){/*{
 	/*Initialize gauss points*/
 	IssmDouble zmax=xyz_list[0*3+(dim-1)]; for(int i=1;i<numvertices;i++) if(xyz_list[i*3+(dim-1)]>zmax) zmax=xyz_list[i*3+(dim-1)];
 	IssmDouble zmin=xyz_list[0*3+(dim-1)]; for(int i=1;i<numvertices;i++) if(xyz_list[i*3+(dim-1)]<zmin) zmin=xyz_list[i*3+(dim-1)];
-	if(zmax>0. && zmin<0.) gauss=element->NewGauss(xyz_list,xyz_list_front,3,10);//refined in vertical because of the sea level discontinuity
+	IssmDouble slmean; sealevel_input->GetInputAverage(&slmean);
+	if(zmax>slmean && zmin<slmean) gauss=element->NewGauss(xyz_list,xyz_list_front,3,10);//refined in vertical because of the sea level discontinuity
 	else                   gauss=element->NewGauss(xyz_list,xyz_list_front,3,3);
 
 	/* Start  looping on the number of gaussian points: */
@@ -5629,7 +5630,8 @@ ElementVector* StressbalanceAnalysis::CreatePVectorFSFront(Element* element){/*{
 	/*Initialize gauss points*/
 	IssmDouble zmax=xyz_list[0*3+(dim-1)]; for(int i=1;i<numvertices;i++) if(xyz_list[i*3+(dim-1)]>zmax) zmax=xyz_list[i*3+(dim-1)];
 	IssmDouble zmin=xyz_list[0*3+(dim-1)]; for(int i=1;i<numvertices;i++) if(xyz_list[i*3+(dim-1)]<zmin) zmin=xyz_list[i*3+(dim-1)];
-	if(zmax>0. && zmin<0.) gauss=element->NewGauss(xyz_list,xyz_list_front,3,30);//refined in vertical because of the sea level discontinuity
+	IssmDouble slmean; sealevel_input->GetInputAverage(&slmean);
+	if(zmax>slmean && zmin<slmean) gauss=element->NewGauss(xyz_list,xyz_list_front,3,30);//refined in vertical because of the sea level discontinuity
 	else                   gauss=element->NewGauss(xyz_list,xyz_list_front,3,3);
 
 	/* Start  looping on the number of gaussian points: */
@@ -5665,7 +5667,7 @@ ElementVector* StressbalanceAnalysis::CreatePVectorFSFront(Element* element){/*{
 ElementVector* StressbalanceAnalysis::CreatePVectorFSShelf(Element* element){/*{{{*/
 
 	int         i,dim;
-	IssmDouble  Jdet,water_pressure,base;
+	IssmDouble  Jdet,water_pressure,base,sealevel;
 	IssmDouble *xyz_list_base = NULL;
 
 	/*Get basal element*/
@@ -5691,6 +5693,7 @@ ElementVector* StressbalanceAnalysis::CreatePVectorFSShelf(Element* element){/*{
 	/*Retrieve all inputs and parameters*/
 	element->GetVerticesCoordinatesBase(&xyz_list_base);
 	Input*      base_input=element->GetInput(BaseEnum); _assert_(base_input);
+	Input*      sealevel_input=element->GetInput(SealevelEnum); _assert_(sealevel_input);
 	IssmDouble  rho_water=element->FindParam(MaterialsRhoSeawaterEnum);
 	IssmDouble  gravity  =element->FindParam(ConstantsGEnum);
 
@@ -5702,7 +5705,8 @@ ElementVector* StressbalanceAnalysis::CreatePVectorFSShelf(Element* element){/*{
 		element->NodalFunctionsVelocity(vbasis,gauss);
 
 		base_input->GetInputValue(&base, gauss);
-		water_pressure=gravity*rho_water*base;
+		sealevel_input->GetInputValue(&sealevel, gauss);
+		water_pressure=gravity*rho_water*(base-sealevel);
 
 		IssmDouble factor = -water_pressure*gauss->weight*Jdet;
 		for(i=0;i<vnumnodes;i++){
