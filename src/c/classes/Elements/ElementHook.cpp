@@ -70,12 +70,14 @@ void ElementHook::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 	bool* hnodesi_null=NULL; /*intermediary needed*/
 	bool  hnodes_null=true; /*this could be NULL on empty constructor*/
 	bool  hneighbors_null=true; /*don't deal with hneighbors, unless explicitely asked to*/
+	bool  hmaterial_null=true; /*NULL if the model has no ice material (e.g. solid Earth only)*/
 
 	_assert_(this);
 
 	/*preliminary, before marshall starts: */
 	if(marshallhandle->OperationNumber()!=MARSHALLING_LOAD){
 		if(this->hneighbors)hneighbors_null=false;
+		if(this->hmaterial)hmaterial_null=false;
 		if(this->hnodes){
 			hnodes_null=false;
 			hnodesi_null=xNew<bool>(numanalyses);
@@ -91,6 +93,7 @@ void ElementHook::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 	marshallhandle->call(object_enum);
 	marshallhandle->call(this->numanalyses);
 	marshallhandle->call(hneighbors_null);
+	marshallhandle->call(hmaterial_null);
 	marshallhandle->call(hnodes_null);
 	marshallhandle->call(hnodesi_null,numanalyses);
 
@@ -99,7 +102,8 @@ void ElementHook::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 		if (!hnodes_null)this->hnodes = new Hook*[numanalyses];
 		else this->hnodes=NULL;
 		this->hvertices   = new Hook();
-		this->hmaterial   = new Hook();
+		if(!hmaterial_null)this->hmaterial = new Hook();
+		else this->hmaterial=NULL;
 		if(!hneighbors_null)this->hneighbors  = new Hook();
 		else this->hneighbors=NULL;
 
@@ -116,7 +120,7 @@ void ElementHook::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 		for (i=0;i<numanalyses;i++) if(this->hnodes[i])this->hnodes[i]->Marshall(marshallhandle);
 	}
 	this->hvertices->Marshall(marshallhandle);
-	this->hmaterial->Marshall(marshallhandle);
+	if(this->hmaterial)this->hmaterial->Marshall(marshallhandle);
 	if(this->hneighbors)this->hneighbors->Marshall(marshallhandle);
 
 	/*Free resources: */

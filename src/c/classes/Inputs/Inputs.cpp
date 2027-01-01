@@ -143,6 +143,11 @@ void Inputs::Marshall(MarshallHandle* marshallhandle){/*{{{*/
 				intinput2->Marshall(marshallhandle);
 				this->inputs[index]=intinput2;
 			}
+			else if(object_enum==DoubleInputEnum){
+				DoubleInput* doubleinput2=new DoubleInput();
+				doubleinput2->Marshall(marshallhandle);
+				this->inputs[index]=doubleinput2;
+			}
 			else if(object_enum==TriaInputEnum){
 				TriaInput* triainput2=new TriaInput();
 				triainput2->Marshall(marshallhandle);

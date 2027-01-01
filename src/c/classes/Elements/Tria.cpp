@@ -258,7 +258,8 @@ void Tria::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 	TriaRef::Marshall(marshallhandle);
 
 	vertices = (Vertex**)this->hvertices->deliverp();
-	material = (Material*)this->hmaterial->delivers();
+	if(this->hmaterial)material = (Material*)this->hmaterial->delivers();
+	else material=NULL;
 
 }
 /*}}}*/

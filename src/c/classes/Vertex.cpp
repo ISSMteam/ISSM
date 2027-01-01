@@ -138,6 +138,9 @@ void Vertex::Marshall(MarshallHandle* marshallhandle){ /*{{{*/
 	marshallhandle->call(this->x);
 	marshallhandle->call(this->y);
 	marshallhandle->call(this->z);
+	marshallhandle->call(this->latitute);
+	marshallhandle->call(this->longitude);
+	marshallhandle->call(this->R);
 	marshallhandle->call(this->sigma);
 	marshallhandle->call(this->connectivity);
 
