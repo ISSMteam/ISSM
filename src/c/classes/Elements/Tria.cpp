@@ -863,7 +863,7 @@ void       Tria::CalvingCrevasseDepth(){/*{{{*/
 			else{
 				vH = 0.5*B/thickness*pow(straineffective, (1./n)-1);
 			}
-			Kmax = 1.0 - 4.0*vH*(s1+s2+min(s1,s2))/(rho_ice*constant_g*(rho_seawater-rho_ice)/rho_seawater);
+			Kmax = 1.0 - 2.0*(s1+s2+min(s1,s2))/(rho_ice*constant_g*thickness*(rho_seawater-rho_ice)/rho_seawater);
 			if(Kmax<0.) Kmax = 0.0;
 		}
       else if(crevasse_opening_stress==3){
@@ -906,7 +906,7 @@ void       Tria::CalvingCrevasseDepth(){/*{{{*/
 				surface_crevasse[iv] = 2*s1 / (rho_ice*constant_g) + (rho_freshwater/rho_ice)*lake_depth[iv];}
 
 			/*Basal crevasse: sigma'_xx - rho_i g (H-d) - rho_w g (b+d) = 0*/
-			if(sealevel - bed>0.){
+			if(bed>sealevel){
 				basal_crevasse[iv] = 0.;
 			}
 			else{
