@@ -130,14 +130,16 @@ void FloatingiceMeltingRateIsmip6x(FemModel* femmodel){/*{{{*/
 		IssmDouble*    depth_vertices = xNew<IssmDouble>(numvertices);
 		DatasetInput* tf_input = element->GetDatasetInput(BasalforcingsIsmip6TfEnum); _assert_(tf_input);
 
+		IssmDouble*    sealevel_vertices = xNew<IssmDouble>(numvertices);
 		element->GetInputListOnVertices(&depth_vertices[0],BaseEnum);
+		element->GetInputListOnVertices(&sealevel_vertices[0],SealevelEnum);
 
 		Gauss* gauss=element->NewGauss();
 		for(int iv=0;iv<numvertices;iv++){
 			gauss->GaussVertex(iv);
 
 			/*Find out where the ice shelf base is within tf_depths*/
-			IssmDouble depth = -depth_vertices[iv]; /*NOTE: make sure we are dealing with depth>0*/
+			IssmDouble depth = sealevel_vertices[iv]-depth_vertices[iv]; /*NOTE: depth below sea level, make sure we are dealing with depth>0*/
 			int offset;
 			int found=binary_search(&offset,depth,tf_depths,num_depths);
 			if(!found) _error_("depth not found");
@@ -168,6 +170,7 @@ void FloatingiceMeltingRateIsmip6x(FemModel* femmodel){/*{{{*/
 		element->AddInput(BasalforcingsIsmip6TfShelfEnum,tf_test,P1DGEnum);
 		xDelete<IssmDouble>(tf_test);
 		xDelete<IssmDouble>(depth_vertices);
+		xDelete<IssmDouble>(sealevel_vertices);
 		delete gauss;
 	}
 
@@ -258,14 +261,16 @@ void FloatingiceMeltingRateIsmip7x(FemModel* femmodel){/*{{{*/
 		DatasetInput* tf_input = element->GetDatasetInput(BasalforcingsIsmip7TfEnum); _assert_(tf_input);
 		DatasetInput* so_input = element->GetDatasetInput(BasalforcingsIsmip7SalinityEnum); _assert_(so_input);
 
+		IssmDouble*    sealevel_vertices = xNew<IssmDouble>(numvertices);
 		element->GetInputListOnVertices(&depth_vertices[0],BaseEnum);
+		element->GetInputListOnVertices(&sealevel_vertices[0],SealevelEnum);
 
 		Gauss* gauss=element->NewGauss();
 		for(int iv=0;iv<numvertices;iv++){
 			gauss->GaussVertex(iv);
 
 			/*Find out where the ice shelf base is within tf_depths*/
-			IssmDouble depth = -depth_vertices[iv]; /*NOTE: make sure we are dealing with depth>0*/
+			IssmDouble depth = sealevel_vertices[iv]-depth_vertices[iv]; /*NOTE: depth below sea level, make sure we are dealing with depth>0*/
 			int offset;
 			int found=binary_search(&offset,depth,tf_depths,num_depths);
 			if(!found) _error_("depth not found");
@@ -305,6 +310,7 @@ void FloatingiceMeltingRateIsmip7x(FemModel* femmodel){/*{{{*/
 		xDelete<IssmDouble>(tf_test);
 		xDelete<IssmDouble>(so_test);
 		xDelete<IssmDouble>(depth_vertices);
+		xDelete<IssmDouble>(sealevel_vertices);
 		delete gauss;
 	}
 
