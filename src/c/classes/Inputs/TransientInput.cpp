@@ -563,10 +563,10 @@ void TransientInput::SetAverageAsCurrentTimeInput(IssmDouble start_time,IssmDoub
 			case 1: /*Geometric mean*/
 				if(offset==start_offset){
 					this->current_input = stepinput->copy();
-					this->current_input->Scale(dt);
+					this->current_input->Pow(dt/(end_time-start_time)); /*weight each value by its share of the interval*/
 				}
 				else{
-					stepinput->Scale(dt);
+					stepinput->Pow(dt/(end_time-start_time));
 					this->current_input->PointWiseMult(stepinput);
 				}
 				break;
@@ -597,11 +597,12 @@ void TransientInput::SetAverageAsCurrentTimeInput(IssmDouble start_time,IssmDoub
 			this->current_input->Scale(durinv);
 			break;
 		case 1: /*Geometric mean*/
-			this->current_input->Pow(durinv);
+			/*Nothing to do: the weights already add up to one*/
 			break;
 		case 2: /*Harmonic mean*/
 			this->current_input->Scale(durinv);
 			this->current_input->Pow(-1);
+			break;
 		default:
 			_error_("averaging method is not recognised");
 	}
