@@ -699,7 +699,7 @@ ElementVector* EnthalpyAnalysis::CreatePVectorVolume(Element* element){/*{{{*/
 	IssmDouble  pressure, d1pressure[3];
 	IssmDouble  kappa,tau_parameter,diameter,hx,hy,hz;
 	IssmDouble  tau_parameter_anisotropic[2],tau_parameter_hor,tau_parameter_ver;
-	IssmDouble  u,v,w;
+	IssmDouble  u,v,w,um,vm,wm;
 	IssmDouble  scalar_def, scalar_sens ,scalar_transient;
 	IssmDouble* xyz_list = NULL;
 	IssmDouble  d1H_d1P, d1P2;
@@ -725,6 +725,9 @@ ElementVector* EnthalpyAnalysis::CreatePVectorVolume(Element* element){/*{{{*/
 	Input* vx_input=element->GetInput(VxEnum); _assert_(vx_input);
 	Input* vy_input=element->GetInput(VyEnum); _assert_(vy_input);
 	Input* vz_input=element->GetInput(VzEnum); _assert_(vz_input);
+	Input* vxm_input = element->GetInput(VxMeshEnum); _assert_(vxm_input);
+	Input* vym_input = element->GetInput(VyMeshEnum); _assert_(vym_input);
+	Input* vzm_input = element->GetInput(VzMeshEnum); _assert_(vzm_input);
 	Input* enthalpypicard_input=element->GetInput(EnthalpyPicardEnum); _assert_(enthalpypicard_input);
 	Input* pressure_input=element->GetInput(PressureEnum); _assert_(pressure_input);
 	Input* enthalpy_input=NULL;
@@ -778,9 +781,9 @@ ElementVector* EnthalpyAnalysis::CreatePVectorVolume(Element* element){/*{{{*/
 			element->NodalFunctionsDerivatives(dbasis,xyz_list,gauss);
 			diameter=element->MinEdgeLength(xyz_list);
 			kappa=this->EnthalpyDiffusionParameterVolume(element,EnthalpyPicardEnum); _assert_(kappa>=0.);
-			vx_input->GetInputValue(&u,gauss);
-			vy_input->GetInputValue(&v,gauss);
-			vz_input->GetInputValue(&w,gauss);
+			vx_input->GetInputValue(&u,gauss); vxm_input->GetInputValue(&um,gauss); u-=um;
+			vy_input->GetInputValue(&v,gauss); vym_input->GetInputValue(&vm,gauss); v-=vm;
+			vz_input->GetInputValue(&w,gauss); vzm_input->GetInputValue(&wm,gauss); w-=wm;
 			tau_parameter=element->StabilizationParameter(u,v,w,diameter,kappa/rho_ice);
 
 			for(i=0;i<numnodes;i++) pe->values[i]+=tau_parameter*scalar_def*(u*dbasis[0*numnodes+i]+v*dbasis[1*numnodes+i]+w*dbasis[2*numnodes+i]);
@@ -794,9 +797,9 @@ ElementVector* EnthalpyAnalysis::CreatePVectorVolume(Element* element){/*{{{*/
 			element->NodalFunctionsDerivatives(dbasis,xyz_list,gauss);
 			element->ElementSizes(&hx,&hy,&hz);
 			kappa=this->EnthalpyDiffusionParameterVolume(element,EnthalpyPicardEnum); _assert_(kappa>=0.);
-			vx_input->GetInputValue(&u,gauss);
-			vy_input->GetInputValue(&v,gauss);
-			vz_input->GetInputValue(&w,gauss);
+			vx_input->GetInputValue(&u,gauss); vxm_input->GetInputValue(&um,gauss); u-=um;
+			vy_input->GetInputValue(&v,gauss); vym_input->GetInputValue(&vm,gauss); v-=vm;
+			vz_input->GetInputValue(&w,gauss); vzm_input->GetInputValue(&wm,gauss); w-=wm;
 			element->StabilizationParameterAnisotropic(&tau_parameter_anisotropic[0],u,v,w,hx,hy,hz,kappa/rho_ice);
 			tau_parameter_hor=tau_parameter_anisotropic[0];
 			tau_parameter_ver=tau_parameter_anisotropic[1];
