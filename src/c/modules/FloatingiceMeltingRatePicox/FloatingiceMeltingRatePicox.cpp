@@ -85,7 +85,8 @@ void UpdateBoxIdsPico(FemModel* femmodel){/*{{{*/
 		nd[i]=k;
 
 		#else
-		nd[i]= reCast<int>(floor(val));
+		/*Round to nearest integer (Reese et al., 2018, Eq. 9)*/
+		nd[i]= reCast<int>(floor(val+.5));
 		#endif
 	} 
 
@@ -94,6 +95,40 @@ void UpdateBoxIdsPico(FemModel* femmodel){/*{{{*/
 		Element* element=xDynamicCast<Element*>(object);
 		element->PicoUpdateBoxid(nd);
 	}
+
+	/*On coarse meshes some boxes may contain no element, which would pass T=S=0 to the next box.
+	 * Renumber the boxes of each basin so that there are no gaps*/
+	IssmDouble* used_cpu=xNewZeroInit<IssmDouble>(num_basins*maxbox);
+	IssmDouble* used    =xNewZeroInit<IssmDouble>(num_basins*maxbox);
+	for(Object* & object : femmodel->elements->objects){
+		Element* element=xDynamicCast<Element*>(object);
+		if(!element->IsIceInElement() || !element->IsAllFloating()) continue;
+		int boxid;
+		element->GetInputValue(&basinid,BasalforcingsPicoBasinIdEnum);
+		element->GetInputValue(&boxid,BasalforcingsPicoBoxIdEnum);
+		used_cpu[basinid*maxbox+boxid]=1.;
+	}
+	ISSM_MPI_Allreduce((void*)used_cpu,(void*)used,num_basins*maxbox,ISSM_MPI_DOUBLE,ISSM_MPI_MAX,IssmComm::GetComm());
+
+	int* newid=xNew<int>(num_basins*maxbox);
+	for(int b=0;b<num_basins;b++){
+		int count=0;
+		for(int k=0;k<maxbox;k++){
+			newid[b*maxbox+k]=count;
+			if(used[b*maxbox+k]>0.5) count++;
+		}
+	}
+	for(Object* & object : femmodel->elements->objects){
+		Element* element=xDynamicCast<Element*>(object);
+		if(!element->IsIceInElement() || !element->IsAllFloating()) continue;
+		int boxid;
+		element->GetInputValue(&basinid,BasalforcingsPicoBasinIdEnum);
+		element->GetInputValue(&boxid,BasalforcingsPicoBoxIdEnum);
+		element->SetIntInput(element->inputs,BasalforcingsPicoBoxIdEnum,newid[basinid*maxbox+boxid]);
+	}
+	xDelete<int>(newid);
+	xDelete<IssmDouble>(used_cpu);
+	xDelete<IssmDouble>(used);
 
 	/*Cleanup and return */
 	xDelete<int>(nd);
