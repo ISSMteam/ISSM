@@ -114,6 +114,7 @@ md.initialization.temperature = md.materials.meltingpoint - md.materials.beta * 
 md.initialization.waterfraction = np.zeros(md.mesh.numberofvertices)
 md.initialization.watercolumn = np.ones(md.mesh.numberofvertices)
 md.thermal.spctemperature[:] = np.nan
+md.thermal.spctemperature[md.mesh.vertexonsurface == 1] = md.initialization.temperature[md.mesh.vertexonsurface == 1]
 md.basalforcings.geothermalflux = 0.1 * md.mesh.vertexonbase.astype(float)
 md.thermal.isenthalpy = 1
 md.thermal.isdynamicbasalspc = 1
